@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learn with Famza: story-first O Level &amp; IGCSE Maths and Physics, free</title>
+<meta name="description" content="Free, story-first lessons for O Level and IGCSE Maths and Physics. Follow a mystery, guess, play, then learn the idea for real. Made for homeschoolers, ages 8 and up. No accounts, no ads.">
+<link rel="canonical" href="https://ansmou.github.io/learnwithfamza/">
+<meta name="theme-color" content="#1f4e5f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Famza">
+<meta property="og:title" content="Learn with Famza: O Level Maths and Physics through stories">
+<meta property="og:description" content="Free, story-first lessons for O Level and IGCSE. Follow a mystery, guess, play, then learn the idea for real. No accounts, no ads.">
+<meta property="og:url" content="https://ansmou.github.io/learnwithfamza/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Learn with Famza","url":"https://ansmou.github.io/learnwithfamza/",
+ "description":"Free, story-first lessons for O Level and IGCSE Maths and Physics, for homeschoolers aged 8 and up.",
+ "hasPart":[
+  {"@type":"Course","name":"Physics Lab","url":"https://ansmou.github.io/physics-lab/","description":"Story adventures that build a foundation for IGCSE Physics (0625) and O Level Physics (5054).","provider":{"@type":"Organization","name":"Learn with Famza"},"isAccessibleForFree":true,"educationalLevel":"O Level / IGCSE"},
+  {"@type":"Course","name":"Maths Lab","url":"https://ansmou.github.io/maths-lab/","description":"Story adventures that build maths from the basics towards IGCSE Mathematics (0580) and O Level Mathematics (4024).","provider":{"@type":"Organization","name":"Learn with Famza"},"isAccessibleForFree":true,"educationalLevel":"O Level / IGCSE"}
+ ]}
+</script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--ink:#1d3540;--soft:#4b6672;--teal:#1f4e5f;--sun:#f4a43a;--sunDk:#b96d10;--paper:#fffaf1;--line:#ecdfc8;--card:#fff}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+  a{color:var(--teal)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+  .logo span{font-size:1.6rem}
+  .top nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:.95rem}
+  .top nav a{text-decoration:none;color:var(--soft)}
+  .top nav a:hover{color:var(--teal)}
+  /* hero */
+  .hero{background:linear-gradient(160deg,#1f4e5f 0%,#2c6b7c 60%,#3f8a8c 100%);color:#fff;border-radius:28px;padding:44px 36px;margin:6px 0 34px;position:relative;overflow:hidden}
+  .hero::after{content:"🦉";position:absolute;right:28px;bottom:-14px;font-size:9rem;opacity:.16;transform:rotate(-8deg)}
+  .hero h1{margin:0 0 10px;font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.5px}
+  .hero p{margin:0 0 22px;font-size:1.15rem;max-width:560px;color:#e5f2f2}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;list-style:none}
+  .pills li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#2a1a02;font-weight:800;text-decoration:none;border:none;border-radius:999px;padding:12px 22px;min-height:48px;font-size:1rem;box-shadow:0 4px 0 var(--sunDk);cursor:pointer;font-family:inherit}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sunDk)}
+  .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+  .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+  /* sections */
+  section{margin:0 0 44px}
+  h2{font-size:1.6rem;margin:0 0 6px;letter-spacing:-.3px}
+  .lead{margin:0 0 20px;color:var(--soft);max-width:640px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 2px 0 var(--line)}
+  /* labs */
+  .lab{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:transform .15s}
+  .lab:hover{transform:translateY(-3px)}
+  .lab .head{display:flex;align-items:center;gap:12px}
+  .lab .ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2rem;flex:none}
+  .lab h3{margin:0;font-size:1.3rem}
+  .lab .tag{font-size:.82rem;font-weight:700;color:var(--soft)}
+  .lab p{margin:0;color:var(--soft)}
+  .lab .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+  .lab .go{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:.95rem}
+  .badge{background:#fff3dc;border:1px solid #f3c47a;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
+  .badge[hidden]{display:none}
+  /* method steps */
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s}
+  .steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--sun);color:#2a1a02;font-weight:800;margin-bottom:10px}
+  .steps h3{margin:0 0 4px;font-size:1.1rem}
+  .steps p{margin:0;color:var(--soft);font-size:.95rem}
+  /* subjects */
+  .subjects{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));list-style:none;padding:0;margin:0 0 20px}
+  .subjects li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column}
+  .subjects b{font-size:1rem}
+  .subjects small{color:var(--soft)}
+  .subjects .st{font-size:.78rem;font-weight:700;margin-top:4px;color:var(--sunDk)}
+  .subjects .live .st{color:#2d7a3c}
+  .wait{background:#fff3dc;border:1px solid #f3c47a;border-radius:20px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .wait p{margin:0;max-width:540px}
+  /* parents */
+  .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card h3{margin:0 0 8px;font-size:1.1rem}
+  .card ul{margin:0;padding-left:20px;color:var(--soft)}
+  .card li{margin:0 0 6px}
+  .card p{margin:0 0 8px;color:var(--soft)}
+  /* about */
+  .about{background:#eef5f3;border-radius:24px;padding:28px}
+  .about p{max-width:680px;margin:0 0 10px}
+  .name{font-weight:800;color:var(--teal)}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  .hero > *{position:relative;z-index:1}
+  @media (max-width:600px){.hero{padding:32px 22px;border-radius:22px}.top nav{display:none}
+    .hero::after{font-size:5rem;right:14px;bottom:auto;top:-10px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lab{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="./"><span>🦉</span>Learn with Famza</a>
+    <nav aria-label="Sections">
+      <a href="#labs">Labs</a><a href="#method">How it works</a><a href="#subjects">Subjects</a><a href="#parents">For parents</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <h1>O Level Maths and Physics,<br>one story at a time.</h1>
+    <p>Follow a mystery, make a guess, play with it, then learn the idea for real. Free, story-first lessons for children aged 8 and up, and for the parents teaching them at home.</p>
+    <ul class="pills"><li>Free</li><li>No accounts</li><li>No ads</li><li>Phone, tablet or laptop</li></ul>
+    <div class="btns">
+      <a class="btn" href="#labs">▶ Start learning</a>
+      <a class="btn ghost" href="#parents">For parents</a>
+    </div>
+  </header>
+
+  <section id="labs" aria-labelledby="labs-h">
+    <h2 id="labs-h">Labs open now</h2>
+    <p class="lead">Each lab is a story you play through, chapter by chapter. Progress is kept on your device, so you can carry on where you stopped.</p>
+    <div class="grid">
+      <a class="card lab" href="/physics-lab/" data-g="physics-lab">
+        <div class="head"><div class="ico" style="background:#dbe7ff">🔬</div><div><h3>Physics Lab</h3><div class="tag">IGCSE Physics 0625 · O Level 5054</div></div></div>
+        <p>Khala Zara's rooftop workshop. Seven story worlds: motion and forces, heat, waves and light, electricity and magnets, atoms, space, and how scientists work. Every idea starts with something you can see and try.</p>
+        <div class="foot"><span class="badge" hidden></span><span class="go">Open Physics Lab →</span></div>
+      </a>
+      <a class="card lab" href="/maths-lab/" data-g="maths-lab">
+        <div class="head"><div class="ico" style="background:#e2f0d0">🔦</div><div><h3>Maths Lab</h3><div class="tag">IGCSE Maths 0580 · O Level 4024</div></div></div>
+        <p>The Pebblewick lighthouse has gone dark. Build maths from the real basics: place value, primes, squares, negatives. World 1 is open, more worlds are on the way.</p>
+        <div class="foot"><span class="badge" hidden></span><span class="go">Open Maths Lab →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="method-h">
+    <h2 id="method-h">How it works</h2>
+    <p class="lead">Children remember what they figured out themselves. Every chapter follows the same simple loop.</p>
+    <ol class="steps grid">
+      <li class="card"><h3>A mystery</h3><p>Something strange happens in the story, and the characters need help working out why.</p></li>
+      <li class="card"><h3>Guess first</h3><p>Before any explaining, the child makes a prediction. Being wrong is part of the fun.</p></li>
+      <li class="card"><h3>Play with it</h3><p>A hands-on toy lets them test the idea and see what really happens.</p></li>
+      <li class="card"><h3>Name it, then recall it</h3><p>Only then does the idea get its proper name, and later chapters bring it back so it sticks.</p></li>
+    </ol>
+  </section>
+
+  <section id="subjects" aria-labelledby="subjects-h">
+    <h2 id="subjects-h">O Level subjects</h2>
+    <p class="lead">We are building one lab at a time. Physics and Maths are open; the rest of the main O Level subjects are coming.</p>
+    <ul class="subjects">
+      <li class="live"><b>Physics</b><small>O Level 5054 · IGCSE 0625</small><span class="st">● Open now</span></li>
+      <li class="live"><b>Mathematics</b><small>O Level 4024 · IGCSE 0580</small><span class="st">● World 1 open</span></li>
+      <li><b>Chemistry</b><small>O Level 5070 · IGCSE 0620</small><span class="st">Coming soon</span></li>
+      <li><b>Biology</b><small>O Level 5090 · IGCSE 0610</small><span class="st">Coming soon</span></li>
+      <li><b>Additional Mathematics</b><small>O Level 4037</small><span class="st">Coming soon</span></li>
+      <li><b>Computer Science</b><small>O Level 2210</small><span class="st">Coming soon</span></li>
+      <li><b>English Language</b><small>O Level 1123</small><span class="st">Coming soon</span></li>
+      <li><b>Economics</b><small>O Level 2281</small><span class="st">Coming soon</span></li>
+      <li><b>Business Studies</b><small>O Level 7115</small><span class="st">Coming soon</span></li>
+      <li><b>Accounting</b><small>O Level 7707</small><span class="st">Coming soon</span></li>
+      <li><b>Pakistan Studies</b><small>O Level 2059</small><span class="st">Coming soon</span></li>
+      <li><b>Islamiyat</b><small>O Level 2058</small><span class="st">Coming soon</span></li>
+      <li><b>Urdu</b><small>O Level 3248</small><span class="st">Coming soon</span></li>
+      <li><b>Geography</b><small>O Level 2217</small><span class="st">Coming soon</span></li>
+    </ul>
+    <div class="wait" id="waitBox" hidden>
+      <p><b>Want to know when your subject opens?</b> Join the waitlist and tell us which subjects matter to you. We build the most-wanted ones first.</p>
+      <a class="btn" id="waitBtn" href="#" target="_blank" rel="noopener">Join the waitlist</a>
+    </div>
+  </section>
+
+  <section id="parents" aria-labelledby="parents-h">
+    <h2 id="parents-h">For parents and homeschoolers</h2>
+    <p class="lead">You don't need to be a teacher to use this. The story does the explaining; you get to be curious alongside your child.</p>
+    <div class="two">
+      <div class="card">
+        <h3>A good way to use it</h3>
+        <ul>
+          <li>One chapter a day, about 15 to 20 minutes.</li>
+          <li>Sit with them for the first chapter. Ask "what do you think will happen?" before they press anything.</li>
+          <li>Let them be wrong. The guess is where the learning starts.</li>
+          <li>Older children can work through on their own and tell you what they found.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Which syllabus?</h3>
+        <p>The labs follow the Cambridge IGCSE syllabuses, which cover much the same ground as the matching Cambridge O Level subjects. They start from the basics, so younger children can begin years before exams.</p>
+        <p>They build real understanding. They are not a replacement for past papers closer to exam time.</p>
+      </div>
+      <div class="card">
+        <h3>Privacy</h3>
+        <p>No accounts, no ads, nothing to sign up for. Your child's progress is saved only on the device they play on, in that browser. A new device, or clearing the browser's data, starts fresh.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h">Why "Famza"?</h2>
+    <p>Learn with Famza began at home, built by a parent for two children, <span class="name">Fa</span>tima and Ha<span class="name">mza</span>. They are the first learners on every chapter, and what makes them curious, what confuses them and what they still remember a week later shapes what comes next.</p>
+    <p>Now it is open to any family who wants to learn this way.</p>
+  </section>
+
+  <footer>
+    <span>🦉 Learn with Famza · free for every learner</span>
+    <span>Made with 💛 at home</span>
+  </footer>
+</div>
+<script>
+(function(){
+  'use strict';
+  /* ---- Settings: fill these in once the accounts exist; empty = switched off ---- */
+  var WAITLIST_URL = '';   /* e.g. a Google Form or Tally link: shows the waitlist box */
+  var GOATCOUNTER  = '';   /* e.g. 'learnwithfamza': anonymous, cookie-free visit counts */
+
+  if (WAITLIST_URL) {
+    document.getElementById('waitBtn').href = WAITLIST_URL;
+    document.getElementById('waitBox').hidden = false;
+  }
+  if (GOATCOUNTER) {
+    var s = document.createElement('script');
+    s.async = true; s.src = '//gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count');
+    document.head.appendChild(s);
+  }
+
+  /* Read-only progress badges: this page only LOOKS at what the labs saved on this device. It never writes or removes anything. */
+  function read(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
+  function plural(n,one,many){return n+' '+(n===1?one:many);}
+  function keys(){try{return Object.keys(localStorage);}catch(e){return [];}}
+  var BADGES={
+    'physics-lab':function(){var st=0,w=0,disc=0,w2=0;keys().filter(function(k){return /^plabNext_(F|H|p[1-9]\d?)$/.test(k);}).forEach(function(k){var d=read(k);if(d){if(d.done)st=Math.max(st,Object.keys(d.done).length);if(d.words)w=Math.max(w,Object.keys(d.words).length);}});if(st>0||w>0)return '📚 '+plural(w,'word','words')+' · 📖 '+plural(st,'chapter','chapters');['A','B'].forEach(function(p){var d=read('plabV2_'+p);if(d&&d.disc)disc=Math.max(disc,Object.keys(d.disc).length);if(d&&d.words)w2=Math.max(w2,Object.keys(d.words).length);});return disc>0||w2>0?'📚 '+plural(w2,'word','words')+' · 🔬 '+plural(disc,'discovery','discoveries'):'';},
+    'maths-lab':function(){var st=0,w=0;keys().filter(function(k){return /^mathsLab_p[1-9]\d?$/.test(k);}).forEach(function(k){var d=read(k);if(d){if(d.done)st=Math.max(st,Object.keys(d.done).length);if(d.words)w=Math.max(w,Object.keys(d.words).length);}});return st>0||w>0?'📚 '+plural(w,'word','words')+' · 📖 '+plural(st,'chapter','chapters'):'';}
+  };
+  document.querySelectorAll('[data-g]').forEach(function(a){
+    var f=BADGES[a.getAttribute('data-g')],t='';
+    try{t=f?f():'';}catch(e){t='';}
+    var b=a.querySelector('.badge');
+    if(t&&b){b.textContent=t;b.hidden=false;}
+  });
+})();
+</script>
+</body>
+</html>
