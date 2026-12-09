@@ -1,0 +1,57 @@
+/* Learn with Famza: topic pages and subject lists (the hub page keeps its own styles) */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#1d3540;--soft:#4b6672;--teal:#1f4e5f;--sun:#f4a43a;--sunDk:#b96d10;--paper:#fffaf1;--line:#ecdfc8;--card:#fff}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+a{color:var(--teal)}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--ink)}
+.logo span{font-size:1.5rem}
+.top nav{display:flex;gap:16px;font-weight:600;font-size:.95rem}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--teal)}
+.crumbs{font-size:.88rem;color:var(--soft);margin:4px 0 14px}
+.crumbs a{color:var(--soft)}
+.intro{margin:0 0 30px}
+.kicker{margin:0;font-size:.85rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--sunDk)}
+h1{font-size:clamp(1.8rem,4.5vw,2.5rem);line-height:1.15;margin:6px 0 12px;letter-spacing:-.4px}
+.lede{font-size:1.12rem;margin:0 0 20px}
+.play{display:flex;align-items:center;gap:14px;background:var(--teal);color:#fff;text-decoration:none;border-radius:20px;padding:14px 18px;flex-wrap:wrap}
+.play .ico{font-size:2rem;background:rgba(255,255,255,.15);border-radius:14px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex:none}
+.play b{display:block;font-size:1.05rem}
+.play small{display:block;color:#d8eaea;font-size:.88rem;line-height:1.35}
+.play > span:nth-child(2){flex:1;min-width:200px}
+.play .go{background:var(--sun);color:#2a1a02;font-weight:800;border-radius:999px;padding:8px 16px;font-size:.92rem;box-shadow:0 3px 0 var(--sunDk)}
+section{margin:0 0 34px}
+h2{font-size:1.45rem;margin:0 0 12px;letter-spacing:-.2px}
+h3{font-size:1.1rem;margin:0 0 4px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.idea p{margin:0}
+.words{margin:0}
+.word{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 12px}
+.word dt{font-weight:800;font-size:1.1rem}
+.say{font-weight:400;color:var(--soft);font-size:.9rem}
+.ur{font-weight:600;color:var(--soft);margin-left:6px;font-size:1.05rem}
+.word dd{margin:4px 0 0}
+.word dd p{margin:0 0 6px}
+.ex{color:var(--soft);font-style:italic}
+.root{color:var(--soft);font-size:.92rem}
+details{margin:0 0 6px}
+summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:.95rem}
+details p{background:#f4f8f7;border-radius:10px;padding:10px 12px;margin:6px 0 0}
+.miscs{list-style:none;padding:0;margin:0}
+.miscs li{border-left:4px solid var(--sun);background:var(--card);border-radius:0 14px 14px 0;padding:12px 16px;margin:0 0 10px}
+.miscs p{margin:0}
+.talk{margin-top:6px!important;color:var(--soft);font-size:.94rem}
+.q,.home{background:#eef5f3;border-radius:16px;padding:14px 18px;margin:0 0 12px}
+.q p,.home p{margin:0 0 6px}
+.home{background:#fff3dc}
+.topics{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.topics a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.topics a:hover{border-color:var(--teal)}
+.topics small{display:block;color:var(--soft);font-size:.9rem;line-height:1.4}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0;font-weight:600;font-size:.95rem}
+.note{color:var(--soft);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (max-width:600px){body{font-size:16px}.logo{white-space:nowrap}.top nav{gap:12px;font-size:.9rem}.top nav a:last-child{display:none}.play .go{width:100%;text-align:center}}
