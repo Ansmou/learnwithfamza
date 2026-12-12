@@ -82,6 +82,9 @@ module.exports = {
     host: 'the Pebblewick lighthouse',
     worlds: { number: 'The Lighthouse Locks' },
     sections: { '1': 'Number' },
+    /* the other IGCSE 0580 topic areas, not built yet: listed on the "Plan your term" page as still to come */
+    later: { '2': 'Algebra and graphs', '3': 'Coordinate geometry', '4': 'Geometry', '5': 'Mensuration', '6': 'Trigonometry',
+      '7': 'Transformations and vectors', '8': 'Probability', '9': 'Statistics' },
     /* the Maths Lab rooms are chapter numbers, not syllabus sections, so every chapter here sits under "Number" */
     inOrder: true,
     sectionOf: () => '1',

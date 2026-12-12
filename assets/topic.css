@@ -125,4 +125,78 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 @media (max-width:600px){.levels{grid-template-columns:1fr}.levels a{padding:10px 12px}}
 /* small type a child can read; no motion for those who ask for none */
 .levels a small,.hint,.crumbs,.note,.topics small,.formula .fu,.formula b{font-size:.92rem}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.play:active{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.play:active,.pbtn:active{transform:none}}
+/* ---- Exam-style practice (in the Exam-ready level) ---- */
+.xqs{margin:0;padding-left:24px}
+.xq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.xq.ext{border-style:dashed}
+.xt{margin:0 0 6px}
+.mk{white-space:nowrap;font-weight:700;color:var(--soft)}
+.tagext{display:inline-block;background:#dfe9f7;color:#1e3a5f;font-size:.75rem;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:4px}
+.msd{margin:0}
+.msd > summary,.pts > summary,.how > summary{display:inline-flex;align-items:center;min-height:48px;padding:0 4px}
+.ms{background:#f4f8f7;border-radius:12px;padding:10px 14px;margin:4px 0 0}
+.ms p{margin:0 0 6px;background:none;padding:0}
+.ms ul{margin:0;padding-left:20px}
+.ms li{margin:0 0 4px}
+.ms .mnote{font-style:italic;color:var(--soft);margin:6px 0 0}
+/* ---- parents' pages: plan and progress ---- */
+.pbtns{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.pbtn{font:inherit;font-weight:800;background:var(--sun);color:#2a1a02;border:3px solid var(--wood);box-shadow:0 3px 0 var(--wood);border-radius:999px;padding:10px 20px;min-height:48px;cursor:pointer}
+.pbtn.ghost{background:#fff}
+.pbtn:active{transform:translateY(3px);box-shadow:0 0 0 var(--wood)}
+.pbtn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.days{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 10px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.day ol{margin:6px 0 0;padding-left:20px}
+.day li{margin:0 0 6px}
+.cover{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:0 0 10px}
+.covcard{background:var(--card);border:2px solid var(--teal);border-radius:16px;padding:14px 18px}
+.covcard h3 small,.subj h2 small,.area h3 small{display:block;font-size:.85rem;font-weight:600;color:var(--soft)}
+.covcard p{margin:0 0 6px}
+.covcard .big{font-size:2rem;font-weight:800;color:var(--teal);margin:4px 0 0;line-height:1.1}
+.how > div{background:#f4f8f7;border-radius:12px;padding:10px 14px}
+.how p{background:none;padding:0;margin:0 0 8px}
+.how ul{margin:0 0 8px;padding-left:20px}
+.area{margin:0 0 22px}
+.area h3{background:#fdeed6;border-radius:12px;padding:8px 14px;margin:0 0 10px}
+.area h4{margin:14px 0 6px;color:var(--soft)}
+.chk{list-style:none;padding:0;margin:0}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 8px;break-inside:avoid}
+.chhead a{font-weight:700}
+.chhead small{display:block;color:var(--soft);font-size:.9rem}
+.ticks{display:flex;gap:4px 14px;flex-wrap:wrap}
+.ticks label{display:inline-flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font-weight:600}
+.ticks input{width:22px;height:22px;accent-color:var(--teal)}
+.pts ul{margin:4px 0 0;padding-left:20px;font-size:.95rem}
+.pts li{margin:0 0 4px}
+.pts li.new{list-style:none;margin-left:-20px}
+.none{color:var(--soft);font-style:italic;margin:0 0 8px}
+.later{columns:2;margin:0}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 20px}
+.kid h2{margin:0 0 2px}
+.kid .when{color:var(--soft);margin:0 0 10px;font-size:.92rem}
+.labrep h3{background:#e2f1ee;border-radius:12px;padding:8px 14px;margin:14px 0 8px}
+.world{margin:0 0 10px;break-inside:avoid}
+.world h4{margin:0 0 4px}
+.fin{list-style:none;padding:0;margin:0 0 6px}
+.fin li{margin:0 0 4px}
+.fin .tick{display:inline-block;width:1.4em;color:#2d7a3c;font-weight:800}
+.fin small{color:var(--soft)}
+@media (max-width:600px){.later{columns:1}}
+/* ---- printing: plain paper, no buttons, tick boxes kept ---- */
+@media print{
+  body{background:#fff;font-size:11pt;line-height:1.4}
+  .wrap{max-width:none;padding:0}
+  .top nav,.crumbs,.pbtns,.pbtns + .hint,footer,.how > summary,.msd,.play{display:none!important}
+  a{color:var(--ink);text-decoration:none}
+  .ch,.kid,.day,.covcard,.xq{border-color:#999;box-shadow:none}
+  .area h3,.labrep h3{background:none;border-bottom:2px solid #999;border-radius:0;padding:2px 0}
+  .ticks label{min-height:0}
+  .pts{display:none}
+  body.withpts .pts{display:block}
+  .pts > summary{display:none}
+  .how{display:block}
+  .how > div{background:none;padding:0}
+  .kid + .kid{break-before:page}
+}

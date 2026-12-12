@@ -98,13 +98,20 @@
   .story > div{background:#fff;border-radius:18px;padding:20px}
   .story .kids{background:#fff3dc}
   .about .open{font-weight:700;color:var(--teal);margin:0}
+  .who{background:#fff;border-radius:18px;padding:20px;margin:0 0 14px}
+  .who .small{font-size:.9rem;color:var(--soft);margin:0}
+  .pbtn{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:#2a1a02;font-weight:800;text-decoration:none;border:3px solid var(--wood);box-shadow:0 3px 0 var(--wood);border-radius:999px;padding:8px 18px;min-height:48px}
+  .pbtn:active{transform:translateY(3px);box-shadow:none}
+  .plinks{display:flex;gap:10px;flex-wrap:wrap}
+  .contact{margin:12px 0 10px}
   .name{font-weight:800;color:var(--teal)}
   footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   a:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  .pbtn:focus-visible{outline-color:var(--teal)}
   .hero > *{position:relative;z-index:1}
   @media (max-width:600px){.hero{padding:32px 22px;border-radius:22px}.top nav{display:none}
     .hero::after{font-size:5rem;right:14px;bottom:auto;top:-10px}}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lab{transition:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lab{transition:none}.btn:active,.pbtn:active{transform:none}}
 </style>
 </head>
 <body>
@@ -112,7 +119,7 @@
   <div class="top">
     <a class="logo" href="./"><span>🦉</span>Learn with Famza</a>
     <nav aria-label="Sections">
-      <a href="#labs">Labs</a><a href="physics/">Physics topics</a><a href="maths/">Maths topics</a><a href="#method">How it works</a><a href="#subjects">Subjects</a><a href="#parents">For parents</a><a href="#story">Our story</a>
+      <a href="#labs">Labs</a><a href="physics/">Physics topics</a><a href="maths/">Maths topics</a><a href="#method">How it works</a><a href="#subjects">Subjects</a><a href="#parents">For parents</a><a href="plan/">Plan your term</a><a href="#story">Our story</a>
     </nav>
   </div>
 
@@ -201,6 +208,12 @@
         <p>They build real understanding. They are not a replacement for past papers closer to exam time.</p>
       </div>
       <div class="card">
+        <h3>Plan and keep track</h3>
+        <p>Two pages made for you, both printable:</p>
+        <p class="plinks"><a class="pbtn" href="plan/">📋 Plan your term</a><a class="pbtn" href="progress/">📈 Progress report</a></p>
+        <p>The plan is a syllabus checklist with a simple weekly rhythm. The progress report shows what each child has finished on this device. It only reads the saves and sends nothing anywhere.</p>
+      </div>
+      <div class="card">
         <h3>Privacy</h3>
         <p>No accounts, no ads, nothing to sign up for. Your child's progress is saved only on the device they play on, in that browser. A new device, or clearing the browser's data, starts fresh.</p>
       </div>
@@ -222,12 +235,20 @@
         <p>This is their effort as much as ours: every child who learns something here is learning it the way Fatima and Hamza helped shape. It is their gift to other children learning at home.</p>
       </div>
     </div>
+    <div class="who" id="who">
+      <!-- Edit this wording freely: it is the "who makes this" note. The contact link is set by CONTACT_URL near the bottom of this file. -->
+      <h3>Who makes Learn with Famza</h3>
+      <p>Learn with Famza is made by a homeschooling parent, for their two children, Fatima and Hamza. The chapters are drafted with help from AI, then checked against the Cambridge syllabus and tried out by the kids before they go up.</p>
+      <p>We still make mistakes. If you spot one, or have an idea, please tell us. We read everything.</p>
+      <p class="contact"><a class="pbtn" id="contactBtn" href="https://github.com/Ansmou/learnwithfamza/issues" target="_blank" rel="noopener">✉️ Report a mistake or send feedback</a></p>
+      <p class="small">This opens our public feedback page on GitHub. Posting there needs a free GitHub account, and what you write can be seen by anyone, so please leave out names and personal details.</p>
+    </div>
     <p class="open">Free for every learner, wherever they are.</p>
   </section>
 
   <footer>
     <span>🦉 Learn with Famza · free for every learner</span>
-    <span>Made with 💛 at home</span>
+    <span>Made with 💛 at home · <a href="#who">Spotted a mistake? Tell us</a></span>
   </footer>
 </div>
 <script>
@@ -236,11 +257,15 @@
   /* ---- Settings: fill these in once the accounts exist; empty = switched off ---- */
   var WAITLIST_URL = '';   /* e.g. a Google Form or Tally link: shows the waitlist box */
   var GOATCOUNTER  = '';   /* e.g. 'learnwithfamza': anonymous, cookie-free visit counts */
+  var CONTACT_URL  = 'https://github.com/Ansmou/learnwithfamza/issues';   /* where "Report a mistake or send feedback" goes; empty = hide the button */
 
   if (WAITLIST_URL) {
     document.getElementById('waitBtn').href = WAITLIST_URL;
     document.getElementById('waitBox').hidden = false;
   }
+  var cb = document.getElementById('contactBtn');
+  if (CONTACT_URL) cb.href = CONTACT_URL;
+  else cb.parentNode.hidden = true;
   if (GOATCOUNTER) {
     var s = document.createElement('script');
     s.async = true; s.src = '//gc.zgo.at/count.js';

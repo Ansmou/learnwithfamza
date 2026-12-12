@@ -7,9 +7,13 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const SITE = 'https://ansmou.github.io';   /* change both when the site moves to its own domain */
 const BASE = '/learnwithfamza/';
 const ROOT = path.join(__dirname, '..');
-const LABS = { physics: '../physics-lab', maths: '../maths-lab' };
+/* the labs are read from the sibling folders; set LABS_DIR to read a clean copy instead
+   (for example the published versions, when the lab folders have unfinished edits) */
+const LABS = process.env.LABS_DIR ? { physics: path.relative(ROOT, path.join(process.env.LABS_DIR, 'physics-lab')), maths: path.relative(ROOT, path.join(process.env.LABS_DIR, 'maths-lab')) }
+  : { physics: '../physics-lab', maths: '../maths-lab' };
 const MAP = require('./topics.js');
 const EXAM = require('./exam.js');
+const PRACTICE = require('./practice.js');
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsonld = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -38,7 +42,7 @@ function snippet(t, max) {
   return stop > 60 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }
 
-function head({ title, desc, url, ld, quiz }) {
+function head({ title, desc, url, ld, quiz, type }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +52,7 @@ function head({ title, desc, url, ld, quiz }) {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#1f4e5f">
-<meta property="og:type" content="article">
+<meta property="og:type" content="${type || 'article'}">
 <meta property="og:site_name" content="Learn with Famza">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -62,10 +66,10 @@ ${ld.map(o => `<script type="application/ld+json">${jsonld(o)}</script>`).join('
 <body>
 <div class="wrap">
 <div class="top"><a class="logo" href="${BASE}"><span>🦉</span>Learn with Famza</a>
-<nav aria-label="Subjects"><a href="${BASE}physics/">Physics</a><a href="${BASE}maths/">Maths</a><a href="${BASE}#parents">For parents</a></nav></div>
+<nav aria-label="Subjects"><a href="${BASE}physics/">Physics</a><a href="${BASE}maths/">Maths</a><a href="${BASE}plan/">Plan</a><a href="${BASE}#parents">For parents</a></nav></div>
 `;
 }
-const foot = `<footer><span>🦉 <a href="${BASE}">Learn with Famza</a> · free story-first lessons for O Level and IGCSE</span><span>No accounts, no ads</span></footer>
+const foot = `<footer><span>🦉 <a href="${BASE}">Learn with Famza</a> · free story-first lessons for O Level and IGCSE</span><span>No accounts, no ads · <a href="${BASE}#who">Spotted a mistake? Tell us</a></span></footer>
 </div>
 </body>
 </html>
@@ -137,7 +141,39 @@ function quizHtml(q, i) {
   return `<div class="qz${q.hard ? ' hard' : ''}" data-t="order" data-n="${q.items.length}">${head}<p class="hint">Tap the steps in order, first to last.</p><div class="opts ord">${order.map(k => `<button type="button" data-k="${k}">${esc(clean(q.items[k]))}</button>`).join('')}</div><div class="why" hidden><p class="res"></p><ol>${q.items.map(t => `<li>${esc(clean(t))}</li>`).join('')}</ol>${why}</div></div>`;
 }
 
+/* ---------- "Exam-style practice": original questions from tools/practice.js, Core first, with a mark scheme to reveal ---------- */
+/* the command word starts a sentence: the question itself, or the sentence after some set-up ("A car … . Calculate …") */
+const CMD = /(^|[.?)] )(State|Describe|Explain|Calculate|Write down|Write|Work out|Find|Suggest|Show that|Determine|Name|Identify|Give|Put)\b/;
+const markOf = p => Array.isArray(p) ? p[1] : 1;
+const practiceProblems = [];
+function checkPractice(id, list) {
+  list.forEach((q, i) => {
+    const where = `practice.js ${id} question ${i + 1}`;
+    if (!q.t || !CMD.test(q.t)) practiceProblems.push(`${where}: needs a command word (State, Describe, Explain, Calculate …) at the start of a sentence`);
+    if (!(q.m >= 1) || !Array.isArray(q.ms) || !q.ms.length) practiceProblems.push(`${where}: needs marks and a mark scheme`);
+    else if (q.any ? q.any !== q.m || q.ms.length < q.any : q.ms.reduce((n, p) => n + markOf(p), 0) !== q.m) practiceProblems.push(`${where}: the mark scheme does not add up to ${q.m}`);
+  });
+}
+function practiceHtml(id) {
+  const list = (PRACTICE[id] || []).slice().sort((a, b) => (a.ext ? 1 : 0) - (b.ext ? 1 : 0));
+  if (!list.length) return '';
+  checkPractice(id, list);
+  const total = list.reduce((n, q) => n + q.m, 0);
+  return `<h3 id="practice">📝 Exam-style practice</h3>
+<p class="hint">${list.length} questions, ${total} marks. Written for this site in the style of Cambridge papers (not copied from past papers). Try them on paper first, then check with the mark scheme.</p>
+<ol class="xqs">
+${list.map((q, i) => {
+    const mt = q.t.match(CMD) || { index: 0, 1: '', 2: '' }, at = mt.index + mt[1].length, cmd = mt[2];
+    const pts = q.ms.map(p => `<li>${esc(Array.isArray(p) ? p[0] : p)} <span class="mk">[${markOf(p)}]</span></li>`).join('');
+    return `<li class="xq${q.ext ? ' ext' : ''}"><p class="xt">${q.ext ? '<span class="tagext">Extended</span> ' : ''}${esc(q.t.slice(0, at))}<b>${esc(cmd)}</b>${esc(q.t.slice(at + cmd.length))} <span class="mk">[${q.m}]</span></p>
+<details class="msd"><summary>Show the mark scheme</summary><div class="ms">${q.any ? `<p>Any ${q.any} of these, 1 mark each:</p><ul>${q.ms.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : `<ul>${pts}</ul>`}${q.note ? `<p class="mnote">${esc(q.note)}</p>` : ''}</div></details></li>`;
+  }).join('\n')}
+</ol>
+`;
+}
+
 const pages = [];   /* every built page, for the sitemap */
+const SUBJ = {};    /* what the plan and progress pages need from each subject */
 const summary = [];
 
 for (const key of Object.keys(MAP)) {
@@ -264,6 +300,7 @@ ${playCard}
     if (exam.ex) {
       h += `<h3>Worked example</h3>\n<div class="worked"><p class="wq">${esc(exam.ex.q)}</p><ol>${exam.ex.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="wa"><b>Answer:</b> ${esc(exam.ex.a)}</p></div>\n`;
     }
+    h += practiceHtml(ep.id);   /* nothing for a chapter with no practice data yet */
     if (formal.length) {
       h += `<h3>Exam definitions</h3>\n<dl class="defs">\n${formal.map(w => `<div><dt>${esc(cap(w.w))}</dt><dd>${esc(w.formal)}</dd></div>`).join('\n')}\n</dl>\n`;
     }
@@ -276,7 +313,7 @@ ${playCard}
     fs.mkdirSync(path.join(outDir, m.slug), { recursive: true });
     fs.writeFileSync(path.join(outDir, m.slug, 'index.html'), h);
     pages.push(url);
-    summary.push({ key, slug: m.slug, words: words.length, ideas: concepts.length, miscs: miscs.length, quiz: quiz.length, need: exam.need.length });
+    summary.push({ key, id: ep.id, slug: m.slug, words: words.length, ideas: concepts.length, miscs: miscs.length, quiz: quiz.length, need: exam.need.length, practice: (PRACTICE[ep.id] || []).length });
   });
 
   /* the subject's topic list, grouped by syllabus area */
@@ -311,6 +348,15 @@ ${playCard}
   h += `<p class="note">The topics follow the order of the story. They build the ideas behind Cambridge IGCSE ${esc(sub.label)} (${sub.igcse}), which covers much the same ground as Cambridge O Level ${esc(sub.label)} (${sub.olevel}).</p>\n</main>\n` + foot;
   fs.writeFileSync(path.join(outDir, 'index.html'), h);
   pages.unshift(url);
+  SUBJ[key] = { sub, eps, worldNo, quizCount: Object.fromEntries(summary.filter(s => s.key === key).map(s => [s.id, s.quiz])) };
+}
+
+/* the parents' pages: plan your term, and printable progress */
+const parents = require('./parents.js')({ SITE, BASE, SUBJ, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf });
+for (const pg of parents.pages) {
+  fs.mkdirSync(path.join(ROOT, pg.dir), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, pg.dir, 'index.html'), pg.html);
+  pages.push(BASE + pg.dir + '/');
 }
 
 /* sitemap: the hub, the subject lists and every topic page, plus the labs themselves */
@@ -328,3 +374,7 @@ console.log(`built ${summary.length} topic pages + ${Object.keys(MAP).length} su
 const thin = summary.filter(s => !s.words || !s.ideas || !s.miscs || s.quiz < 3 || !s.need);
 console.log('quiz questions:', summary.reduce((n, s) => n + s.quiz, 0), '· pages with a worked example:', Object.values(EXAM).filter(e => e.ex).length);
 if (thin.length) console.log('pages missing a section:', thin);
+const noPractice = summary.filter(s => !s.practice).map(s => s.id);
+console.log('topics with exam-style practice:', summary.length - noPractice.length, 'of', summary.length, noPractice.length ? '· missing: ' + noPractice.join(', ') : '');
+console.log(parents.report);
+if (practiceProblems.length) { console.error('practice.js problems:\n  ' + practiceProblems.join('\n  ')); process.exitCode = 1; }
