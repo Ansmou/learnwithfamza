@@ -43,8 +43,8 @@ module.exports = {
   'density-float': [
     { t: 'A stone of mass 270 g is lowered into a measuring cylinder. The water level rises from 50 cm³ to 80 cm³. Calculate the density of the stone.', m: 3,
       ms: ['volume = 80 − 50 = 30 cm³', 'density = mass ÷ volume = 270 ÷ 30', '= 9 g/cm³'] },
-    { t: 'A block of wood has a density of 0.6 g/cm³. State whether it floats or sinks in water, and explain your answer.', m: 2,
-      ms: ['it floats', 'its density is less than the density of water (1.0 g/cm³)'] },
+    { t: 'A block of wood has a density of 0.6 g/cm³. The density of water is 1.0 g/cm³. State whether the wood floats or sinks in water, and explain your answer.', m: 2,
+      ms: ['it floats', 'its density (0.6 g/cm³) is less than the density of water (1.0 g/cm³)'] },
     { t: 'Calculate the mass of 2.0 m³ of oil of density 800 kg/m³.', m: 2, ms: ['m = ρ × V = 800 × 2.0', '= 1600 kg'] }
   ],
   'pressure-mud': [
@@ -80,7 +80,7 @@ module.exports = {
   ],
   'hot-expand': [
     { t: 'Explain why gaps are left between the sections of a railway track.', m: 2, ms: ['the steel expands in hot weather', 'the gaps give it room, so the track does not buckle (bend)'] },
-    { t: 'Describe what happens to the particles of a solid when it is heated and expands.', m: 2, ms: ['the particles vibrate more (have more kinetic energy)', 'so they move further apart; the particles themselves do not get bigger'] },
+    { t: 'Describe what happens to the particles of a solid when it is heated and expands.', m: 2, ext: true, ms: ['the particles vibrate more (have more kinetic energy)', 'so they move further apart; the particles themselves do not get bigger'] },
     { t: 'State which expands the most for the same rise in temperature: a solid, a liquid or a gas.', m: 1, ms: ['a gas'] }
   ],
   'hot-conduct': [
@@ -127,7 +127,7 @@ module.exports = {
   'wave-spectrum': [
     { t: 'Write these in order of increasing frequency: ultraviolet, radio waves, X-rays, infrared.', m: 1, ms: ['radio waves, infrared, ultraviolet, X-rays'] },
     { t: 'State one use of microwaves and one harmful effect of too much exposure to them.', m: 2, ms: ['use: mobile phones, satellite TV or microwave ovens', 'harm: internal heating of body tissue'] },
-    { t: 'Microwaves travel at 3.0 × 10⁸ m/s. Calculate the wavelength of microwaves with a frequency of 1.5 × 10⁹ Hz.', m: 2, ms: ['λ = v ÷ f = 3.0 × 10⁸ ÷ 1.5 × 10⁹', '= 0.20 m'] }
+    { t: 'Microwaves travel at 3.0 × 10⁸ m/s. Calculate the wavelength of microwaves with a frequency of 1.5 × 10⁹ Hz.', m: 2, ms: ['λ = v ÷ f = (3.0 × 10⁸) ÷ (1.5 × 10⁹)', '= 0.20 m'] }
   ],
   'sound-echo': [
     { t: 'Explain why sound cannot travel through a vacuum.', m: 1, ms: ['sound needs a medium: there are no particles in a vacuum to pass the vibrations on'] },
@@ -189,7 +189,7 @@ module.exports = {
   'elec-transformer': [
     { t: 'A transformer has 500 turns on its primary coil and 25 turns on its secondary coil. The input is 230 V a.c. Calculate the output voltage.', m: 2,
       ms: ['Vs = Vp × Ns ÷ Np = 230 × 25 ÷ 500', '= 11.5 V'] },
-    { t: 'Explain why electricity is sent across the country at a very high voltage.', m: 2, ms: ['for the same power, a high voltage means a small current', 'a small current wastes less energy heating the cables'] },
+    { t: 'Explain why electricity is sent across the country at a very high voltage.', m: 2, ext: true, ms: ['for the same power, a high voltage means a small current', 'a small current wastes less energy heating the cables'] },
     { t: 'An ideal transformer has an input of 240 V and 0.50 A. Its output is 12 V. Calculate the output current.', m: 2, ext: true,
       ms: ['Vp × Ip = Vs × Is, so Is = 240 × 0.50 ÷ 12', '= 10 A'] }
   ],
@@ -259,7 +259,7 @@ module.exports = {
     { t: 'Explain why it is summer in the northern hemisphere when it is winter in the southern hemisphere.', m: 2,
       ms: ['the Earth’s axis is tilted', 'the northern hemisphere is tilted towards the Sun, so it gets more direct sunlight and longer days'] },
     { t: 'The Moon orbits the Earth at a radius of 3.8 × 10⁸ m. One orbit takes 2.4 × 10⁶ s. Calculate the Moon’s average orbital speed.', m: 2, ext: true,
-      ms: ['v = 2πr ÷ T = 2 × π × 3.8 × 10⁸ ÷ 2.4 × 10⁶', '≈ 1000 m/s (1.0 × 10³ m/s)'] }
+      ms: ['v = 2πr ÷ T = (2 × π × 3.8 × 10⁸) ÷ (2.4 × 10⁶)', '= 990 m/s (995 m/s; accept 1.0 × 10³ m/s)'] }
   ],
   'space-moon': [
     { t: 'Explain why we can see the Moon.', m: 1, ms: ['it reflects light from the Sun (it does not give out its own light)'] },
