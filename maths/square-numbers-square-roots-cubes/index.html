@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
 <link rel="stylesheet" href="/learnwithfamza/assets/topic.css">
+<script src="/learnwithfamza/assets/quiz.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Square Numbers, Square Roots and Cube Numbers","description":"A square number is the number of tiles in a square: side × side, like 3 × 3 = 9. The square root is the side of that square.","url":"https://ansmou.github.io/learnwithfamza/maths/square-numbers-square-roots-cubes/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"O Level / IGCSE Maths","audience":{"@type":"EducationalAudience","educationalRole":"student"},"teaches":["Square numbers and square roots","Cube numbers"],"keywords":"square number, square root, cube number","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge O Level Maths (4024)"},{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge IGCSE Maths (0580): Number"}],"isPartOf":{"@type":"Course","name":"Maths Lab","url":"https://ansmou.github.io/maths-lab/"},"publisher":{"@type":"Organization","name":"Learn with Famza","url":"https://ansmou.github.io/learnwithfamza/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ansmou.github.io/learnwithfamza/"},{"@type":"ListItem","position":2,"name":"Maths","item":"https://ansmou.github.io/learnwithfamza/maths/"},{"@type":"ListItem","position":3,"name":"Square Numbers, Square Roots and Cube Numbers","item":"https://ansmou.github.io/learnwithfamza/maths/square-numbers-square-roots-cubes/"}]}</script>
 </head>
@@ -27,24 +28,36 @@
 <header class="intro">
 <p class="kicker">Maths · Number</p>
 <h1>Square Numbers, Square Roots and Cube Numbers</h1>
-<p class="lede">A simple explanation for O Level and IGCSE Maths: the big ideas, 3 key words, the mistakes people often make, and a story chapter to play.</p>
-<a class="play" href="/maths-lab/"><span class="ico">🔦</span><span><b>Play this as a story</b><small>Maths Lab · World 1 “The Lighthouse Locks”, chapter 3: “Sixty-Four Steps”</small></span><span class="go">Open Maths Lab →</span></a>
+<p class="lede">Three levels: start where you are, and climb when you're ready.</p>
+<nav class="levels" aria-label="Levels">
+<a class="lv1" href="#explore"><b>🌱 Explore</b><small>new to this? ages 8+</small></a>
+<a class="lv2" href="#understand"><b>🌿 Understand</b><small>ideas, words, practice</small></a>
+<a class="lv3" href="#exam"><b>🌳 Exam-ready</b><small>IGCSE definitions and formulas</small></a>
+</nav>
 </header>
-<section><h2>The big ideas</h2>
-<div class="idea"><h3>Square numbers and square roots</h3><p>A square number is the number of tiles in a square: side × side, like 3 × 3 = 9. The square root is the side of that square.</p></div>
-<div class="idea"><h3>Cube numbers</h3><p>A cube number is the number of blocks in a cube: side × side × side, like 2 × 2 × 2 = 8. 64 is both a square number (8 × 8) and a cube number (4 × 4 × 4).</p></div>
+<section class="level lv1" id="explore"><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2>
+<a class="play" href="/maths-lab/"><span class="ico">🔦</span><span><b>Play this as a story</b><small>Maths Lab · World 1 “The Lighthouse Locks”, chapter 3: “Sixty-Four Steps”</small></span><span class="go">Open Maths Lab →</span></a>
+<h3>Questions to think about</h3>
+<div class="q"><p>If you made a square from 36 tiles, how long would each side be, and how do you know?</p></div>
+<div class="q"><p>Why is 2 cubed equal to 8 and not 6? Can you picture the blocks?</p></div>
+<h3>Try it at home</h3>
+<div class="home"><p>Use coins or buttons to build squares with sides of 1, 2, 3, 4 and 5. Write down how many each square needs.</p></div>
+<div class="home"><p>Stack building blocks into a cube that is 2 blocks long on every edge, then 3. Count the blocks layer by layer.</p></div>
 </section>
-<section><h2>Key words</h2>
+<section class="level lv2" id="understand"><h2><span>🌿</span> Understand <small>The big ideas, the key words, and a quick check. Ages 10 and up.</small></h2>
+<h3>The big ideas</h3>
+<div class="idea"><h4>Square numbers and square roots</h4><p>A square number is the number of tiles in a square: side × side, like 3 × 3 = 9. The square root is the side of that square.</p></div>
+<div class="idea"><h4>Cube numbers</h4><p>A cube number is the number of blocks in a cube: side × side × side, like 2 × 2 × 2 = 8. 64 is both a square number (8 × 8) and a cube number (4 × 4 × 4).</p></div>
+<h3>Key words</h3>
 <dl class="words">
 <div class="word" id="w-square-number"><dt>Square number <span class="say">(SKWAIR NUM-ber)</span></dt>
-<dd><p>A number of tiles that can be laid out as a perfect square, with the same number of rows as tiles in each row. 9 tiles make a 3 by 3 square.</p><p class="ex">Example: Pip lined up 16 tiles into 4 rows of 4, so 16 is a square number.</p><details><summary>The exam-style definition</summary><p>A square number is a whole number multiplied by itself, for example 3 × 3 = 9. The first few are 1, 4, 9, 16, 25.</p></details><p class="root">Where the word comes from: It is called square because the tiles make a square shape.</p></dd></div>
+<dd><p>A number of tiles that can be laid out as a perfect square, with the same number of rows as tiles in each row. 9 tiles make a 3 by 3 square.</p><p class="ex">Example: Pip lined up 16 tiles into 4 rows of 4, so 16 is a square number.</p><p class="root">Where the word comes from: It is called square because the tiles make a square shape.</p></dd></div>
 <div class="word" id="w-square-root"><dt>Square root <span class="say">(SKWAIR ROOT)</span></dt>
-<dd><p>The length of one side of the square. A square of 9 tiles has sides of 3 tiles, so the square root of 9 is 3.</p><p class="ex">Example: The square root of 64 is 8, because a square of 64 tiles has sides of 8.</p><details><summary>The exam-style definition</summary><p>The square root of a number is the positive number that gives that number when multiplied by itself. For example, the square root of 49 is 7 (√49 = 7).</p></details><p class="root">Where the word comes from: A root is what a plant grows from. A square grows from its side, so the side is its root.</p></dd></div>
+<dd><p>The length of one side of the square. A square of 9 tiles has sides of 3 tiles, so the square root of 9 is 3.</p><p class="ex">Example: The square root of 64 is 8, because a square of 64 tiles has sides of 8.</p><p class="root">Where the word comes from: A root is what a plant grows from. A square grows from its side, so the side is its root.</p></dd></div>
 <div class="word" id="w-cube-number"><dt>Cube number <span class="say">(KYOOB NUM-ber)</span></dt>
-<dd><p>A number of blocks that can be stacked into a perfect cube, with the same length, width and height. 8 blocks make a cube 2 blocks long.</p><p class="ex">Example: A cube with 4 blocks along each edge uses 64 blocks, so 64 is a cube number.</p><details><summary>The exam-style definition</summary><p>A cube number is a whole number multiplied by itself and then by itself again, for example 2 × 2 × 2 = 8. The first few are 1, 8, 27, 64, 125.</p></details><p class="root">Where the word comes from: A cube is a solid shape with six equal square faces, like a game die.</p></dd></div>
+<dd><p>A number of blocks that can be stacked into a perfect cube, with the same length, width and height. 8 blocks make a cube 2 blocks long.</p><p class="ex">Example: A cube with 4 blocks along each edge uses 64 blocks, so 64 is a cube number.</p><p class="root">Where the word comes from: A cube is a solid shape with six equal square faces, like a game die.</p></dd></div>
 </dl>
-</section>
-<section><h2>Common mistakes</h2>
+<h3>Common mistakes</h3>
 <ul class="miscs">
 <li><p>Lots of people think 3 squared means 3 × 2. It means 3 × 3: three rows of 3 tiles, which makes 9.</p><p class="talk"><b>Talk about it:</b> Ask: if you build a square with sides of 3 tiles, how many rows is that, and how many tiles are in each row?</p></li>
 <li><p>Lots of people think 2 cubed means 2 × 3. It means 2 × 2 × 2: two layers of 4 blocks, which makes 8.</p><p class="talk"><b>Talk about it:</b> Ask: how many blocks are in the bottom layer of a cube that is 2 blocks long on every edge? How many layers are there?</p></li>
@@ -53,17 +66,36 @@
 <li><p>That counts only the tiles round the edge. A square has tiles in the middle too. A 3 by 3 square has 8 round the edge and 1 in the middle: 9 in all.</p><p class="talk"><b>Talk about it:</b> Ask: if a square has 4 rows of 4 tiles, how many tiles are in the middle that you did not count?</p></li>
 <li><p>Dividing 27 by 3 gives 9, but a cube that is 9 blocks long would be huge. Look for the number that makes 27 when you use it three times: 3 × 3 × 3 = 27. That is 3.</p><p class="talk"><b>Talk about it:</b> Ask: what is 3 × 3 × 3? How could you check whether a cube with edges of 9 could use only 27 blocks?</p></li>
 </ul>
+<h3 id="test">✏️ Test yourself</h3>
+<p class="hint">6 questions. Tap an answer to check it. ⭐ marks a harder one: have a go, or skip it.</p>
+<div class="quiz">
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">1</span>Nibs says: &quot;7 squared is 14. Seven times two! Squawk.&quot; What should you tell him?</p><div class="opts"><button type="button" data-i="0">Squared means 7 × 7, so it is 49</button><button type="button" data-i="1">Yes, squared means double, so 7 × 2 = 14</button><button type="button" data-i="2">Only the tiles on the edge count, so 24</button></div><div class="why" hidden><p class="res"></p><p>Squared means a number times itself, so 7 squared is 7 × 7 = 49. Seven rows of 7 tiles make a square. 7 × 2 is only two rows.</p></div></div>
+<div class="qz" data-t="num" data-a="25"><p class="qq"><span class="n">2</span>Pip builds a square with 5 tiles along each side. How many tiles does he use?</p><div class="numrow"><input type="number" inputmode="decimal" step="any" aria-label="Your answer"><span class="unit">tiles</span><button type="button" class="check">Check</button></div><div class="why" hidden><p class="res"></p><p>5 rows of 5 tiles: 5 × 5 = 25. The 10 is only 5 + 5. The 16 counts just the tiles round the edge and leaves the middle empty.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">3</span>A floor is a square made of 36 tiles. What is the square root of 36, the length of one side?</p><div class="opts"><button type="button" data-i="0">6</button><button type="button" data-i="1">18</button><button type="button" data-i="2">9</button></div><div class="why" hidden><p class="res"></p><p>The side is the number that multiplies by itself to make 36. 6 × 6 = 36, so the square root is 6. Half of 36 is 18, but 18 × 18 is far too big.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">4</span>Is 10 a square number?</p><div class="opts"><button type="button" data-i="0">No, 10 blocks make no square</button><button type="button" data-i="1">Yes, 10 is even, just like 64 is</button><button type="button" data-i="2">Yes, a square with side 5 has 10 tiles</button></div><div class="why" hidden><p class="res"></p><p>A square needs as many rows as tiles in each row. 10 tiles cannot do that: 2 rows of 5 is a rectangle. Being even does not matter.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">5</span>A cube has 2 blocks along every edge. It holds ___ blocks in all.</p><div class="opts"><button type="button" data-i="0">8</button><button type="button" data-i="1">6</button><button type="button" data-i="2">4</button></div><div class="why" hidden><p class="res"></p><p>2 × 2 × 2 = 8. That is 2 layers of 4 blocks. The 6 comes from 2 × 3, and the 4 is only one layer.</p></div></div>
+<div class="qz hard" data-t="pick" data-a="0"><p class="qq"><span class="n">6</span><span class="star" title="A harder question">⭐</span> 27 is a cube number. Pip builds a cube from 27 blocks. How many blocks long is one edge?</p><div class="opts"><button type="button" data-i="0">3</button><button type="button" data-i="1">9</button><button type="button" data-i="2">13</button></div><div class="why" hidden><p class="res"></p><p>Try 3 along each edge: 3 × 3 × 3 = 27, so it fits. Dividing 27 by 3 gives 9, but a cube with edges of 9 would need far more than 27 blocks.</p></div></div>
+<p class="score" aria-live="polite"></p>
+</div>
 </section>
-<section><h2>Questions to think about</h2>
-<div class="q"><p>If you made a square from 36 tiles, how long would each side be, and how do you know?</p></div>
-<div class="q"><p>Why is 2 cubed equal to 8 and not 6? Can you picture the blocks?</p></div>
-</section>
-<section><h2>Try it at home</h2>
-<div class="home"><p>Use coins or buttons to build squares with sides of 1, 2, 3, 4 and 5. Write down how many each square needs.</p></div>
-<div class="home"><p>Stack building blocks into a cube that is 2 blocks long on every edge, then 3. Count the blocks layer by layer.</p></div>
+<section class="level lv3" id="exam"><h2><span>🌳</span> Exam-ready <small>What the Cambridge IGCSE exam expects. For older learners, or anyone ready for more.</small></h2>
+<h3>What you need to know</h3>
+<ul class="need">
+<li>Know the square numbers up to 15² = 225 and their square roots.</li>
+<li>Know the cube numbers 1, 8, 27, 64, 125 and 1000, and their cube roots.</li>
+<li>Use index notation: 5² means 5 × 5, and 2³ means 2 × 2 × 2.</li>
+</ul>
+<h3>Worked example</h3>
+<div class="worked"><p class="wq">Work out √144 and 4³.</p><ol><li>12 × 12 = 144, so √144 = 12.</li><li>4³ = 4 × 4 × 4 = 64.</li></ol><p class="wa"><b>Answer:</b> 12 and 64</p></div>
+<h3>Exam definitions</h3>
+<dl class="defs">
+<div><dt>Square number</dt><dd>A square number is a whole number multiplied by itself, for example 3 × 3 = 9. The first few are 1, 4, 9, 16, 25.</dd></div>
+<div><dt>Square root</dt><dd>The square root of a number is the positive number that gives that number when multiplied by itself. For example, the square root of 49 is 7 (√49 = 7).</dd></div>
+<div><dt>Cube number</dt><dd>A cube number is a whole number multiplied by itself and then by itself again, for example 2 × 2 × 2 = 8. The first few are 1, 8, 27, 64, 125.</dd></div>
+</dl>
 </section>
 <nav class="pn" aria-label="More topics"><a href="/learnwithfamza/maths/factors-and-prime-numbers/">← Factors and Prime Numbers</a><a href="/learnwithfamza/maths/">All Maths topics</a><a href="/learnwithfamza/maths/multiples-and-lcm/">Multiples and the Lowest Common Multiple (LCM) →</a></nav>
-<p class="note">Written for children aged 8 and up and the grown-ups helping them. It builds the ideas behind Cambridge IGCSE Maths (0580), which covers much the same ground as Cambridge O Level Maths (4024).</p>
+<p class="note">Written for children aged 8 and up, older IGCSE learners, and the grown-ups helping them. It builds the ideas behind Cambridge IGCSE Maths (0580), which covers much the same ground as Cambridge O Level Maths (4024). “Exam-ready” follows the IGCSE syllabus; “(Extended)” marks the harder Extended-tier points.</p>
 </main>
 <footer><span>🦉 <a href="/learnwithfamza/">Learn with Famza</a> · free story-first lessons for O Level and IGCSE</span><span>No accounts, no ads</span></footer>
 </div>

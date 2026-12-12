@@ -9,6 +9,7 @@ const BASE = '/learnwithfamza/';
 const ROOT = path.join(__dirname, '..');
 const LABS = { physics: '../physics-lab', maths: '../maths-lab' };
 const MAP = require('./topics.js');
+const EXAM = require('./exam.js');
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsonld = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -37,7 +38,7 @@ function snippet(t, max) {
   return stop > 60 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }
 
-function head({ title, desc, url, ld }) {
+function head({ title, desc, url, ld, quiz }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,7 +55,7 @@ function head({ title, desc, url, ld }) {
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
-<link rel="stylesheet" href="${BASE}assets/topic.css">
+<link rel="stylesheet" href="${BASE}assets/topic.css">${quiz ? `\n<script src="${BASE}assets/quiz.js" defer></script>` : ''}
 ${ld.map(o => `<script type="application/ld+json">${jsonld(o)}</script>`).join('\n')}
 </head>
 <body>
@@ -87,12 +88,61 @@ function sectionLabel(sub, sec) {
   return /^\d/.test(sec) && sub.label === 'Physics' ? `${sec} ${name}` : name;
 }
 
+/* ---------- "Test yourself": questions taken from the chapter's own review and practice items ---------- */
+let WORDS = {};
+const clean = t => String(t == null ? '' : t).replace(/\{\{([^}|]+)\|([^}]+)\}\}/g, '$2')
+  .replace(/\{\{([^}]+)\}\}/g, (m, id) => (WORDS[id] && WORDS[id].w) || id.replace(/-/g, ' '));
+function validQ(q) {
+  if (!q || !q.q) return false;
+  if (q.type === 'mc' || q.type === 'teach') return Array.isArray(q.opts) && typeof q.a === 'number' && !!q.opts[q.a];
+  if (q.type === 'fill') return Array.isArray(q.bank) && q.bank.includes(q.a);
+  if (q.type === 'num') return typeof q.a === 'number';
+  if (q.type === 'order') return Array.isArray(q.items) && q.items.length > 1;
+  return false;
+}
+/* only questions about THIS chapter's ideas: the chapter's "recall" items review EARLIER chapters, so they are used
+   only when their idea belongs to this chapter; practice items that need the toy on screen are left out */
+function pickQuiz(ep) {
+  const mine = q => (ep.concepts || []).includes(q.c);
+  const noToy = q => !/\b(toy|toys)\b/i.test(q.q + ' ' + (q.why || ''));
+  const turn = (ep.turn || []).filter(validQ).filter(mine).filter(noToy);
+  const recall = (ep.recall || []).filter(validQ).filter(mine);
+  let out = [...turn, ...recall];
+  /* a chapter built mostly around its toy: top up with toy questions, which still give their numbers in the question */
+  if (out.length < 3) out = out.concat((ep.turn || []).filter(validQ).filter(mine).filter(q => !noToy(q)));
+  return out.slice(0, 6);
+}
+/* a fixed shuffle (the same every build) so the order puzzle does not start solved */
+function scramble(n) {
+  const idx = [...Array(n).keys()];
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(idx[(i * 2 + 1) % n]);
+  return new Set(out).size === n && out.some((v, i) => v !== i) ? out : idx.slice().reverse();
+}
+function quizHtml(q, i) {
+  const star = q.hard ? '<span class="star" title="A harder question">⭐</span> ' : '';
+  const why = q.why ? `<p>${esc(clean(q.why))}</p>` : '';
+  const head = `<p class="qq"><span class="n">${i + 1}</span>${star}${esc(clean(q.q))}</p>`;
+  if (q.type === 'mc' || q.type === 'teach' || q.type === 'fill') {
+    const opts = q.type === 'fill' ? q.bank : q.opts;
+    const a = q.type === 'fill' ? q.bank.indexOf(q.a) : q.a;
+    return `<div class="qz${q.hard ? ' hard' : ''}" data-t="pick" data-a="${a}">${head}<div class="opts">${opts.map((o, k) => `<button type="button" data-i="${k}">${esc(clean(o))}</button>`).join('')}</div><div class="why" hidden><p class="res"></p>${why}</div></div>`;
+  }
+  if (q.type === 'num') {
+    return `<div class="qz${q.hard ? ' hard' : ''}" data-t="num" data-a="${q.a}">${head}<div class="numrow"><input type="number" inputmode="decimal" step="any" aria-label="Your answer"><span class="unit">${esc(q.unit || '')}</span><button type="button" class="check">Check</button></div><div class="why" hidden><p class="res"></p>${why}</div></div>`;
+  }
+  /* order: tap the steps in the right order */
+  const order = scramble(q.items.length);
+  return `<div class="qz${q.hard ? ' hard' : ''}" data-t="order" data-n="${q.items.length}">${head}<p class="hint">Tap the steps in order, first to last.</p><div class="opts ord">${order.map(k => `<button type="button" data-k="${k}">${esc(clean(q.items[k]))}</button>`).join('')}</div><div class="why" hidden><p class="res"></p><ol>${q.items.map(t => `<li>${esc(clean(t))}</li>`).join('')}</ol>${why}</div></div>`;
+}
+
 const pages = [];   /* every built page, for the sitemap */
 const summary = [];
 
 for (const key of Object.keys(MAP)) {
   const sub = MAP[key];
   const data = JSON.parse(execFileSync(process.execPath, [path.join(__dirname, 'extract.js'), path.join(ROOT, LABS[key])], { maxBuffer: 64 << 20 }).toString());
+  WORDS = data.words;
   const outDir = path.join(ROOT, key);
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
@@ -135,62 +185,91 @@ for (const key of Object.keys(MAP)) {
       isPartOf: { '@type': 'Course', name: sub.lab, url: SITE + sub.labUrl },
       publisher: { '@type': 'Organization', name: 'Learn with Famza', url: SITE + BASE } };
 
-    let h = head({ title, desc, url: SITE + url, ld: [lr, cr.ld] });
+    const exam = EXAM[ep.id] || { need: [], f: [], ex: null };
+    const quiz = pickQuiz(ep);
+    const kidQs = concepts.filter(c => c.dinner), homes = concepts.filter(c => c.home);
+
+    let h = head({ title, desc, url: SITE + url, ld: [lr, cr.ld], quiz: quiz.length > 0 });
     h += `<main>\n${cr.html}\n<header class="intro">
 <p class="kicker">${esc(sub.label)}${secLab ? ' · ' + esc(secLab) : ''}</p>
 <h1>${esc(m.h)}</h1>
-<p class="lede">${esc(`A simple explanation for O Level and IGCSE ${sub.label}: the big ${concepts.length > 1 ? 'ideas' : 'idea'}, ${words.length} key ${words.length === 1 ? 'word' : 'words'}, the mistakes people often make, and a story chapter to play.`)}</p>
-<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play this as a story</b><small>${esc(sub.lab)} · World ${worldNo[ep.world] || ''} “${esc(world)}”, chapter ${ep._ch}: “${esc(ep.title)}”</small></span><span class="go">Open ${esc(sub.lab)} →</span></a>
+<p class="lede">Three levels: start where you are, and climb when you're ready.</p>
+<nav class="levels" aria-label="Levels">
+<a class="lv1" href="#explore"><b>🌱 Explore</b><small>new to this? ages 8+</small></a>
+<a class="lv2" href="#understand"><b>🌿 Understand</b><small>ideas, words, practice</small></a>
+<a class="lv3" href="#exam"><b>🌳 Exam-ready</b><small>IGCSE definitions and formulas</small></a>
+</nav>
 </header>\n`;
 
-    if (concepts.length > 1) {
-      h += `<section><h2>The big ideas</h2>\n`;
-      concepts.forEach(c => { h += `<div class="idea"><h3>${esc(c.name)}</h3><p>${esc(c.sum)}</p></div>\n`; });
-      h += `</section>\n`;
-    } else if (concepts.length === 1) {
-      h += `<section><h2>${esc(concepts[0].name)}</h2><p>${esc(concepts[0].sum)}</p></section>\n`;
-    }
-
-    if (words.length) {
-      h += `<section><h2>Key words</h2>\n<dl class="words">\n`;
-      words.forEach(w => {
-        h += `<div class="word" id="w-${esc(w.id)}"><dt>${esc(cap(w.w))}${w.say ? ` <span class="say">(${esc(w.say)})</span>` : ''}${w.ur ? ` <span class="ur" lang="ur" dir="rtl">${esc(w.ur)}</span>` : ''}</dt>
-<dd><p>${esc(w.mean)}</p>${w.ex ? `<p class="ex">Example: ${esc(w.ex)}</p>` : ''}${w.formal ? `<details><summary>The exam-style definition</summary><p>${esc(w.formal)}</p></details>` : ''}${w.root ? `<p class="root">Where the word comes from: ${esc(w.root)}</p>` : ''}</dd></div>\n`;
-      });
-      h += `</dl>\n</section>\n`;
-    }
-
-    if (miscs.length) {
-      h += `<section><h2>Common mistakes</h2>\n<ul class="miscs">\n`;
-      miscs.forEach(x => { h += `<li><p>${esc(x.kid)}</p>${x.talk ? `<p class="talk"><b>Talk about it:</b> ${esc(x.talk.replace(/^Ask:\s*/, 'Ask: '))}</p>` : ''}</li>\n`; });
-      h += `</ul>\n</section>\n`;
-    }
-
-    const qs = concepts.filter(c => c.dinner);
-    if (qs.length) {
-      h += `<section><h2>Questions to think about</h2>\n`;
-      qs.forEach(c => {
+    /* ---- level 1: Explore ---- */
+    h += `<section class="level lv1" id="explore"><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2>
+<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play this as a story</b><small>${esc(sub.lab)} · World ${worldNo[ep.world] || ''} “${esc(world)}”, chapter ${ep._ch}: “${esc(ep.title)}”</small></span><span class="go">Open ${esc(sub.lab)} →</span></a>\n`;
+    if (kidQs.length) {
+      h += `<h3>Questions to think about</h3>\n`;
+      kidQs.forEach(c => {
         const { q, a } = splitQA(c.dinner);
         h += `<div class="q"><p>${esc(q)}</p>${a ? `<details><summary>Show the answer</summary><p>${esc(a)}</p></details>` : ''}</div>\n`;
       });
-      h += `</section>\n`;
     }
-
-    const homes = concepts.filter(c => c.home);
     if (homes.length) {
-      h += `<section><h2>Try it at home</h2>\n`;
+      h += `<h3>Try it at home</h3>\n`;
       homes.forEach(c => { h += `<div class="home"><p>${esc(c.home)}</p></div>\n`; });
-      h += `</section>\n`;
     }
+    h += `</section>\n`;
+
+    /* ---- level 2: Understand ---- */
+    h += `<section class="level lv2" id="understand"><h2><span>🌿</span> Understand <small>The big ideas, the key words, and a quick check. Ages 10 and up.</small></h2>\n`;
+    if (concepts.length) {
+      h += `<h3>The big ${concepts.length > 1 ? 'ideas' : 'idea'}</h3>\n`;
+      concepts.forEach(c => { h += `<div class="idea"><h4>${esc(c.name)}</h4><p>${esc(c.sum)}</p></div>\n`; });
+    }
+    if (words.length) {
+      h += `<h3>Key words</h3>\n<dl class="words">\n`;
+      words.forEach(w => {
+        h += `<div class="word" id="w-${esc(w.id)}"><dt>${esc(cap(w.w))}${w.say ? ` <span class="say">(${esc(w.say)})</span>` : ''}${w.ur ? ` <span class="ur" lang="ur" dir="rtl">${esc(w.ur)}</span>` : ''}</dt>
+<dd><p>${esc(w.mean)}</p>${w.ex ? `<p class="ex">Example: ${esc(w.ex)}</p>` : ''}${w.root ? `<p class="root">Where the word comes from: ${esc(w.root)}</p>` : ''}</dd></div>\n`;
+      });
+      h += `</dl>\n`;
+    }
+    if (miscs.length) {
+      h += `<h3>Common mistakes</h3>\n<ul class="miscs">\n`;
+      miscs.forEach(x => { h += `<li><p>${esc(x.kid)}</p>${x.talk ? `<p class="talk"><b>Talk about it:</b> ${esc(x.talk.replace(/^Ask:\s*/, 'Ask: '))}</p>` : ''}</li>\n`; });
+      h += `</ul>\n`;
+    }
+    if (quiz.length) {
+      h += `<h3 id="test">✏️ Test yourself</h3>
+<p class="hint">${quiz.length} questions. Tap an answer to check it. ${quiz.some(q => q.hard) ? '⭐ marks a harder one: have a go, or skip it.' : ''}</p>
+<div class="quiz">\n${quiz.map((q, i) => quizHtml(q, i)).join('\n')}\n<p class="score" aria-live="polite"></p>\n</div>\n`;
+    }
+    h += `</section>\n`;
+
+    /* ---- level 3: Exam-ready ---- */
+    const formal = words.filter(w => w.formal);
+    h += `<section class="level lv3" id="exam"><h2><span>🌳</span> Exam-ready <small>What the Cambridge IGCSE exam expects. For older learners, or anyone ready for more.</small></h2>\n`;
+    if (exam.need.length) {
+      h += `<h3>What you need to know</h3>\n<ul class="need">\n${exam.need.map(n => /^NEW:\s*/.test(n)
+        ? `<li class="new"><span class="tagnew">Not in the story yet</span> ${esc(n.replace(/^NEW:\s*/, ''))}</li>`
+        : `<li>${esc(n)}</li>`).join('\n')}\n</ul>\n`;
+    }
+    if (exam.f && exam.f.length) {
+      h += `<h3>Formulas</h3>\n<div class="formulas">\n${exam.f.map(f => `<div class="formula"><b>${esc(f[0])}</b><p class="fw">${esc(f[1])}</p>${f[2] ? `<p class="fs">${esc(f[2])}</p>` : ''}<p class="fu">Unit: ${esc(f[3])}</p></div>`).join('\n')}\n</div>\n`;
+    }
+    if (exam.ex) {
+      h += `<h3>Worked example</h3>\n<div class="worked"><p class="wq">${esc(exam.ex.q)}</p><ol>${exam.ex.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="wa"><b>Answer:</b> ${esc(exam.ex.a)}</p></div>\n`;
+    }
+    if (formal.length) {
+      h += `<h3>Exam definitions</h3>\n<dl class="defs">\n${formal.map(w => `<div><dt>${esc(cap(w.w))}</dt><dd>${esc(w.formal)}</dd></div>`).join('\n')}\n</dl>\n`;
+    }
+    h += `</section>\n`;
 
     h += `<nav class="pn" aria-label="More topics">${prev ? `<a href="${BASE}${key}/${sub.chapters[prev.id].slug}/">← ${esc(sub.chapters[prev.id].h)}</a>` : '<span></span>'}<a href="${BASE}${key}/">All ${esc(sub.label)} topics</a>${next ? `<a href="${BASE}${key}/${sub.chapters[next.id].slug}/">${esc(sub.chapters[next.id].h)} →</a>` : '<span></span>'}</nav>
-<p class="note">Written for children aged 8 and up and the grown-ups helping them. It builds the ideas behind Cambridge IGCSE ${esc(sub.label)} (${sub.igcse}), which covers much the same ground as Cambridge O Level ${esc(sub.label)} (${sub.olevel}).</p>
+<p class="note">Written for children aged 8 and up, older IGCSE learners, and the grown-ups helping them. It builds the ideas behind Cambridge IGCSE ${esc(sub.label)} (${sub.igcse}), which covers much the same ground as Cambridge O Level ${esc(sub.label)} (${sub.olevel}). “Exam-ready” follows the IGCSE syllabus; “(Extended)” marks the harder Extended-tier points.</p>
 </main>\n` + foot;
 
     fs.mkdirSync(path.join(outDir, m.slug), { recursive: true });
     fs.writeFileSync(path.join(outDir, m.slug, 'index.html'), h);
     pages.push(url);
-    summary.push({ key, slug: m.slug, words: words.length, ideas: concepts.length, miscs: miscs.length });
+    summary.push({ key, slug: m.slug, words: words.length, ideas: concepts.length, miscs: miscs.length, quiz: quiz.length, need: exam.need.length });
   });
 
   /* the subject's topic list, grouped by syllabus area */
@@ -239,5 +318,6 @@ ${all.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sm);
 
 console.log(`built ${summary.length} topic pages + ${Object.keys(MAP).length} subject lists; sitemap has ${all.length + 2} addresses`);
-const thin = summary.filter(s => !s.words || !s.ideas || !s.miscs);
+const thin = summary.filter(s => !s.words || !s.ideas || !s.miscs || s.quiz < 3 || !s.need);
+console.log('quiz questions:', summary.reduce((n, s) => n + s.quiz, 0), '· pages with a worked example:', Object.values(EXAM).filter(e => e.ex).length);
 if (thin.length) console.log('pages missing a section:', thin);

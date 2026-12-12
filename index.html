@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#1f4e5f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Learn with Famza">
-<meta property="og:title" content="Learn with Famza: O Level Maths and Physics through stories">
+<meta property="og:title" content="Learn with Famza: O Level and IGCSE Physics and Maths through stories">
 <meta property="og:description" content="Free, story-first lessons for O Level and IGCSE. Follow a mystery, guess, play, then learn the idea for real. No accounts, no ads.">
 <meta property="og:url" content="https://ansmou.github.io/learnwithfamza/">
 <meta name="twitter:card" content="summary">
@@ -42,6 +42,7 @@
   .hero h1{margin:0 0 10px;font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.5px}
   .hero p{margin:0 0 22px;font-size:1.15rem;max-width:560px;color:#e5f2f2}
   .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px;padding:0;list-style:none}
+  .hero .status{font-size:.95rem;margin:-8px 0 22px;color:#e5f2f2}
   .pills li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600}
   .btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#2a1a02;font-weight:800;text-decoration:none;border:none;border-radius:999px;padding:12px 22px;min-height:48px;font-size:1rem;box-shadow:0 4px 0 var(--sunDk);cursor:pointer;font-family:inherit}
   .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sunDk)}
@@ -91,6 +92,11 @@
   /* about */
   .about{background:#eef5f3;border-radius:24px;padding:28px}
   .about p{max-width:680px;margin:0 0 10px}
+  .about h3{margin:0 0 8px;font-size:1.15rem}
+  .story{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:12px 0}
+  .story > div{background:#fff;border-radius:18px;padding:20px}
+  .story .kids{background:#fff3dc}
+  .about .open{font-weight:700;color:var(--teal);margin:0}
   .name{font-weight:800;color:var(--teal)}
   footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   a:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
@@ -105,14 +111,15 @@
   <div class="top">
     <a class="logo" href="./"><span>🦉</span>Learn with Famza</a>
     <nav aria-label="Sections">
-      <a href="#labs">Labs</a><a href="physics/">Physics topics</a><a href="maths/">Maths topics</a><a href="#method">How it works</a><a href="#subjects">Subjects</a><a href="#parents">For parents</a>
+      <a href="#labs">Labs</a><a href="physics/">Physics topics</a><a href="maths/">Maths topics</a><a href="#method">How it works</a><a href="#subjects">Subjects</a><a href="#parents">For parents</a><a href="#story">Our story</a>
     </nav>
   </div>
 
   <header class="hero">
-    <h1>O Level Maths and Physics,<br>one story at a time.</h1>
+    <h1>O Level and IGCSE science and maths,<br>one story at a time.</h1>
     <p>Follow a mystery, make a guess, play with it, then learn the idea for real. Free, story-first lessons for children aged 8 and up, and for the parents teaching them at home.</p>
     <ul class="pills"><li>Free</li><li>No accounts</li><li>No ads</li><li>Phone, tablet or laptop</li></ul>
+    <p class="status"><b>Open now:</b> Physics, 53 story chapters in 7 worlds · Maths, World 1 of 7 (number basics). More chapters and subjects are on the way.</p>
     <div class="btns">
       <a class="btn" href="#labs">▶ Start learning</a>
       <a class="btn ghost" href="#parents">For parents</a>
@@ -124,13 +131,13 @@
     <p class="lead">Each lab is a story you play through, chapter by chapter. Progress is kept on your device, so you can carry on where you stopped.</p>
     <div class="grid">
       <a class="card lab" href="/physics-lab/" data-g="physics-lab">
-        <div class="head"><div class="ico" style="background:#dbe7ff">🔬</div><div><h3>Physics Lab</h3><div class="tag">IGCSE Physics 0625 · O Level 5054</div></div></div>
+        <div class="head"><div class="ico" style="background:#dbe7ff">🔬</div><div><h3>Physics Lab</h3><div class="tag">IGCSE Physics 0625 · O Level 5054 · 53 chapters</div></div></div>
         <p>Khala Zara's rooftop workshop. Seven story worlds: motion and forces, heat, waves and light, electricity and magnets, atoms, space, and how scientists work. Every idea starts with something you can see and try.</p>
         <div class="foot"><span class="badge" hidden></span><span class="go">Open Physics Lab →</span></div>
       </a>
       <a class="card lab" href="/maths-lab/" data-g="maths-lab">
-        <div class="head"><div class="ico" style="background:#e2f0d0">🔦</div><div><h3>Maths Lab</h3><div class="tag">IGCSE Maths 0580 · O Level 4024</div></div></div>
-        <p>The Pebblewick lighthouse has gone dark. Build maths from the real basics: place value, primes, squares, negatives. World 1 is open, more worlds are on the way.</p>
+        <div class="head"><div class="ico" style="background:#e2f0d0">🔦</div><div><h3>Maths Lab</h3><div class="tag">IGCSE Maths 0580 · O Level 4024 · World 1 of 7 open</div></div></div>
+        <p>The Pebblewick lighthouse has gone dark. Build maths from the real basics: place value, primes, squares, negatives. World 1 (6 chapters) is open now. Algebra, shapes, measures, data and chance come in the next six worlds.</p>
         <div class="foot"><span class="badge" hidden></span><span class="go">Open Maths Lab →</span></div>
       </a>
     </div>
@@ -140,7 +147,7 @@
 
   <section id="method" aria-labelledby="method-h">
     <h2 id="method-h">How it works</h2>
-    <p class="lead">Children remember what they figured out themselves. Every chapter follows the same simple loop.</p>
+    <p class="lead">Children remember what they figured out themselves. Every chapter follows the same simple loop, and every topic page has three levels: 🌱 <b>Explore</b> for young learners, 🌿 <b>Understand</b> for the key words and ideas, and 🌳 <b>Exam-ready</b> for IGCSE definitions, formulas and practice.</p>
     <ol class="steps grid">
       <li class="card"><h3>A mystery</h3><p>Something strange happens in the story, and the characters need help working out why.</p></li>
       <li class="card"><h3>Guess first</h3><p>Before any explaining, the child makes a prediction. Being wrong is part of the fun.</p></li>
@@ -153,8 +160,8 @@
     <h2 id="subjects-h">O Level subjects</h2>
     <p class="lead">We are building one lab at a time. Physics and Maths are open; the rest of the main O Level subjects are coming.</p>
     <ul class="subjects">
-      <li class="live"><b>Physics</b><small>O Level 5054 · IGCSE 0625</small><span class="st">● Open now</span></li>
-      <li class="live"><b>Mathematics</b><small>O Level 4024 · IGCSE 0580</small><span class="st">● World 1 open</span></li>
+      <li class="live"><b>Physics</b><small>O Level 5054 · IGCSE 0625</small><span class="st">● 53 chapters open</span></li>
+      <li class="live"><b>Mathematics</b><small>O Level 4024 · IGCSE 0580</small><span class="st">● World 1 of 7 open</span></li>
       <li><b>Chemistry</b><small>O Level 5070 · IGCSE 0620</small><span class="st">Coming soon</span></li>
       <li><b>Biology</b><small>O Level 5090 · IGCSE 0610</small><span class="st">Coming soon</span></li>
       <li><b>Additional Mathematics</b><small>O Level 4037</small><span class="st">Coming soon</span></li>
@@ -199,10 +206,22 @@
     </div>
   </section>
 
-  <section class="about" aria-labelledby="about-h">
-    <h2 id="about-h">Why "Famza"?</h2>
-    <p>Learn with Famza began at home, built by a parent for two children, <span class="name">Fa</span>tima and Ha<span class="name">mza</span>. They are the first learners on every chapter, and what makes them curious, what confuses them and what they still remember a week later shapes what comes next.</p>
-    <p>Now it is open to any family who wants to learn this way.</p>
+  <section class="about" id="story" aria-labelledby="about-h">
+    <h2 id="about-h">Our story</h2>
+    <div class="story">
+      <div>
+        <h3>Why I started this</h3>
+        <p>We homeschool our children. From the start I wanted them to be genuinely interested in what they learn, not to cram facts the night before a test and forget them a week later.</p>
+        <p>So we began explaining things the way children actually understand them: a puzzle first, a guess, something to play with, and only then the proper name for the idea. When a concept is understood, it stays. Learn with Famza is that way of teaching, written down so that any family can use it.</p>
+      </div>
+      <div class="kids">
+        <h3>Fatima and Hamza's platform</h3>
+        <p>The name is theirs: <span class="name">Fa</span>tima + Ha<span class="name">mza</span> = <b>Famza</b>.</p>
+        <p>They are the first learners on every chapter. Their questions, their wrong guesses and the things they still remember a week later decide what gets built next and what gets rewritten.</p>
+        <p>This is their effort as much as ours: every child who learns something here is learning it the way Fatima and Hamza helped shape. It is their gift to other children learning at home.</p>
+      </div>
+    </div>
+    <p class="open">Free for every learner, wherever they are.</p>
   </section>
 
   <footer>

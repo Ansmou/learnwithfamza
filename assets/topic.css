@@ -55,3 +55,61 @@ details p{background:#f4f8f7;border-radius:10px;padding:10px 12px;margin:6px 0 0
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media (max-width:600px){body{font-size:16px}.logo{white-space:nowrap}.top nav{gap:12px;font-size:.9rem}.top nav a:last-child{display:none}.play .go{width:100%;text-align:center}}
+/* ---- three levels ---- */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 0}
+.levels a{display:block;text-decoration:none;color:var(--ink);border-radius:16px;padding:12px 14px;border:2px solid transparent}
+.levels a b{display:block;font-size:1.02rem}
+.levels a small{display:block;color:var(--soft);font-size:.84rem;line-height:1.3}
+.levels .lv1,.level.lv1 h2{background:#e8f5e1}
+.levels .lv2,.level.lv2 h2{background:#e2f1ee}
+.levels .lv3,.level.lv3 h2{background:#fdeed6}
+.levels a:hover{border-color:var(--teal)}
+.level{margin:0 0 40px;scroll-margin-top:10px}
+.level h2{border-radius:16px;padding:12px 16px;margin:0 0 16px;font-size:1.4rem}
+.level h2 small{display:block;font-size:.88rem;font-weight:500;color:var(--soft);letter-spacing:0}
+.level h3{font-size:1.15rem;margin:22px 0 10px}
+.level h4{font-size:1.05rem;margin:0 0 4px}
+.level .play{margin:0 0 6px}
+/* ---- Test yourself ---- */
+.hint{color:var(--soft);font-size:.92rem;margin:0 0 10px}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.qq{margin:0 0 10px;font-weight:600}
+.qq .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.85rem;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{font:inherit;text-align:left;background:#f7f3ea;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--teal)}
+.opts button:disabled{cursor:default}
+.opts button.ok{background:#e1f3e4;border-color:#2d7a3c}
+.opts button.no{background:#fbe4e2;border-color:#c0392b}
+.ord button[data-pos]::before{content:attr(data-pos);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;margin-right:8px}
+.numrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.numrow input{font:inherit;width:120px;padding:9px 10px;border:2px solid var(--line);border-radius:10px}
+.numrow .check{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.why{margin-top:10px;background:#f4f8f7;border-radius:12px;padding:10px 12px}
+.why p{margin:0 0 6px}
+.why ol{margin:0 0 6px;padding-left:22px}
+.why .res{font-weight:800}
+.qz.right .res{color:#2d7a3c}
+.qz.wrong .res{color:#b03a2e}
+.score{font-weight:800;color:var(--teal);margin:6px 0 0}
+.star{font-size:.95rem}
+/* ---- Exam-ready ---- */
+.need{margin:0;padding-left:20px}
+.need li{margin:0 0 8px}
+.need li.new{list-style:none;margin-left:-20px;background:#fff7e8;border:1px dashed #e7b65b;border-radius:12px;padding:8px 12px}
+.tagnew{display:inline-block;background:#e7b65b;color:#2a1a02;font-size:.75rem;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:4px}
+.formulas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.formula{background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:12px 14px}
+.formula b{display:block;font-size:.92rem;color:var(--soft)}
+.formula .fw{margin:4px 0;font-weight:600}
+.formula .fs{margin:0 0 4px;font-family:Cambria,'Times New Roman',serif;font-size:1.25rem;font-style:italic}
+.formula .fu{margin:0;font-size:.88rem;color:var(--soft)}
+.worked{background:#fffdf7;border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:0 14px 14px 0;padding:12px 16px}
+.worked .wq{font-weight:600;margin:0 0 6px}
+.worked ol{margin:0 0 8px;padding-left:22px}
+.worked .wa{margin:0}
+.defs{margin:0}
+.defs div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 10px}
+.defs dt{font-weight:800}
+.defs dd{margin:4px 0 0}
+@media (max-width:600px){.levels{grid-template-columns:1fr}.levels a{padding:10px 12px}}
