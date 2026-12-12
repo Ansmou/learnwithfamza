@@ -83,6 +83,7 @@ module.exports = {
     worlds: { number: 'The Lighthouse Locks' },
     sections: { '1': 'Number' },
     /* the Maths Lab rooms are chapter numbers, not syllabus sections, so every chapter here sits under "Number" */
+    inOrder: true,
     sectionOf: () => '1',
     chapters: {
       'num-place': { slug: 'place-value', h: 'Place Value: Hundreds, Tens and Ones' },

@@ -55,3 +55,25 @@
     }
   });
 })();
+
+/* the three levels are folded <details>: a level link (or a #link on arrival) opens its level first */
+(function () {
+  'use strict';
+  function openTo(id) {
+    var d = id && document.getElementById(id);
+    if (!d) return;
+    var lv = d.closest ? d.closest('details.level') : null;
+    if (lv && !lv.open) lv.open = true;
+    d.scrollIntoView({ block: 'start' });
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!document.getElementById(id)) return;
+    ev.preventDefault();
+    openTo(id);
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  });
+  if (location.hash) openTo(decodeURIComponent(location.hash.slice(1)));
+})();

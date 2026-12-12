@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://ansmou.github.io/learnwithfamza/physics/ldr-thermistor-relay/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="/learnwithfamza/assets/topic.css">
 <script src="/learnwithfamza/assets/quiz.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Sensors and Relays: LDR and Thermistor","description":"An LDR is a resistor whose resistance depends on light: LOW in bright light and HIGH in the dark.","url":"https://ansmou.github.io/learnwithfamza/physics/ldr-thermistor-relay/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"O Level / IGCSE Physics","audience":{"@type":"EducationalAudience","educationalRole":"student"},"teaches":["Sensors: LDR and thermistor","Relay: a small current switches a big circuit"],"keywords":"LDR, thermistor, relay","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge O Level Physics (5054)"},{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge IGCSE Physics (0625): 4.3 Electric circuits"}],"isPartOf":{"@type":"Course","name":"Physics Lab","url":"https://ansmou.github.io/physics-lab/"},"publisher":{"@type":"Organization","name":"Learn with Famza","url":"https://ansmou.github.io/learnwithfamza/"}}</script>
@@ -28,23 +29,23 @@
 <header class="intro">
 <p class="kicker">Physics · 4.3 Electric circuits</p>
 <h1>Sensors and Relays: LDR and Thermistor</h1>
-<p class="lede">Three levels: start where you are, and climb when you're ready.</p>
+<a class="play" href="/physics-lab/"><span class="ico">🔬</span><span><b>Play this as a story</b><small>In Physics Lab, pick World 4 “Sparks &amp; Magnets”, chapter 11: “The Lamp That Thinks”.</small></span><span class="go">Open Physics Lab →</span></a>
+<p class="lede">Or learn it here in three levels: start where you are, and climb when you're ready.</p>
 <nav class="levels" aria-label="Levels">
 <a class="lv1" href="#explore"><b>🌱 Explore</b><small>new to this? ages 8+</small></a>
 <a class="lv2" href="#understand"><b>🌿 Understand</b><small>ideas, words, practice</small></a>
 <a class="lv3" href="#exam"><b>🌳 Exam-ready</b><small>IGCSE definitions and formulas</small></a>
 </nav>
 </header>
-<section class="level lv1" id="explore"><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2>
-<a class="play" href="/physics-lab/"><span class="ico">🔬</span><span><b>Play this as a story</b><small>Physics Lab · World 4 “Sparks &amp; Magnets”, chapter 11: “The Lamp That Thinks”</small></span><span class="go">Open Physics Lab →</span></a>
+<details class="level lv1" id="explore" open><summary><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2></summary>
 <h3>Questions to think about</h3>
 <div class="q"><p>A street lamp has an LDR that notices dusk. In the dark, does the LDR let more current through or less? Why? And what about a thermistor that gets hot?</p><details><summary>Show the answer</summary><p>Less in the dark, because its resistance is high. More when hot, because the thermistor’s resistance falls.</p></details></div>
 <div class="q"><p>Zara’s lamp has its own battery, and no wire joins it to the sensor loop. So how can the little loop switch the lamp ON and OFF? Why is that useful?</p><details><summary>Show the answer</summary><p>The coil is an electromagnet that pulls the lever. A small, safe circuit can switch a big circuit.</p></details></div>
 <h3>Try it at home</h3>
 <div class="home"><p>Ask a grown-up for a small solar garden light. In the afternoon, cover its top with a cup or put it in a dark cupboard: its light sensor (it may be an LDR) is in the dark, so it switches ON. Take the cup away and it switches OFF. Only use a battery garden light. Never open it and never touch mains wires.</p></div>
 <div class="home"><p>Ask a grown-up to listen when the fridge starts up: the click you hear may be a relay, a switch moved by an electromagnet. Do not open or touch anything at the back of the fridge. Never touch mains wires or sockets.</p></div>
-</section>
-<section class="level lv2" id="understand"><h2><span>🌿</span> Understand <small>The big ideas, the key words, and a quick check. Ages 10 and up.</small></h2>
+</details>
+<details class="level lv2" id="understand"><summary><h2><span>🌿</span> Understand <small>The big ideas, the key words, and a quick check. Ages 10 and up.</small></h2></summary>
 <h3>The big ideas</h3>
 <div class="idea"><h4>Sensors: LDR and thermistor</h4><p>An LDR is a resistor whose resistance depends on light: LOW in bright light and HIGH in the dark. A thermistor (the usual kind) depends on heat: LOW when hot and HIGH when cold. With the same battery, current = voltage ÷ resistance, so a low resistance gives a big current and a high one gives a small current. The size of the current tells you how bright or how hot it is.</p></div>
 <div class="idea"><h4>Relay: a small current switches a big circuit</h4><p>A relay is a switch moved by an electromagnet. A small current in its coil pulls a lever, and the lever opens or closes a SEPARATE circuit that can carry a much bigger current. A spring puts the lever back when the pull gets too weak. The relay does not sense anything by itself: the LDR or thermistor changes the current in the coil, and the relay obeys.</p></div>
@@ -76,8 +77,8 @@
 <div class="qz" data-t="pick" data-a="1"><p class="qq"><span class="n">4</span>A thermistor (the usual kind) sits in a fridge. The door is left open and the inside warms up. What happens to the thermistor’s resistance?</p><div class="opts"><button type="button" data-i="0">It gets bigger, like a metal wire</button><button type="button" data-i="1">It gets smaller, so the current rises</button><button type="button" data-i="2">It stays the same, since it is a resistor</button></div><div class="why" hidden><p class="res"></p><p>The usual kind of thermistor has a LOW resistance when it is hot. As the fridge warms up, the resistance falls and the current rises, which a circuit can use to sound a warning.</p></div></div>
 <p class="score" aria-live="polite"></p>
 </div>
-</section>
-<section class="level lv3" id="exam"><h2><span>🌳</span> Exam-ready <small>What the Cambridge IGCSE exam expects. For older learners, or anyone ready for more.</small></h2>
+</details>
+<details class="level lv3" id="exam"><summary><h2><span>🌳</span> Exam-ready <small>What the Cambridge IGCSE exam expects. For older learners, or anyone ready for more.</small></h2></summary>
 <h3>What you need to know</h3>
 <ul class="need">
 <li>A light-dependent resistor (LDR) has a high resistance in the dark and a low resistance in bright light.</li>
@@ -91,7 +92,7 @@
 <div><dt>Thermistor</dt><dd>A thermistor is a resistor whose resistance changes with temperature. For the common NTC (negative temperature coefficient) thermistor, the resistance decreases as the temperature increases. Thermistors are used as temperature sensors, for example in fire alarms, thermostats and electronic thermometers.</dd></div>
 <div><dt>Relay</dt><dd>A relay is an electrically operated switch. A small current in the relay’s coil makes an electromagnet, which attracts a soft iron armature and moves a set of contacts. The contacts switch a second circuit, which can carry a much larger current and is electrically separate from the coil circuit. A relay lets a small, safe current control a large or dangerous one.</dd></div>
 </dl>
-</section>
+</details>
 <nav class="pn" aria-label="More topics"><a href="/learnwithfamza/physics/transformers/">← Transformers: Step-Up and Step-Down</a><a href="/learnwithfamza/physics/">All Physics topics</a><a href="/learnwithfamza/physics/electrical-safety-fuses-earth-wire/">Electrical Safety: Fuses and the Earth Wire →</a></nav>
 <p class="note">Written for children aged 8 and up, older IGCSE learners, and the grown-ups helping them. It builds the ideas behind Cambridge IGCSE Physics (0625), which covers much the same ground as Cambridge O Level Physics (5054). “Exam-ready” follows the IGCSE syllabus; “(Extended)” marks the harder Extended-tier points.</p>
 </main>

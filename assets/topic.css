@@ -1,7 +1,7 @@
 /* Learn with Famza: topic pages and subject lists (the hub page keeps its own styles) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--ink:#1d3540;--soft:#4b6672;--teal:#1f4e5f;--sun:#f4a43a;--sunDk:#b96d10;--paper:#fffaf1;--line:#ecdfc8;--card:#fff}
-body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+:root{--ink:#3a2418;--soft:#6b4a36;--teal:#1f4e5f;--sun:#ffb64d;--sunDk:#b96d10;--paper:#fff6e6;--line:#ecd3b0;--card:#fff;--wood:#8a5530}
+body{margin:0;font-family:'Quicksand','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-weight:500;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
 a{color:var(--teal)}
 .wrap{max-width:780px;margin:0 auto;padding:0 20px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
@@ -16,12 +16,13 @@ a{color:var(--teal)}
 .kicker{margin:0;font-size:.85rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--sunDk)}
 h1{font-size:clamp(1.8rem,4.5vw,2.5rem);line-height:1.15;margin:6px 0 12px;letter-spacing:-.4px}
 .lede{font-size:1.12rem;margin:0 0 20px}
-.play{display:flex;align-items:center;gap:14px;background:var(--teal);color:#fff;text-decoration:none;border-radius:20px;padding:14px 18px;flex-wrap:wrap}
+.play{display:flex;align-items:center;gap:14px;background:var(--teal);color:#fff;text-decoration:none;border-radius:22px;padding:16px 18px;flex-wrap:wrap;margin:0 0 18px;border:3px solid #163a47;box-shadow:0 5px 0 #163a47}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 #163a47}
 .play .ico{font-size:2rem;background:rgba(255,255,255,.15);border-radius:14px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex:none}
 .play b{display:block;font-size:1.05rem}
 .play small{display:block;color:#d8eaea;font-size:.88rem;line-height:1.35}
 .play > span:nth-child(2){flex:1;min-width:200px}
-.play .go{background:var(--sun);color:#2a1a02;font-weight:800;border-radius:999px;padding:8px 16px;font-size:.92rem;box-shadow:0 3px 0 var(--sunDk)}
+.play .go{background:var(--sun);color:#2a1a02;font-weight:800;border-radius:999px;padding:10px 18px;min-height:48px;display:inline-flex;align-items:center;font-size:1rem;border:3px solid var(--wood);box-shadow:0 3px 0 var(--wood)}
 section{margin:0 0 34px}
 h2{font-size:1.45rem;margin:0 0 12px;letter-spacing:-.2px}
 h3{font-size:1.1rem;margin:0 0 4px}
@@ -64,7 +65,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 .levels .lv2,.level.lv2 h2{background:#e2f1ee}
 .levels .lv3,.level.lv3 h2{background:#fdeed6}
 .levels a:hover{border-color:var(--teal)}
-.level{margin:0 0 40px;scroll-margin-top:10px}
+.level{margin:0 0 16px;scroll-margin-top:10px}
+.level[open]{margin-bottom:36px}
+.level > summary{list-style:none;cursor:pointer;border-radius:16px}
+.level > summary::-webkit-details-marker{display:none}
+.level > summary h2{position:relative;padding-right:52px!important;margin:0!important}
+.level > summary h2::after{content:'+';position:absolute;right:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--soft)}
+.level[open] > summary h2::after{content:'−'}
+.level[open] > summary h2{margin-bottom:16px!important}
+.level > summary:hover h2{outline:2px solid var(--line)}
+.level:not([open]) > summary h2 small::after{content:' Tap to open.';font-weight:700;color:var(--teal)}
 .level h2{border-radius:16px;padding:12px 16px;margin:0 0 16px;font-size:1.4rem}
 .level h2 small{display:block;font-size:.88rem;font-weight:500;color:var(--soft);letter-spacing:0}
 .level h3{font-size:1.15rem;margin:22px 0 10px}
@@ -76,15 +86,15 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 .qq{margin:0 0 10px;font-weight:600}
 .qq .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:.85rem;margin-right:8px}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opts button{font:inherit;text-align:left;background:#f7f3ea;border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--ink)}
+.opts button{font:inherit;font-weight:600;text-align:left;background:#fff6e6;border:3px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;cursor:pointer;color:var(--ink)}
 .opts button:hover:not(:disabled){border-color:var(--teal)}
 .opts button:disabled{cursor:default}
 .opts button.ok{background:#e1f3e4;border-color:#2d7a3c}
 .opts button.no{background:#fbe4e2;border-color:#c0392b}
 .ord button[data-pos]::before{content:attr(data-pos);display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.8rem;margin-right:8px}
 .numrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.numrow input{font:inherit;width:120px;padding:9px 10px;border:2px solid var(--line);border-radius:10px}
-.numrow .check{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.numrow input{font:inherit;width:120px;min-height:48px;padding:9px 10px;border:2px solid var(--line);border-radius:10px}
+.numrow .check{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:none;border-radius:999px;padding:10px 20px;min-height:48px;cursor:pointer}
 .why{margin-top:10px;background:#f4f8f7;border-radius:12px;padding:10px 12px}
 .why p{margin:0 0 6px}
 .why ol{margin:0 0 6px;padding-left:22px}
@@ -113,3 +123,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 .defs dt{font-weight:800}
 .defs dd{margin:4px 0 0}
 @media (max-width:600px){.levels{grid-template-columns:1fr}.levels a{padding:10px 12px}}
+/* small type a child can read; no motion for those who ask for none */
+.levels a small,.hint,.crumbs,.note,.topics small,.formula .fu,.formula b{font-size:.92rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.play:active{transform:none}}

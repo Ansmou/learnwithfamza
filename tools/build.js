@@ -55,6 +55,7 @@ function head({ title, desc, url, ld, quiz }) {
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="${BASE}assets/topic.css">${quiz ? `\n<script src="${BASE}assets/quiz.js" defer></script>` : ''}
 ${ld.map(o => `<script type="application/ld+json">${jsonld(o)}</script>`).join('\n')}
 </head>
@@ -189,11 +190,18 @@ for (const key of Object.keys(MAP)) {
     const quiz = pickQuiz(ep);
     const kidQs = concepts.filter(c => c.dinner), homes = concepts.filter(c => c.home);
 
-    let h = head({ title, desc, url: SITE + url, ld: [lr, cr.ld], quiz: quiz.length > 0 });
+    let h = head({ title, desc, url: SITE + url, ld: [lr, cr.ld], quiz: true });
+    /* Maths Lab opens a world's chapters in order; Physics Lab opens them all */
+    const where = `World ${worldNo[ep.world] || ''} “${esc(world)}”, chapter ${ep._ch}: “${esc(ep.title)}”`;
+    const tip = sub.inOrder && ep._ch > 1
+      ? `${where}. Chapters open one by one, so start at chapter 1 of this world and play up to it.`
+      : `In ${esc(sub.lab)}, pick ${where}.`;
+    const playCard = `<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play this as a story</b><small>${tip}</small></span><span class="go">Open ${esc(sub.lab)} →</span></a>`;
     h += `<main>\n${cr.html}\n<header class="intro">
 <p class="kicker">${esc(sub.label)}${secLab ? ' · ' + esc(secLab) : ''}</p>
 <h1>${esc(m.h)}</h1>
-<p class="lede">Three levels: start where you are, and climb when you're ready.</p>
+${playCard}
+<p class="lede">Or learn it here in three levels: start where you are, and climb when you're ready.</p>
 <nav class="levels" aria-label="Levels">
 <a class="lv1" href="#explore"><b>🌱 Explore</b><small>new to this? ages 8+</small></a>
 <a class="lv2" href="#understand"><b>🌿 Understand</b><small>ideas, words, practice</small></a>
@@ -201,9 +209,8 @@ for (const key of Object.keys(MAP)) {
 </nav>
 </header>\n`;
 
-    /* ---- level 1: Explore ---- */
-    h += `<section class="level lv1" id="explore"><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2>
-<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play this as a story</b><small>${esc(sub.lab)} · World ${worldNo[ep.world] || ''} “${esc(world)}”, chapter ${ep._ch}: “${esc(ep.title)}”</small></span><span class="go">Open ${esc(sub.lab)} →</span></a>\n`;
+    /* ---- level 1: Explore (open; the other two levels start folded so a child sees one short level at a time) ---- */
+    h += `<details class="level lv1" id="explore" open><summary><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2></summary>\n`;
     if (kidQs.length) {
       h += `<h3>Questions to think about</h3>\n`;
       kidQs.forEach(c => {
@@ -215,10 +222,10 @@ for (const key of Object.keys(MAP)) {
       h += `<h3>Try it at home</h3>\n`;
       homes.forEach(c => { h += `<div class="home"><p>${esc(c.home)}</p></div>\n`; });
     }
-    h += `</section>\n`;
+    h += `</details>\n`;
 
     /* ---- level 2: Understand ---- */
-    h += `<section class="level lv2" id="understand"><h2><span>🌿</span> Understand <small>The big ideas, the key words, and a quick check. Ages 10 and up.</small></h2>\n`;
+    h += `<details class="level lv2" id="understand"><summary><h2><span>🌿</span> Understand <small>The big ideas, the key words, and a quick check. Ages 10 and up.</small></h2></summary>\n`;
     if (concepts.length) {
       h += `<h3>The big ${concepts.length > 1 ? 'ideas' : 'idea'}</h3>\n`;
       concepts.forEach(c => { h += `<div class="idea"><h4>${esc(c.name)}</h4><p>${esc(c.sum)}</p></div>\n`; });
@@ -241,11 +248,11 @@ for (const key of Object.keys(MAP)) {
 <p class="hint">${quiz.length} questions. Tap an answer to check it. ${quiz.some(q => q.hard) ? '⭐ marks a harder one: have a go, or skip it.' : ''}</p>
 <div class="quiz">\n${quiz.map((q, i) => quizHtml(q, i)).join('\n')}\n<p class="score" aria-live="polite"></p>\n</div>\n`;
     }
-    h += `</section>\n`;
+    h += `</details>\n`;
 
     /* ---- level 3: Exam-ready ---- */
     const formal = words.filter(w => w.formal);
-    h += `<section class="level lv3" id="exam"><h2><span>🌳</span> Exam-ready <small>What the Cambridge IGCSE exam expects. For older learners, or anyone ready for more.</small></h2>\n`;
+    h += `<details class="level lv3" id="exam"><summary><h2><span>🌳</span> Exam-ready <small>What the Cambridge IGCSE exam expects. For older learners, or anyone ready for more.</small></h2></summary>\n`;
     if (exam.need.length) {
       h += `<h3>What you need to know</h3>\n<ul class="need">\n${exam.need.map(n => /^NEW:\s*/.test(n)
         ? `<li class="new"><span class="tagnew">Not in the story yet</span> ${esc(n.replace(/^NEW:\s*/, ''))}</li>`
@@ -260,7 +267,7 @@ for (const key of Object.keys(MAP)) {
     if (formal.length) {
       h += `<h3>Exam definitions</h3>\n<dl class="defs">\n${formal.map(w => `<div><dt>${esc(cap(w.w))}</dt><dd>${esc(w.formal)}</dd></div>`).join('\n')}\n</dl>\n`;
     }
-    h += `</section>\n`;
+    h += `</details>\n`;
 
     h += `<nav class="pn" aria-label="More topics">${prev ? `<a href="${BASE}${key}/${sub.chapters[prev.id].slug}/">← ${esc(sub.chapters[prev.id].h)}</a>` : '<span></span>'}<a href="${BASE}${key}/">All ${esc(sub.label)} topics</a>${next ? `<a href="${BASE}${key}/${sub.chapters[next.id].slug}/">${esc(sub.chapters[next.id].h)} →</a>` : '<span></span>'}</nav>
 <p class="note">Written for children aged 8 and up, older IGCSE learners, and the grown-ups helping them. It builds the ideas behind Cambridge IGCSE ${esc(sub.label)} (${sub.igcse}), which covers much the same ground as Cambridge O Level ${esc(sub.label)} (${sub.olevel}). “Exam-ready” follows the IGCSE syllabus; “(Extended)” marks the harder Extended-tier points.</p>
