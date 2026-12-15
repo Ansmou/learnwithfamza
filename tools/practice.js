@@ -356,3 +356,5 @@ module.exports = {
     { t: 'Put one pair of brackets into 2 + 3 × 4 − 1 = 19 to make it correct.', m: 1, ms: ['(2 + 3) × 4 − 1 = 19'] }
   ]
 };
+
+[2, 3, 4, 5, 6, 7].forEach(n => Object.assign(module.exports, require('./maths-w' + n + '.js').practice));

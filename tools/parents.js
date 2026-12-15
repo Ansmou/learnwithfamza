@@ -66,7 +66,7 @@ module.exports = function ({ SITE, BASE, SUBJ, EXAM, PRACTICE, head, foot, crumb
 <li>Redo one quiz from the week that went less well.</li>
 <li>Older learners: try the week's “Exam-style practice” on paper, then mark it with the mark scheme.</li></ol></div>
 </div>
-<p class="note">At four chapters a week, Physics (${SUBJ.physics ? SUBJ.physics.eps.length : 0} chapters) takes about ${SUBJ.physics ? Math.ceil(SUBJ.physics.eps.length / 4) : 0} weeks, and Maths World 1 (${SUBJ.maths ? SUBJ.maths.eps.length : 0} chapters) under two weeks. Go slower if a topic is new: understanding matters more than speed.</p>
+<p class="note">At four chapters a week, Physics (${SUBJ.physics ? SUBJ.physics.eps.length : 0} chapters) takes about ${SUBJ.physics ? Math.ceil(SUBJ.physics.eps.length / 4) : 0} weeks, and Maths Lab (${SUBJ.maths ? SUBJ.maths.eps.length : 0} chapters in ${SUBJ.maths ? Object.keys(SUBJ.maths.sub.worlds).length : 0} worlds) about ${SUBJ.maths ? Math.ceil(SUBJ.maths.eps.length / 4) : 0} weeks. Go slower if a topic is new: understanding matters more than speed.</p>
 </section>
 `;
 
@@ -82,7 +82,7 @@ module.exports = function ({ SITE, BASE, SUBJ, EXAM, PRACTICE, head, foot, crumb
 <p class="big">${t.coreIn} of ${t.core}</p><p>Core points are taught in a story chapter (${pct(t.coreIn, t.core)}%).</p>
 <p>${t.core - t.coreIn} more Core ${t.core - t.coreIn === 1 ? 'point is' : 'points are'} on the topic pages but not in the story yet.</p>
 <p>Extended tier: ${t.extIn} of ${t.ext} points are in the story.</p>
-${sub.later ? `<p><b>Only the first area, Number, is built so far.</b> ${Object.keys(sub.later).length} more syllabus areas are still to come, so these figures are for Number only.</p>` : ''}</div>\n`;
+${sub.coverNote ? `<p><b>${esc(sub.coverNote)}</b></p>` : ''}</div>\n`;
     });
     h += `</div>
 <details class="how"><summary>How we counted</summary><div>
@@ -108,7 +108,7 @@ ${sub.later ? `<p><b>Only the first area, Number, is built so far.</b> ${Object.
         const t = tally(inTop.map(e => e.id));
         const subs = Object.keys(sub.sections).filter(k => k.startsWith(top + '.'));
         const label = /^\d/.test(top) && key === 'physics' ? `${top} ${sub.sections[top]}` : sub.sections[top];
-        h += `<div class="area" id="${key}-${esc(top)}"><h3>${esc(label)}${t.core ? ` <small>Core: ${t.coreIn} of ${t.core} points in the story</small>` : ''}</h3>\n`;
+        h += `<div class="area" id="${key}-${esc(top)}"><h3>${sub.inOrder ? `World ${esc(top)}: ` : ''}${esc(label)}${t.core ? ` <small>Core: ${t.coreIn} of ${t.core} points in the story</small>` : ''}</h3>\n`;
         const groups = subs.length ? subs.map(s => ({ s, eps: inTop.filter(e => secOf(e) === s) })) : [{ s: null, eps: inTop }];
         groups.forEach(g => {
           if (g.s) h += `<h4>${esc(g.s)} ${esc(sub.sections[g.s])}</h4>\n`;
@@ -129,7 +129,7 @@ ${pts.length ? `<details class="pts"><summary>The syllabus points</summary><ul>$
         h += `</div>\n`;
       });
       if (sub.later) {
-        h += `<div class="area"><h3>Still to come</h3><p>These IGCSE ${esc(sub.igcse)} areas are planned for the next Maths Lab worlds. They have no story chapters or topic pages yet:</p><ul class="later">${Object.keys(sub.later).map(k => `<li>${esc(k)} ${esc(sub.later[k])}</li>`).join('')}</ul></div>\n`;
+        h += `<div class="area"><h3>Still to come</h3><p>These parts of IGCSE ${esc(sub.igcse)} are not covered by the ${eps.length} chapters yet. They have no story chapters or topic pages, so use other resources for them:</p><ul class="later">${Object.keys(sub.later).map(k => `<li><b>${esc(k)}:</b> ${esc(sub.later[k])}</li>`).join('')}</ul></div>\n`;
       }
       h += `</section>\n`;
     });

@@ -481,3 +481,6 @@ module.exports = {
     ex: { q: 'Work out 3 + 4 × (6 − 2)².', steps: ['Brackets: 6 − 2 = 4.', 'Index: 4² = 16.', 'Multiply: 4 × 16 = 64.', 'Add: 3 + 64 = 67.'], a: '67' }
   }
 };
+
+/* Maths worlds 2 to 7: one file per world (tools/maths-wN.js), each with its chapters, exam-ready content and practice questions */
+[2, 3, 4, 5, 6, 7].forEach(n => Object.assign(module.exports, require('./maths-w' + n + '.js').exam));

@@ -79,22 +79,38 @@ module.exports = {
   maths: {
     label: 'Maths', lab: 'Maths Lab', labUrl: '/maths-lab/', icon: '🔦',
     codes: 'O Level Mathematics 4024 · IGCSE Mathematics 0580', olevel: '4024', igcse: '0580',
-    host: 'the Pebblewick lighthouse',
-    worlds: { number: 'The Lighthouse Locks' },
-    sections: { '1': 'Number' },
-    /* the other IGCSE 0580 topic areas, not built yet: listed on the "Plan your term" page as still to come */
-    later: { '2': 'Algebra and graphs', '3': 'Coordinate geometry', '4': 'Geometry', '5': 'Mensuration', '6': 'Trigonometry',
-      '7': 'Transformations and vectors', '8': 'Probability', '9': 'Statistics' },
-    /* the Maths Lab rooms are chapter numbers, not syllabus sections, so every chapter here sits under "Number" */
+    host: 'Pebblewick Harbour',
+    /* the seven worlds of Maths Lab, in story order (the progress page uses these names) */
+    worlds: { number: 'The Lighthouse Locks', market: 'Market Day', measure: 'The Sandcastle Contest', fair: 'The Summer Fair',
+      balloon: 'The Runaway Balloon', recipe: 'The Secret Recipe', kites: 'The Kite Festival' },
+    /* The Maths Lab rooms are chapter numbers, not syllabus sections, so each world is one theme here (not an official syllabus heading) */
+    sections: { '1': 'Number', '2': 'Fractions, decimals, percentages and rounding', '3': 'Measures, shape and volume', '4': 'Data and chance',
+      '5': 'Graphs, coordinates and time', '6': 'First algebra, patterns and ratio', '7': 'Transformations, angles and Pythagoras' },
+    sectionOf: ep => ({ number: '1', market: '2', measure: '3', fair: '4', balloon: '5', recipe: '6', kites: '7' })[ep.world] || '1',
     inOrder: true,
-    sectionOf: () => '1',
-    chapters: {
+    /* what the 45 chapters do NOT cover yet, taken from the Maths Lab plan; shown on the "Plan your term" page */
+    coverNote: 'Maths Lab now has seven worlds and 45 chapters. They cover the foundations of Number, Algebra, Geometry, Mensuration, Statistics and Probability, but not all of Cambridge IGCSE 0580 Core, so these figures count only the points on our topic pages.',
+    later: {
+      'Number': 'calculating with fractions, indices and standard form, ratio in simplest form, percentage increase and decrease, interest',
+      'Algebra': 'collecting like terms, expanding and factorising, two-step and simultaneous equations, inequalities, the nth term, graphs of functions',
+      'Coordinate geometry': 'drawing straight-line graphs from equations, gradient and y = mx + c',
+      'Geometry': 'angles in parallel lines, regular polygons, circle facts, constructions',
+      'Mensuration': 'circles, prisms, cylinders and other solids, compound shapes',
+      'Trigonometry': 'sine, cosine and tangent',
+      'Probability': 'combined events and tree diagrams',
+      'Statistics': 'pie charts, scatter diagrams, comparing data sets'
+    },
+    chapters: Object.assign({
       'num-place': { slug: 'place-value', h: 'Place Value: Hundreds, Tens and Ones' },
       'num-primes': { slug: 'factors-and-prime-numbers', h: 'Factors and Prime Numbers' },
       'num-squares': { slug: 'square-numbers-square-roots-cubes', h: 'Square Numbers, Square Roots and Cube Numbers' },
       'num-multiples': { slug: 'multiples-and-lcm', h: 'Multiples and the Lowest Common Multiple (LCM)' },
       'num-negatives': { slug: 'negative-numbers', h: 'Negative Numbers and Integers' },
       'num-order': { slug: 'order-of-operations-bodmas', h: 'Order of Operations (BODMAS / BIDMAS)' }
-    }
+    }, ...[2, 3, 4, 5, 6, 7].map(n => require('./maths-w' + n + '.js').chapters))
   }
 };
+
+/* the board-coverage lines of the six World 1 chapters live in their own file (worlds 2 to 7 carry theirs in maths-wN.js) */
+const board1 = require('./maths-w1-board.js');
+Object.keys(board1).forEach(id => { module.exports.maths.chapters[id].board = board1[id]; });
