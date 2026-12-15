@@ -200,3 +200,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
   .how > div{background:none;padding:0}
   .kid + .kid{break-before:page}
 }
+
+/* "Where this fits in the exam syllabuses" box on maths topic pages */
+.board{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.board h2{font-size:1.05rem;margin:0 0 8px}
+.board dl{margin:0 0 6px;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+.board dt{font-weight:700;color:var(--teal);font-size:.95rem}
+.board dd{margin:0;font-size:.95rem}
+.board ul{margin:0;padding-left:18px}
+.board .hint{margin:6px 0 0}
+@media (max-width:600px){.board dl{grid-template-columns:1fr;gap:2px}.board dd{margin-bottom:8px}}

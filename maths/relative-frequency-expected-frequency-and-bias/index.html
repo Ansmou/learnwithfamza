@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relative Frequency, Expected Frequency and Bias | O Level &amp; IGCSE Maths</title>
+<meta name="description" content="A fair dice gives every number the same chance. A few throws can look odd, but hundreds of throws show the truth, and a biased dice stands out.">
+<link rel="canonical" href="https://ansmou.github.io/learnwithfamza/maths/relative-frequency-expected-frequency-and-bias/">
+<meta name="theme-color" content="#1f4e5f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Famza">
+<meta property="og:title" content="Relative Frequency, Expected Frequency and Bias | O Level &amp; IGCSE Maths">
+<meta property="og:description" content="A fair dice gives every number the same chance. A few throws can look odd, but hundreds of throws show the truth, and a biased dice stands out.">
+<meta property="og:url" content="https://ansmou.github.io/learnwithfamza/maths/relative-frequency-expected-frequency-and-bias/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/learnwithfamza/assets/topic.css">
+<script src="/learnwithfamza/assets/quiz.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Relative Frequency, Expected Frequency and Bias","description":"A fair dice gives every number the same chance. A few throws can look odd, but hundreds of throws show the truth, and a biased dice stands out.","url":"https://ansmou.github.io/learnwithfamza/maths/relative-frequency-expected-frequency-and-bias/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"O Level / IGCSE Maths","audience":{"@type":"EducationalAudience","educationalRole":"student"},"teaches":["Fair dice and many throws","Expected frequency"],"keywords":"fair dice, bias, expected frequency","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge IGCSE Maths (0580) Core: Covers C8.2: relative frequency as an estimate of probability, and expected frequencies; Covers C9.2.3: the restrictions on conclusions, such as having too few trials"},{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge O Level Maths (4024): Probability"},{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Pearson Edexcel International GCSE Maths (4MA1), Foundation: Probability"}],"isPartOf":{"@type":"Course","name":"Maths Lab","url":"https://ansmou.github.io/maths-lab/"},"publisher":{"@type":"Organization","name":"Learn with Famza","url":"https://ansmou.github.io/learnwithfamza/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ansmou.github.io/learnwithfamza/"},{"@type":"ListItem","position":2,"name":"Maths","item":"https://ansmou.github.io/learnwithfamza/maths/"},{"@type":"ListItem","position":3,"name":"Relative Frequency, Expected Frequency and Bias","item":"https://ansmou.github.io/learnwithfamza/maths/relative-frequency-expected-frequency-and-bias/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="logo" href="/learnwithfamza/"><span>🦉</span>Learn with Famza</a>
+<nav aria-label="Subjects"><a href="/learnwithfamza/physics/">Physics</a><a href="/learnwithfamza/maths/">Maths</a><a href="/learnwithfamza/plan/">Plan</a><a href="/learnwithfamza/#parents">For parents</a></nav></div>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/learnwithfamza/">Home</a> › <a href="/learnwithfamza/maths/">Maths</a> › <span aria-current="page">Relative Frequency, Expected Frequency and Bias</span></nav>
+<header class="intro">
+<p class="kicker">Maths · Data and chance</p>
+<h1>Relative Frequency, Expected Frequency and Bias</h1>
+<a class="play" href="/maths-lab/"><span class="ico">🔦</span><span><b>Play this as a story</b><small>World 4 “The Summer Fair”, chapter 6: “Is the Dice Fair?”. Chapters open one by one, so start at chapter 1 of this world and play up to it.</small></span><span class="go">Open Maths Lab →</span></a>
+<p class="lede">Or learn it here in three levels: start where you are, and climb when you're ready.</p>
+<nav class="levels" aria-label="Levels">
+<a class="lv1" href="#explore"><b>🌱 Explore</b><small>new to this? ages 8+</small></a>
+<a class="lv2" href="#understand"><b>🌿 Understand</b><small>ideas, words, practice</small></a>
+<a class="lv3" href="#exam"><b>🌳 Exam-ready</b><small>IGCSE definitions and formulas</small></a>
+</nav>
+</header>
+<aside class="board" aria-labelledby="board-h"><h2 id="board-h">Where this fits in the exam syllabuses</h2>
+<dl><dt>Cambridge IGCSE Maths 0580 (Core)</dt><dd><ul><li>Covers C8.2: relative frequency as an estimate of probability, and expected frequencies</li><li>Covers C9.2.3: the restrictions on conclusions, such as having too few trials</li></ul></dd>
+<dt>Cambridge O Level 4024</dt><dd>Probability</dd>
+<dt>Pearson Edexcel 4MA1 (Foundation)</dt><dd>Probability</dd>
+<dt>Builds on</dt><dd>England KS3: experimental probability and relative frequency are taught in Key Stage 3, because KS2 has no probability.</dd></dl>
+<p class="hint">Codes are Cambridge IGCSE 0580 Core statements. For O Level and Edexcel we give the topic name only, so check your own board's syllabus for the exact statements.</p></aside>
+<details class="level lv1" id="explore" open><summary><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2></summary>
+<h3>Questions to think about</h3>
+<div class="q"><p>A new dice shows no 4s in its first 6 throws. Is it biased? What would you do to find out?</p></div>
+<div class="q"><p>A fair dice is thrown 120 times. About how many 3s do you expect? Can you say what the next throw will be?</p></div>
+<h3>Try it at home</h3>
+<div class="home"><p>Throw one dice 60 times and tally each number. Do the tallies come out about equal? Then ask: could we have known after 6 throws?</p></div>
+<div class="home"><p>Toss a coin 40 times and count the heads. Is it near 20? Is it exactly 20? What does that tell you about the next toss?</p></div>
+</details>
+<details class="level lv2" id="understand"><summary><h2><span>🌿</span> Understand <small>The big ideas, the key words, and a quick check. Ages 10 and up.</small></h2></summary>
+<h3>The big ideas</h3>
+<div class="idea"><h4>Fair dice and many throws</h4><p>A fair dice gives every number the same chance. A few throws can look odd, but hundreds of throws show the truth, and a biased dice stands out.</p></div>
+<div class="idea"><h4>Expected frequency</h4><p>For a fair dice the expected frequency of each number is the throws shared by 6: 600 throws give about 100 each. No single throw can be predicted.</p></div>
+<h3>Key words</h3>
+<dl class="words">
+<div class="word" id="w-fair-dice"><dt>Fair dice <span class="say">(fair DICE)</span></dt>
+<dd><p>A dice where every number has the same chance, 1 out of 6. Over many throws, every number comes up about equally often.</p><p class="ex">Example: The golden dice gave about 100 of each number in 600 throws, so it is a fair dice.</p><p class="root">Where the word comes from: &quot;Fair&quot; is a very old English word. One of its meanings is even-handed: a fair dice plays no favourites.</p></dd></div>
+<div class="word" id="w-bias"><dt>Bias <span class="say">(BY-us)</span></dt>
+<dd><p>When a dice or a game favours some outcomes more than others. A biased dice lands on one number more often than the rest.</p><p class="ex">Example: The old wooden dice has a bias: it lands on 6 about half the time.</p><p class="root">Where the word comes from: From an old French word that meant slanting or sideways, like a ball that rolls to one side.</p></dd></div>
+<div class="word" id="w-expected-frequency"><dt>Expected frequency <span class="say">(ex-PEK-tid FREE-kwen-see)</span></dt>
+<dd><p>How many times you expect something to happen. For a fair dice, it is the number of throws shared by 6. Real counts land near it, not exactly on it.</p><p class="ex">Example: In 600 throws of a fair dice, the expected frequency of each number is 600 ÷ 6 = 100.</p><p class="root">Where the word comes from: Expected means looked forward to. Frequency comes from a Latin word meaning crowded or often.</p></dd></div>
+</dl>
+<h3>Common mistakes</h3>
+<ul class="miscs">
+<li><p>A few throws are not enough to judge. With only 6 throws, some numbers easily miss out. Throw many times before you decide.</p><p class="talk"><b>Talk about it:</b> Ask: after 6 throws no 2 came up. Does that mean 2 is hard to throw? What would you do to find out?</p></li>
+<li><p>A fair dice does not give exactly the same count each time. Chance wobbles, so counts land near the expected number, not on it.</p><p class="talk"><b>Talk about it:</b> Ask: if you toss a coin 10 times, do you always get exactly 5 heads? Is the coin broken when you do not?</p></li>
+<li><p>On a fair dice 6 is no harder than any other number. Every face has the same chance.</p><p class="talk"><b>Talk about it:</b> Ask: why would 6 be harder than 3? What is different about the faces of a fair dice?</p></li>
+<li><p>Even after hundreds of throws, the next throw is still a 1 in 6 chance for every number. You can predict the crowd, but not the next throw.</p><p class="talk"><b>Talk about it:</b> Ask: a dice has just come up 2 a lot. Does that tell us what comes next? Why or why not?</p></li>
+<li><p>A dice has no memory. A number that has not come up lately is not due. Every throw starts fresh with the same chance.</p><p class="talk"><b>Talk about it:</b> Ask: does the dice remember what it threw before? Who is keeping the score, the dice or us?</p></li>
+<li><p>To share the throws between 6 numbers you divide by 6, not multiply. 60 ÷ 6 = 10, and a count cannot be bigger than the throws.</p><p class="talk"><b>Talk about it:</b> Ask: could you get 360 fours from 60 throws? Does the answer make sense?</p></li>
+<li><p>The 6 is how many numbers share the throws. It is not the answer. Share the throws between them: 60 ÷ 6.</p><p class="talk"><b>Talk about it:</b> Ask: if every number comes up about equally, about how many of each in 60 throws?</p></li>
+<li><p>Looking is not enough. A biased dice can look perfectly normal. Test it with many throws and look at the counts.</p><p class="talk"><b>Talk about it:</b> Ask: how could a dice that looks normal be tested? How many throws would you want?</p></li>
+</ul>
+<h3 id="test">✏️ Test yourself</h3>
+<p class="hint">6 questions. Tap an answer to check it. </p>
+<div class="quiz">
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">1</span>Nibs says: &quot;60 throws and 6 numbers: 60 × 6 = 360 fours! Squawk.&quot; What do you tell him?</p><div class="opts"><button type="button" data-i="0">About 10 fours: 60 ÷ 6 = 10</button><button type="button" data-i="1">Nibs is right: 60 × 6 = 360 fours</button><button type="button" data-i="2">6 fours, one for each face of the dice</button></div><div class="why" hidden><p class="res"></p><p>Share the 60 throws between the 6 numbers: 60 ÷ 6 = 10. You cannot get 360 fours from only 60 throws.</p></div></div>
+<div class="qz" data-t="num" data-a="5"><p class="qq"><span class="n">2</span>A fair dice is thrown 30 times. About how many 6s do you expect?</p><div class="numrow"><input type="number" inputmode="decimal" step="any" aria-label="Your answer"><span class="unit">sixes</span><button type="button" class="check">Check</button></div><div class="why" hidden><p class="res"></p><p>Share 30 throws between 6 numbers: 30 ÷ 6 = 5. The 6 is the number of faces, not the answer.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">3</span>A new dice showed no 2s in its first 6 throws. Is it biased?</p><div class="opts"><button type="button" data-i="0">Cannot tell yet: throw it more</button><button type="button" data-i="1">Yes, no 2s means it is biased</button><button type="button" data-i="2">Look at the dice: biased ones look odd</button></div><div class="why" hidden><p class="res"></p><p>Six throws are too few to say. And a biased dice can look normal. Throw it hundreds of times, then compare the counts.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">4</span>A dice thrown 300 times gave 48, 52, 51, 47, 53 and 49. Is it fair or biased?</p><div class="opts"><button type="button" data-i="0">Looks fair: all are close to 50</button><button type="button" data-i="1">Biased: they are not exactly 50 each</button><button type="button" data-i="2">Biased: 6 should come up least</button></div><div class="why" hidden><p class="res"></p><p>300 ÷ 6 = 50 is expected. Every count is near 50, and chance wobbles a little. The 6 has no special rule.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">5</span>After 600 throws of a fair dice, what will the next throw be?</p><div class="opts"><button type="button" data-i="0">No one can say: all 1 in 6</button><button type="button" data-i="1">A 2, because 2 came up the most so far</button><button type="button" data-i="2">A 4, because 4 is due after a long wait</button></div><div class="why" hidden><p class="res"></p><p>Each throw has the same 1 in 6 chance for every number. The dice has no memory, so the past cannot tell us the next throw.</p></div></div>
+<div class="qz" data-t="num" data-a="25"><p class="qq"><span class="n">6</span>A coin is tossed 50 times. About how many heads do you expect?</p><div class="numrow"><input type="number" inputmode="decimal" step="any" aria-label="Your answer"><span class="unit">heads</span><button type="button" class="check">Check</button></div><div class="why" hidden><p class="res"></p><p>Heads and tails have the same chance, so share 50 between 2: 50 ÷ 2 = 25.</p></div></div>
+<p class="score" aria-live="polite"></p>
+</div>
+</details>
+<details class="level lv3" id="exam"><summary><h2><span>🌳</span> Exam-ready <small>What the IGCSE exams expect (Cambridge and Pearson Edexcel). For older learners, or anyone ready for more.</small></h2></summary>
+<h3>What you need to know</h3>
+<ul class="need">
+<li>Expected frequency = probability × number of trials: a fair dice thrown 120 times is expected to show each number about 20 times.</li>
+<li class="new"><span class="tagnew">Not in the story yet</span> Relative frequency = the number of times a result happened ÷ the total number of trials; the more trials, the better it estimates the probability.</li>
+<li class="new"><span class="tagnew">Not in the story yet</span> Use a relative frequency to predict: if a spinner gave red 70 times in 200 spins, estimate P(red) = 70/200 = 0.35, then expect 0.35 × 500 = 175 reds in 500 spins.</li>
+<li>Expected frequencies are only estimates: real counts vary around them and cannot predict the next single trial.</li>
+<li>A fair dice has equal chances; bias means the outcomes are not equally likely, which only shows up over many trials.</li>
+<li>Explain why a conclusion is limited: too few trials, so a result such as “no sixes in 5 throws” proves nothing.</li>
+</ul>
+<h3>Formulas</h3>
+<div class="formulas">
+<div class="formula"><b>Relative frequency</b><p class="fw">number of times the result happened ÷ total number of trials</p><p class="fs">relative frequency = frequency ÷ number of trials</p><p class="fu">Unit: no unit (a number from 0 to 1)</p></div>
+<div class="formula"><b>Expected frequency</b><p class="fw">probability × number of trials</p><p class="fs">expected number = P × n</p><p class="fu">Unit: a number of times</p></div>
+</div>
+<h3>Worked example</h3>
+<div class="worked"><p class="wq">A spinner is spun 200 times and lands on red 70 times. Estimate the probability of red, then work out how many reds to expect in 500 spins.</p><ol><li>Relative frequency of red = 70 ÷ 200 = 0.35.</li><li>This estimates P(red) = 0.35.</li><li>Expected reds in 500 spins = 0.35 × 500 = 175.</li></ol><p class="wa"><b>Answer:</b> 0.35; about 175 reds</p></div>
+<h3 id="practice">📝 Exam-style practice</h3>
+<p class="hint">3 questions, 6 marks. Written for this site in the style of Cambridge papers (not copied from past papers). Try them on paper first, then check with the mark scheme.</p>
+<ol class="xqs">
+<li class="xq"><p class="xt">The probability that a seed grows is 0.8. A gardener plants 150 seeds. <b>Work out</b> how many seeds are expected to grow. <span class="mk">[2]</span></p>
+<details class="msd"><summary>Show the mark scheme</summary><div class="ms"><ul><li>150 × 0.8 <span class="mk">[1]</span></li><li>120 seeds <span class="mk">[1]</span></li></ul></div></details></li>
+<li class="xq"><p class="xt">A coin is tossed 80 times and lands on heads 50 times. <b>Work out</b> the relative frequency of heads. Give your answer as a decimal. <span class="mk">[2]</span></p>
+<details class="msd"><summary>Show the mark scheme</summary><div class="ms"><ul><li>50 ÷ 80 <span class="mk">[1]</span></li><li>0.625 <span class="mk">[1]</span></li></ul></div></details></li>
+<li class="xq"><p class="xt">A student throws a dice 5 times and gets no sixes. The student says the dice is biased. <b>Explain</b> why the student cannot be sure. <span class="mk">[2]</span></p>
+<details class="msd"><summary>Show the mark scheme</summary><div class="ms"><ul><li>5 throws is too few trials to decide <span class="mk">[1]</span></li><li>a fair dice can easily give no sixes in 5 throws, so many more throws are needed <span class="mk">[1]</span></li></ul></div></details></li>
+</ol>
+<h3>Exam definitions</h3>
+<dl class="defs">
+<div><dt>Fair dice</dt><dd>A fair dice is one where all outcomes are equally likely.</dd></div>
+<div><dt>Bias</dt><dd>Bias is when the outcomes are not equally likely.</dd></div>
+<div><dt>Expected frequency</dt><dd>The expected frequency is the probability of an outcome multiplied by the number of trials.</dd></div>
+</dl>
+</details>
+<nav class="pn" aria-label="More topics"><a href="/learnwithfamza/maths/mean-median-mode-and-range/">← Averages: Mean, Median, Mode and Range</a><a href="/learnwithfamza/maths/">All Maths topics</a><a href="/learnwithfamza/maths/coordinates-plotting-points-first-quadrant/">Coordinates: Plotting Points on a Grid →</a></nav>
+<p class="note">Written for children aged 8 and up, older IGCSE learners, and the grown-ups helping them. It builds the ideas behind Cambridge IGCSE Maths (0580), which covers much the same ground as Cambridge O Level Maths (4024). “Exam-ready” follows the IGCSE syllabus; “(Extended)” marks the harder Extended-tier points.</p>
+</main>
+<footer><span>🦉 <a href="/learnwithfamza/">Learn with Famza</a> · free story-first lessons for O Level and IGCSE</span><span>No accounts, no ads · <a href="/learnwithfamza/#who">Spotted a mistake? Tell us</a></span></footer>
+</div>
+</body>
+</html>

@@ -211,14 +211,19 @@ for (const key of Object.keys(MAP)) {
       ...(sub.sections[top] && top !== sec ? [{ name: sub.sections[top], href: `${BASE}${key}/#s-${top}` }] : []),
       { name: m.h, href: url }
     ]);
+    const bd = m.board;
+    const alignment = bd ? [
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge IGCSE ${sub.label} (${sub.igcse}) Core: ${bd.cam.join('; ')}` },
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge O Level ${sub.label} (${sub.olevel}): ${bd.ol}` },
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Pearson Edexcel International GCSE ${sub.label} (4MA1), Foundation: ${bd.edx}` }] : [
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge O Level ${sub.label} (${sub.olevel})` },
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge IGCSE ${sub.label} (${sub.igcse})${secLab ? ': ' + secLab : ''}` }];
     const lr = { '@context': 'https://schema.org', '@type': 'LearningResource', name: m.h, description: desc, url: SITE + url,
       inLanguage: 'en', isAccessibleForFree: true, learningResourceType: 'Lesson', educationalLevel: `O Level / IGCSE ${sub.label}`,
       audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
       teaches: concepts.map(c => c.name),
       keywords: words.map(w => w.w).join(', '),
-      educationalAlignment: [
-        { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge O Level ${sub.label} (${sub.olevel})` },
-        { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge IGCSE ${sub.label} (${sub.igcse})${secLab ? ': ' + secLab : ''}` }],
+      educationalAlignment: alignment,
       isPartOf: { '@type': 'Course', name: sub.lab, url: SITE + sub.labUrl },
       publisher: { '@type': 'Organization', name: 'Learn with Famza', url: SITE + BASE } };
 
@@ -244,6 +249,14 @@ ${playCard}
 <a class="lv3" href="#exam"><b>🌳 Exam-ready</b><small>IGCSE definitions and formulas</small></a>
 </nav>
 </header>\n`;
+    if (bd) {
+      h += `<aside class="board" aria-labelledby="board-h"><h2 id="board-h">Where this fits in the exam syllabuses</h2>
+<dl><dt>Cambridge IGCSE ${esc(sub.label)} ${sub.igcse} (Core)</dt><dd><ul>${bd.cam.map(c => `<li>${esc(c)}</li>`).join('')}</ul></dd>
+<dt>Cambridge O Level ${sub.olevel}</dt><dd>${esc(bd.ol)}</dd>
+<dt>Pearson Edexcel 4MA1 (Foundation)</dt><dd>${esc(bd.edx)}</dd>
+<dt>Builds on</dt><dd>${esc(bd.ks)}</dd></dl>
+<p class="hint">Codes are Cambridge IGCSE ${sub.igcse} Core statements. For O Level and Edexcel we give the topic name only, so check your own board's syllabus for the exact statements.</p></aside>\n`;
+    }
 
     /* ---- level 1: Explore (open; the other two levels start folded so a child sees one short level at a time) ---- */
     h += `<details class="level lv1" id="explore" open><summary><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2></summary>\n`;
@@ -288,7 +301,7 @@ ${playCard}
 
     /* ---- level 3: Exam-ready ---- */
     const formal = words.filter(w => w.formal);
-    h += `<details class="level lv3" id="exam"><summary><h2><span>🌳</span> Exam-ready <small>What the Cambridge IGCSE exam expects. For older learners, or anyone ready for more.</small></h2></summary>\n`;
+    h += `<details class="level lv3" id="exam"><summary><h2><span>🌳</span> Exam-ready <small>${bd ? 'What the IGCSE exams expect (Cambridge and Pearson Edexcel).' : 'What the Cambridge IGCSE exam expects.'} For older learners, or anyone ready for more.</small></h2></summary>\n`;
     if (exam.need.length) {
       h += `<h3>What you need to know</h3>\n<ul class="need">\n${exam.need.map(n => /^NEW:\s*/.test(n)
         ? `<li class="new"><span class="tagnew">Not in the story yet</span> ${esc(n.replace(/^NEW:\s*/, ''))}</li>`
@@ -338,7 +351,8 @@ ${playCard}
 <a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play ${esc(sub.lab)}</b><small>Free · no account · progress saved on your device</small></span><span class="go">Open ${esc(sub.lab)} →</span></a>
 </header>\n`;
   groups.forEach(g => {
-    h += `<section id="s-${esc(g.top)}"><h2>${esc(sub.sections[g.top] || 'Topics')}</h2>\n<ul class="topics">\n`;
+    const gw = sub.inOrder ? g.eps[0].world : null;
+    h += `<section id="s-${esc(g.top)}"><h2>${esc(sub.sections[g.top] || 'Topics')}</h2>\n${gw ? `<p class="hint">World ${worldNo[gw]} “${esc(sub.worlds[gw])}” · ${g.eps.length} chapters, played in this order</p>\n` : ''}<ul class="topics">\n`;
     g.eps.forEach(e => {
       const m = sub.chapters[e.id], c = data.concepts[(e.concepts || [])[0]];
       h += `<li><a href="${BASE}${key}/${m.slug}/"><b>${esc(m.h)}</b><small>${esc(c ? snippet(c.sum, 110) : '')}</small></a></li>\n`;
@@ -377,4 +391,9 @@ if (thin.length) console.log('pages missing a section:', thin);
 const noPractice = summary.filter(s => !s.practice).map(s => s.id);
 console.log('topics with exam-style practice:', summary.length - noPractice.length, 'of', summary.length, noPractice.length ? '· missing: ' + noPractice.join(', ') : '');
 console.log(parents.report);
+{ /* the hub front page is written by hand: its topic counts must match what was built */
+  const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  Object.keys(MAP).forEach(k => { const n = summary.filter(s => s.key === k).length, want = `${n} ${MAP[k].label} topics`;
+    if (!idx.includes(want)) { console.error(`index.html does not say "${want}"`); process.exitCode = 1; } });
+}
 if (practiceProblems.length) { console.error('practice.js problems:\n  ' + practiceProblems.join('\n  ')); process.exitCode = 1; }
