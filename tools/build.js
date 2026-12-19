@@ -190,6 +190,8 @@ for (const key of Object.keys(MAP)) {
   if (missing.length) console.warn(`[${key}] chapters with no entry in topics.js (skipped): ${missing.join(', ')}`);
   const worldCount = {}, worldNo = {};
   Object.keys(sub.worlds).forEach((w, i) => { worldNo[w] = i + 1; });
+  /* an age the lab itself does not carry (Physics) comes from the hub's own map */
+  eps.forEach(e => { if (!e.age && sub.ages) e.age = sub.ages[e.id]; });
   eps.forEach(e => { worldCount[e.world] = (worldCount[e.world] || 0) + 1; e._ch = worldCount[e.world]; });
 
   eps.forEach((ep, idx) => {
@@ -362,9 +364,11 @@ ${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Exam-ready</b><small>de
   groups.forEach(g => {
     const gw = sub.inOrder ? g.eps[0].world : null;
     h += `<section id="s-${esc(g.top)}"><h2>${esc(sub.sections[g.top] || 'Topics')}</h2>\n${gw ? `<p class="hint">World ${worldNo[gw]} “${esc(sub.worlds[gw])}” · ${g.eps.length} chapters, played in this order</p>\n` : ''}<ul class="topics">\n`;
-    g.eps.forEach(e => {
+    g.eps.forEach((e, gi) => {
       const m = sub.chapters[e.id], c = data.concepts[(e.concepts || [])[0]];
-      h += `<li><a href="${BASE}${key}/${m.slug}/"><b>${esc(m.h)}${e.age ? ` <span class="age">${esc(e.age)}</span>` : ''}</b><small>${esc(c ? snippet(c.sum, 110) : '')}</small></a></li>\n`;
+      /* one "Start here" per subject; where chapters open one by one, each world's first chapter is marked more quietly */
+      const chip = e.id === sub.start ? ' <span class="here">Start here</span>' : ((sub.inOrder || sub.worldStarts) && gi === 0 ? ' <span class="here soft">World start</span>' : '');
+      h += `<li><a href="${BASE}${key}/${m.slug}/"><b>${esc(m.h)}${e.age ? ` <span class="age">${esc(e.age)}</span>` : ''}${chip}</b><small>${esc(c ? snippet(c.sum, 110) : '')}</small></a></li>\n`;
     });
     h += `</ul>\n</section>\n`;
   });
@@ -404,6 +408,11 @@ console.log('topics with exam-style practice:', summary.length - noPractice.leng
 console.log(parents.report);
 { /* the hub front page is written by hand: its topic counts must match what was built */
   const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  Object.keys(MAP).forEach(k => { /* the front page names each subject's "Start with" chapter and links to its topic page */
+    const st = MAP[k].start, sc = MAP[k].chapters[st];
+    if (!sc || !summary.some(s => s.key === k && s.id === st)) { console.error(`${k}: start chapter "${st}" is not a built chapter`); process.exitCode = 1; }
+    else if (!idx.includes(`href="${k}/${sc.slug}/"`)) { console.error(`index.html has no "Start with" link to ${k}/${sc.slug}/`); process.exitCode = 1; }
+  });
   Object.keys(MAP).forEach(k => { const n = summary.filter(s => s.key === k).length, want = `${n} ${MAP[k].label} topics`;
     if (!idx.includes(want)) { console.error(`index.html does not say "${want}"`); process.exitCode = 1; } });
 }

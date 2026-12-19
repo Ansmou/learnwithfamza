@@ -6,6 +6,8 @@ module.exports = {
   codes: 'O Level Pakistan Studies 2059 · IGCSE Pakistan Studies 0448', olevel: '2059', igcse: '0448', pearson: '4PA1',
   host: 'Lantern House, a small museum in the made-up town of Qandeelpur',
   noExam: true,
+  start: 'w1-bricks',   /* the chapter a new learner begins with */
+  worldStarts: true,    /* chapters open one by one inside a world (as in Maths), so the list marks each world's first chapter */
   fits: 'Cambridge IGCSE Pakistan Studies 0448 and O Level 2059 cover Pakistan’s history and culture (Paper 1) and its environment (Paper 2). Pearson Edexcel International GCSE Pakistan Studies is 4PA1. This chapter is a gentle first look at the ideas, written for children aged 8 and up. It is not exam coverage.',
   worlds: { w1: 'Bricks and Gardens', w2: 'Letters on the Long Road', w3: 'Peaks, Rivers and People' },
   /* each world is one theme here (not an official syllabus heading) */

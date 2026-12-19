@@ -217,4 +217,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 details.board{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:18px 0}
 details.board summary{font-size:.92rem;color:var(--soft)}
 details.board p,details.board .hint{background:none;padding:0;margin:8px 0 0}
+.here{font-size:.72rem;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.here.soft{background:transparent;color:var(--teal);border:1px solid var(--teal);padding:0 8px}
 .age{font-size:.72rem;font-weight:800;background:#fff3dc;border:1px solid #f3c47a;border-radius:999px;padding:0 8px;margin-left:6px;color:var(--sunDk);vertical-align:middle}

@@ -67,14 +67,18 @@
   /* subjects */
   .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 2px 0 var(--line)}
-  .lab{display:flex;flex-direction:column;gap:6px;padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s}
+  .lab{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s}
   .lab:hover{transform:translateY(-3px)}
   .lab .ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
   .lab h3{margin:4px 0 0;font-size:1.3rem}
   .lab .tag{font-size:.85rem;font-weight:700;color:var(--soft)}
   .lab p{margin:0;color:var(--soft)}
   .lab .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
-  .lab .go{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:.95rem}
+  .lab .go{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:.95rem;text-decoration:none}
+  .lab .go::after{content:"";position:absolute;inset:0;border-radius:20px}
+  .lab .go:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+  .lab .start{font-size:.88rem;font-weight:600;color:var(--soft)}
+  .lab .start a{position:relative;z-index:2;font-weight:700}
   .badge{background:#fff3dc;border:1px solid #f3c47a;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
   .badge[hidden]{display:none}
   .topicsline{margin:14px 0 0;color:var(--soft)}
@@ -130,21 +134,24 @@
     <h2 id="subjects-h">Pick a subject</h2>
     <p class="lead">Each is a story you play one chapter at a time. Progress saves on your device.</p>
     <div class="grid">
-      <a class="card lab" href="/physics-lab/" data-g="physics-lab">
+      <div class="card lab" data-g="physics-lab">
         <div class="ico" style="background:#dbe7ff">🔬</div><h3>Physics</h3><div class="tag">53 chapters</div>
         <p>Forces, heat, light, electricity, atoms and space, from a rooftop workshop.</p>
-        <div class="foot"><span class="badge" hidden></span><span class="go">Play →</span></div>
-      </a>
-      <a class="card lab" href="/maths-lab/" data-g="maths-lab">
+        <p class="start">Start: <a href="physics/speed-distance-time/">The Great Rooftop Race</a></p>
+        <div class="foot"><span class="badge" hidden></span><a class="go" href="/physics-lab/" aria-label="Play Physics">Play →</a></div>
+      </div>
+      <div class="card lab" data-g="maths-lab">
         <div class="ico" style="background:#e2f0d0">🔦</div><h3>Maths</h3><div class="tag">45 chapters</div>
         <p>From place value to first algebra, in a harbour that needs fixing.</p>
-        <div class="foot"><span class="badge" hidden></span><span class="go">Play →</span></div>
-      </a>
-      <a class="card lab" href="/pakistan-studies-lab/" data-g="pakistan-studies-lab">
+        <p class="start">Start: <a href="maths/place-value/">The Jar of 243 Pebbles</a></p>
+        <div class="foot"><span class="badge" hidden></span><a class="go" href="/maths-lab/" aria-label="Play Maths">Play →</a></div>
+      </div>
+      <div class="card lab" data-g="pakistan-studies-lab">
         <div class="ico" style="background:#fde4d0">🏮</div><h3>Pakistan Studies</h3><div class="tag">20 chapters · history first</div>
         <p>The Indus cities, the Mughals and 14 August 1947, then the land and its people.</p>
-        <div class="foot"><span class="badge" hidden></span><span class="go">Play →</span></div>
-      </a>
+        <p class="start">Start: <a href="pakistan/indus-valley-planned-cities/">The City of Neat Bricks</a></p>
+        <div class="foot"><span class="badge" hidden></span><a class="go" href="/pakistan-studies-lab/" aria-label="Play Pakistan Studies">Play →</a></div>
+      </div>
     </div>
     <p class="topicsline">Prefer to read first? <a href="physics/">53 Physics topics</a> · <a href="maths/">45 Maths topics</a> · <a href="pakistan/">20 Pakistan Studies topics</a></p>
     <p class="fine">Each subject builds towards IGCSE and O Level (Physics 0625 and 5054, Maths 0580 and 4024, Pakistan Studies 0448 and 2059) and borrows ideas from other countries’ curricula. It builds understanding from the basics and is not full exam coverage: use past papers closer to exams.</p>

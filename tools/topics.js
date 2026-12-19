@@ -5,6 +5,8 @@ module.exports = {
     label: 'Physics', lab: 'Physics', labUrl: '/physics-lab/', icon: '🔬',
     codes: 'O Level Physics 5054 · IGCSE Physics 0625', olevel: '5054', igcse: '0625',
     host: "Khala Zara's rooftop workshop",
+    /* the chapter a new learner begins with (shown as "Start here" and on the front page), and the suggested age of every chapter */
+    start: 'speed-race', ages: require('./physics-ages.js'),
     worlds: {
       mfe: 'Move, Push & Power', heat: 'Hot & Tiny', wave: 'Waves, Light & Sound', elec: 'Sparks & Magnets',
       atom: 'Inside the Atom', space: 'Space', sci: 'Scientist Skills'
@@ -80,6 +82,7 @@ module.exports = {
     label: 'Maths', lab: 'Maths', labUrl: '/maths-lab/', icon: '🔦',
     codes: 'O Level Mathematics 4024 · IGCSE Mathematics 0580', olevel: '4024', igcse: '0580',
     host: 'Pebblewick Harbour',
+    start: 'num-place',
     /* the seven worlds of Maths Lab, in story order (the progress page uses these names) */
     worlds: { number: 'The Lighthouse Locks', market: 'Market Day', measure: 'The Sandcastle Contest', fair: 'The Summer Fair',
       balloon: 'The Runaway Balloon', recipe: 'The Secret Recipe', kites: 'The Kite Festival' },
