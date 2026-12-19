@@ -210,3 +210,11 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 .board ul{margin:0;padding-left:18px}
 .board .hint{margin:6px 0 0}
 @media (max-width:600px){.board dl{grid-template-columns:1fr;gap:2px}.board dd{margin-bottom:8px}}
+.levels.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:600px){.top{flex-wrap:wrap;row-gap:4px}.top nav{flex-wrap:wrap}}
+
+/* folded exam-codes note, and age chips on the topic lists */
+details.board{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:18px 0}
+details.board summary{font-size:.92rem;color:var(--soft)}
+details.board p,details.board .hint{background:none;padding:0;margin:8px 0 0}
+.age{font-size:.72rem;font-weight:800;background:#fff3dc;border:1px solid #f3c47a;border-radius:999px;padding:0 8px;margin-left:6px;color:var(--sunDk);vertical-align:middle}

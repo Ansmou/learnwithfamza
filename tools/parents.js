@@ -4,7 +4,7 @@
    Nothing on either page is sent anywhere. */
 'use strict';
 
-module.exports = function ({ SITE, BASE, SUBJ, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf }) {
+module.exports = function ({ SITE, BASE, SUBJ, PROG, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf }) {
   const out = [];
 
   /* ---------- counting syllabus points ----------
@@ -39,8 +39,8 @@ module.exports = function ({ SITE, BASE, SUBJ, EXAM, PRACTICE, head, foot, crumb
   {
     const url = `${BASE}plan/`;
     const cr = crumbs([{ name: 'Home', href: BASE }, { name: 'Plan your term', href: url }]);
-    const title = 'Plan your term: IGCSE Physics and Maths checklist for parents | Learn with Famza';
-    const desc = 'A printable syllabus checklist for parents: every Cambridge IGCSE Physics 0625 and Maths 0580 topic we cover, the story chapter and topic page for each, and a simple weekly rhythm.';
+    const title = 'Plan Your Term: IGCSE Physics and Maths Checklist | Learn with Famza';
+    const desc = 'A printable checklist of the IGCSE Physics 0625 and Maths 0580 topics we cover, with the story chapter and topic page for each, and a weekly rhythm.';
     const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Plan your term', description: desc, url: SITE + url, inLanguage: 'en',
       isAccessibleForFree: true, audience: { '@type': 'Audience', audienceType: 'Parents and homeschoolers' },
       isPartOf: { '@type': 'WebSite', name: 'Learn with Famza', url: SITE + BASE } };
@@ -48,40 +48,38 @@ module.exports = function ({ SITE, BASE, SUBJ, EXAM, PRACTICE, head, foot, crumb
     h += `<main class="parentpage">\n${cr.html}\n<header class="intro">
 <p class="kicker">For parents</p>
 <h1>Plan your term</h1>
-<p class="lede">Every syllabus area we teach, the story chapter and topic page for each, and how much of the syllabus the stories cover so far. Print it and tick as you go.</p>
+<p class="lede">A printable checklist for each subject, with a simple weekly rhythm.</p>
 <div class="pbtns"><button type="button" class="pbtn" data-print="short">🖨️ Print the checklist</button><button type="button" class="pbtn ghost" data-print="full">🖨️ Print with every syllabus point</button></div>
-<p class="hint">Ticks you make on screen are not saved. To see what your child has finished, use the <a href="${BASE}progress/">progress report</a>.</p>
+<p class="hint">Ticks on screen are not saved. To see what your child has finished, use the <a href="${BASE}progress/">progress report</a>.</p>
 </header>
 
 <section id="rhythm" aria-labelledby="rhythm-h">
 <h2 id="rhythm-h">A simple weekly rhythm</h2>
-<p>About 15 to 20 minutes a day is plenty. Little and often beats one long session.</p>
+<p>About 15 to 20 minutes a day is plenty.</p>
 <div class="days">
 <div class="day"><b>Monday to Thursday</b><ol>
-<li><b>Riddles first</b> (2 to 3 minutes). If the lab's Riddles box says READY, do those: they bring back ideas from earlier chapters.</li>
-<li><b>One story chapter</b> (about 10 minutes). Ask “what do you think will happen?” before they press anything.</li>
-<li><b>Its topic page quiz</b> (about 5 minutes). Open the topic page, then “Understand” and “Test yourself”.</li></ol></div>
+<li><b>Riddles first</b> (2 to 3 minutes), if the Riddles box says READY.</li>
+<li><b>One story chapter</b> (about 10 minutes). Ask “what do you think will happen?” first.</li>
+<li><b>The topic page quiz</b> (about 5 minutes): “Understand”, then “Test yourself”.</li></ol></div>
 <div class="day"><b>Friday: look back</b><ol>
 <li>Do any riddles that are ready.</li>
-<li>Redo one quiz from the week that went less well.</li>
-<li>Older learners: try the week's “Exam-style practice” on paper, then mark it with the mark scheme.</li></ol></div>
+<li>Redo the quiz that went least well.</li>
+<li>Older learners: try some “Exam-style practice” on paper.</li></ol></div>
 </div>
-<p class="note">At four chapters a week, Physics (${SUBJ.physics ? SUBJ.physics.eps.length : 0} chapters) takes about ${SUBJ.physics ? Math.ceil(SUBJ.physics.eps.length / 4) : 0} weeks, and Maths Lab (${SUBJ.maths ? SUBJ.maths.eps.length : 0} chapters in ${SUBJ.maths ? Object.keys(SUBJ.maths.sub.worlds).length : 0} worlds) about ${SUBJ.maths ? Math.ceil(SUBJ.maths.eps.length / 4) : 0} weeks. Go slower if a topic is new: understanding matters more than speed.</p>
+<p class="note">At four chapters a week, Physics (${SUBJ.physics ? SUBJ.physics.eps.length : 0} chapters) takes about ${SUBJ.physics ? Math.ceil(SUBJ.physics.eps.length / 4) : 0} weeks and Maths (${SUBJ.maths ? SUBJ.maths.eps.length : 0} chapters) about ${SUBJ.maths ? Math.ceil(SUBJ.maths.eps.length / 4) : 0}. Go slower if a topic is new.</p>
 </section>
 `;
 
     /* ---- coverage ---- */
     h += `<section id="coverage" aria-labelledby="coverage-h">
-<h2 id="coverage-h">How much of the syllabus the stories cover</h2>
+<h2 id="coverage-h">How much of the exam syllabus the stories cover</h2>
 <div class="cover">\n`;
     subjects.forEach(key => {
       const { sub, eps } = SUBJ[key];
       const t = tally(eps.map(e => e.id));
       report.push(`${sub.label} coverage: Core ${t.coreIn}/${t.core} points in a story chapter (${pct(t.coreIn, t.core)}%), ${t.core - t.coreIn} Core points not in the story yet; Extended ${t.extIn}/${t.ext}`);
       h += `<div class="covcard"><h3>${esc(sub.label)} <small>IGCSE ${esc(sub.igcse)}</small></h3>
-<p class="big">${t.coreIn} of ${t.core}</p><p>Core points are taught in a story chapter (${pct(t.coreIn, t.core)}%).</p>
-<p>${t.core - t.coreIn} more Core ${t.core - t.coreIn === 1 ? 'point is' : 'points are'} on the topic pages but not in the story yet.</p>
-<p>Extended tier: ${t.extIn} of ${t.ext} points are in the story.</p>
+<p class="big">${t.coreIn} of ${t.core}</p><p>Core points are in a story chapter (${pct(t.coreIn, t.core)}%). ${t.core - t.coreIn} more are on the topic pages only. Extended: ${t.extIn} of ${t.ext}.</p>
 ${sub.coverNote ? `<p><b>${esc(sub.coverNote)}</b></p>` : ''}</div>\n`;
     });
     h += `</div>
@@ -102,7 +100,7 @@ ${sub.coverNote ? `<p><b>${esc(sub.coverNote)}</b></p>` : ''}</div>\n`;
       const tops = Object.keys(sub.sections).filter(k => !k.includes('.'));
       h += `<section class="subj" id="${key}" aria-labelledby="${key}-h">
 <h2 id="${key}-h">${esc(sub.label)} checklist <small>${esc(sub.codes)}</small></h2>
-<p class="hint">Tick each chapter when the story is done, when the topic quiz is done, and when the exam-style practice is done.</p>\n`;
+<p class="hint">Tick the story, the quiz and the practice as you go.</p>\n`;
       tops.forEach(top => {
         const inTop = eps.filter(e => secOf(e).split('.')[0] === top);
         const t = tally(inTop.map(e => e.id));
@@ -129,12 +127,12 @@ ${pts.length ? `<details class="pts"><summary>The syllabus points</summary><ul>$
         h += `</div>\n`;
       });
       if (sub.later) {
-        h += `<div class="area"><h3>Still to come</h3><p>These parts of IGCSE ${esc(sub.igcse)} are not covered by the ${eps.length} chapters yet. They have no story chapters or topic pages, so use other resources for them:</p><ul class="later">${Object.keys(sub.later).map(k => `<li><b>${esc(k)}:</b> ${esc(sub.later[k])}</li>`).join('')}</ul></div>\n`;
+        h += `<div class="area"><h3>Still to come</h3><p>Not covered by the ${eps.length} chapters yet. Use other resources for these:</p><ul class="later">${Object.keys(sub.later).map(k => `<li><b>${esc(k)}:</b> ${esc(sub.later[k])}</li>`).join('')}</ul></div>\n`;
       }
       h += `</section>\n`;
     });
 
-    h += `<p class="note">Physics follows Cambridge IGCSE Physics (0625), which covers much the same ground as O Level Physics (5054). Maths follows IGCSE Mathematics (0580) Core, close to O Level Mathematics (4024). This page is a planning aid made by a parent, not an official Cambridge document.</p>
+    h += `<p class="note">Physics follows IGCSE 0625 (close to O Level 5054); Maths follows IGCSE 0580 Core (close to O Level 4024). A planning aid made by a parent, not an official document.</p>
 </main>
 <script>
 /* print buttons: the long version opens every list of syllabus points first, then closes them again */
@@ -157,14 +155,14 @@ ${pts.length ? `<details class="pts"><summary>The syllabus points</summary><ul>$
     const url = `${BASE}progress/`;
     const cr = crumbs([{ name: 'Home', href: BASE }, { name: 'Progress report', href: url }]);
     const title = 'Progress report: what your child has finished | Learn with Famza';
-    const desc = 'A printable progress report for parents. It reads the Physics Lab and Maths Lab saves on this device only. Nothing is sent anywhere.';
+    const desc = 'A printable progress report for parents. It reads the Physics, Maths and Pakistan Studies saves on this device only. Nothing is sent anywhere.';
     const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Progress report', description: desc, url: SITE + url, inLanguage: 'en',
       isAccessibleForFree: true, audience: { '@type': 'Audience', audienceType: 'Parents and homeschoolers' },
       isPartOf: { '@type': 'WebSite', name: 'Learn with Famza', url: SITE + BASE } };
     /* chapter id -> topic title and page, per subject and world, in story order */
     const MAPDATA = {};
-    subjects.forEach(key => {
-      const { sub, eps } = SUBJ[key];
+    Object.keys(PROG).forEach(key => {
+      const { sub, eps } = PROG[key];
       MAPDATA[key] = { lab: sub.lab, labUrl: sub.labUrl, label: sub.label,
         worlds: Object.keys(sub.worlds).map((w, i) => ({ n: i + 1, name: sub.worlds[w],
           ch: eps.filter(e => e.world === w).map(e => [e.id, sub.chapters[e.id].h, `${BASE}${key}/${sub.chapters[e.id].slug}/`]) })).filter(w => w.ch.length) };
@@ -173,19 +171,19 @@ ${pts.length ? `<details class="pts"><summary>The syllabus points</summary><ul>$
     h += `<main class="parentpage">\n${cr.html}\n<header class="intro">
 <p class="kicker">For parents</p>
 <h1>Progress report</h1>
-<p class="lede">What each child has finished in Physics Lab and Maths Lab, chapter by chapter, with a link to each topic page for revision.</p>
+<p class="lede">What each child has finished in Physics, Maths and Pakistan Studies, with a link to each topic page.</p>
 <div class="pbtns"><button type="button" class="pbtn" id="printBtn">🖨️ Print this report</button></div>
-<p class="hint">This page only <b>reads</b> the stories saved in this browser on this device. It never changes them, and nothing is sent anywhere.</p>
+<p class="hint">This page only <b>reads</b> what is saved in this browser. It changes nothing and sends nothing.</p>
 </header>
 <div id="report"><noscript><p class="none">This report needs JavaScript switched on, because it reads the saves in your browser.</p></noscript></div>
-<p class="note">Progress is kept on each device, in each browser, separately. A phone and a laptop each keep their own. Clearing the browser's data, or using a private window, starts fresh.</p>
+<p class="note">Each device and browser keeps its own progress. Clearing browser data or using a private window starts fresh.</p>
 </main>
 <script>
 /* Read-only: this script only LOOKS at the labs' saves (localStorage getItem). It never calls setItem, removeItem or clear. */
 (function(){
   'use strict';
   var MAP=${jsonld(MAPDATA)};
-  var LABS=[{key:'physics',re:/^plabNext_(F|H|p[1-9]\\d?)$/},{key:'maths',re:/^mathsLab_p[1-9]\\d?$/}];
+  var LABS=[{key:'physics',re:/^plabNext_(F|H|p[1-9]\\d?)$/},{key:'maths',re:/^mathsLab_p[1-9]\\d?$/},{key:'pakistan',re:/^pkStudies_p[1-9]\\d?$/}];
   function keys(){try{return Object.keys(localStorage);}catch(e){return [];}}
   function read(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
@@ -205,11 +203,9 @@ ${pts.length ? `<details class="pts"><summary>The syllabus points</summary><ul>$
   var box=document.getElementById('report');
   if(!kids.length){
     var c=el('div','kid empty');
-    c.appendChild(el('h2',null,'No saved stories found on this device'));
-    c.appendChild(el('p',null,'That is fine: it just means nobody has played a story in this browser yet, or the stories were played on another device.'));
-    c.appendChild(el('p',null,'Progress is kept on each device separately. Open this page on the phone, tablet or laptop your child plays on, in the same browser, and their report will appear here.'));
-    var p=el('p');var a1=el('a',null,'Open Physics Lab');a1.href='/physics-lab/';var a2=el('a',null,'Open Maths Lab');a2.href='/maths-lab/';
-    p.appendChild(a1);p.appendChild(document.createTextNode(' · '));p.appendChild(a2);c.appendChild(p);
+    c.appendChild(el('h2',null,'No saved progress found on this device'));
+    c.appendChild(el('p',null,'Nobody has played here yet, or they played on another device or browser. Open this page where your child plays and it will appear.'));
+    var p=el('p');[['Physics','/physics-lab/'],['Maths','/maths-lab/'],['Pakistan Studies','/pakistan-studies-lab/']].forEach(function(x,i){if(i)p.appendChild(document.createTextNode(' · '));var a=el('a',null,'Open '+x[0]);a.href=x[1];p.appendChild(a);});c.appendChild(p);
     box.appendChild(c);
   }
   kids.forEach(function(kid){
@@ -239,7 +235,7 @@ ${pts.length ? `<details class="pts"><summary>The syllabus points</summary><ul>$
     });
     box.appendChild(c);
   });
-  if(ks.some(function(k){return /^plabV2_/.test(k);}))box.appendChild(el('p','hint','This device also has saves from the classic Physics Lab (the older version at /physics-lab/classic/). Those are not shown in this report.'));
+  if(ks.some(function(k){return /^plabV2_/.test(k);}))box.appendChild(el('p','hint','Saves from the older classic Physics version are on this device too. They are not shown here.'));
   document.getElementById('printBtn').addEventListener('click',function(){window.print();});
 })();
 </script>

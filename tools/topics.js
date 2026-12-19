@@ -2,7 +2,7 @@
    h = the topic as people search for it; slug = the page address. Edit here, then run: node tools/build.js */
 module.exports = {
   physics: {
-    label: 'Physics', lab: 'Physics Lab', labUrl: '/physics-lab/', icon: '🔬',
+    label: 'Physics', lab: 'Physics', labUrl: '/physics-lab/', icon: '🔬',
     codes: 'O Level Physics 5054 · IGCSE Physics 0625', olevel: '5054', igcse: '0625',
     host: "Khala Zara's rooftop workshop",
     worlds: {
@@ -77,7 +77,7 @@ module.exports = {
     }
   },
   maths: {
-    label: 'Maths', lab: 'Maths Lab', labUrl: '/maths-lab/', icon: '🔦',
+    label: 'Maths', lab: 'Maths', labUrl: '/maths-lab/', icon: '🔦',
     codes: 'O Level Mathematics 4024 · IGCSE Mathematics 0580', olevel: '4024', igcse: '0580',
     host: 'Pebblewick Harbour',
     /* the seven worlds of Maths Lab, in story order (the progress page uses these names) */
@@ -89,7 +89,7 @@ module.exports = {
     sectionOf: ep => ({ number: '1', market: '2', measure: '3', fair: '4', balloon: '5', recipe: '6', kites: '7' })[ep.world] || '1',
     inOrder: true,
     /* what the 45 chapters do NOT cover yet, taken from the Maths Lab plan; shown on the "Plan your term" page */
-    coverNote: 'Maths Lab now has seven worlds and 45 chapters. They cover the foundations of Number, Algebra, Geometry, Mensuration, Statistics and Probability, but not all of Cambridge IGCSE 0580 Core, so these figures count only the points on our topic pages.',
+    coverNote: 'Seven story worlds, 45 chapters. They cover the foundations of Number, Algebra, Geometry, Mensuration, Statistics and Probability, but not all of Cambridge IGCSE 0580 Core, so these figures count only the points on our topic pages.',
     later: {
       'Number': 'calculating with fractions, indices and standard form, ratio in simplest form, percentage increase and decrease, interest',
       'Algebra': 'collecting like terms, expanding and factorising, two-step and simultaneous equations, inequalities, the nth term, graphs of functions',
@@ -114,3 +114,6 @@ module.exports = {
 /* the board-coverage lines of the six World 1 chapters live in their own file (worlds 2 to 7 carry theirs in maths-wN.js) */
 const board1 = require('./maths-w1-board.js');
 Object.keys(board1).forEach(id => { module.exports.maths.chapters[id].board = board1[id]; });
+
+/* Pakistan Studies Lab: written in its own file */
+module.exports.pakistan = require("./pakistan.js");
