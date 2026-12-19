@@ -69,7 +69,7 @@ ${ld.map(o => `<script type="application/ld+json">${jsonld(o)}</script>`).join('
 <nav aria-label="Subjects"><a href="${BASE}physics/">Physics</a><a href="${BASE}maths/">Maths</a><a href="${BASE}pakistan/">Pakistan Studies</a><a href="${BASE}plan/">Plan</a><a href="${BASE}#parents">For parents</a></nav></div>
 `;
 }
-const foot = `<footer><span>🦉 <a href="${BASE}">Learn with Famza</a> · free story-based lessons for curious children, ages 8 to 12</span><span>No accounts, no ads · <a href="${BASE}#who">Spotted a mistake? Tell us</a></span></footer>
+const foot = `<footer><span>🦉 <a href="${BASE}">Learn with Famza</a> · free story-based lessons for curious children, ages 8 to 12</span><span>No accounts, no ads</span></footer>
 </div>
 </body>
 </html>
