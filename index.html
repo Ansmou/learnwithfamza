@@ -62,8 +62,6 @@
   .story p{margin:0 0 10px;max-width:640px;font-size:1.06rem}
   .story .first{font-size:1.25rem;font-weight:700;line-height:1.45;color:var(--teal);margin-top:6px}
   .name{font-weight:800;color:var(--teal)}
-  .who{margin-top:26px;padding-top:18px;border-top:2px dashed #b9d3cf}
-  .who p{margin:0 0 10px}
   .pbtn{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:#2a1a02;font-weight:800;text-decoration:none;border:3px solid var(--wood);box-shadow:0 3px 0 var(--wood);border-radius:999px;padding:8px 18px;min-height:48px;font-family:inherit;cursor:pointer}
   .pbtn:active{transform:translateY(3px);box-shadow:none}
   /* subjects */
@@ -97,14 +95,7 @@
   .group{margin:20px 0 0}
   .group h3{margin:0 0 8px;font-size:1.1rem}
   .chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
-  .chips b{color:var(--sunDk);font-size:1.1rem;line-height:1}
-  .chips a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none;border-radius:999px;padding:6px 14px;min-height:44px}
-  .chips a:hover{border-color:var(--sun);background:#fff3dc}
-  .idea{background:#eef5f3;border-radius:20px;padding:16px 20px;margin:22px 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .idea p{margin:0}
-  .wait{background:#fff3dc;border:1px solid #f3c47a;border-radius:20px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:16px 0 0}
-  .wait p{margin:0;max-width:520px}
-  .wait[hidden]{display:none}
+  .chips li{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:.95rem;border-radius:999px;padding:8px 16px}
   /* parents + faq */
   .parents p{max-width:640px;margin:0 0 12px}
   .plinks{display:flex;gap:10px;flex-wrap:wrap}
@@ -193,36 +184,32 @@
 
   <section id="next" aria-labelledby="next-h">
     <p class="kick">Coming next</p>
-    <h2 id="next-h">What should we build next?</h2>
-    <p class="lead">Not built yet. Tap a subject to ask for it, and the most wanted move up. Our plan so far: Chemistry, Biology, then personal finance.</p>
+    <h2 id="next-h">Coming soon</h2>
+    <p class="lead">Not built yet. Our plan so far: Chemistry, Biology, then personal finance.</p>
     <div class="group"><h3>School subjects</h3>
       <ul class="chips">
-        <li><a data-req="chemistry" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Chemistry" aria-label="Request Chemistry"><span>Chemistry</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="biology" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Biology" aria-label="Request Biology"><span>Biology</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="pakistan-deeper" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Pakistan%20Studies%2C%20going%20deeper" aria-label="Request Pakistan Studies, going deeper"><span>Pakistan Studies, going deeper</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="islamiyat" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Islamiyat" aria-label="Request Islamiyat"><span>Islamiyat</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="geography" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Geography" aria-label="Request Geography"><span>Geography</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="english" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20English" aria-label="Request English"><span>English</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="urdu" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Urdu" aria-label="Request Urdu"><span>Urdu</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="addmaths" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Additional%20Maths" aria-label="Request Additional Maths"><span>Additional Maths</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="computer-science" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Computer%20Science" aria-label="Request Computer Science"><span>Computer Science</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="economics" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Economics" aria-label="Request Economics"><span>Economics</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="business" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Business%20Studies" aria-label="Request Business Studies"><span>Business Studies</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="accounting" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Accounting" aria-label="Request Accounting"><span>Accounting</span><b aria-hidden="true">+</b></a></li>
+        <li>Chemistry</li>
+        <li>Biology</li>
+        <li>Pakistan Studies, going deeper</li>
+        <li>Islamiyat</li>
+        <li>Geography</li>
+        <li>English</li>
+        <li>Urdu</li>
+        <li>Additional Maths</li>
+        <li>Computer Science</li>
+        <li>Economics</li>
+        <li>Business Studies</li>
+        <li>Accounting</li>
       </ul></div>
     <div class="group"><h3>Life skills</h3>
       <ul class="chips">
-        <li><a data-req="finance" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Personal%20finance" aria-label="Request Personal finance"><span>Personal finance</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="ai" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20AI%2C%20explained" aria-label="Request AI, explained"><span>AI, explained</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="entrepreneurship" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Entrepreneurship" aria-label="Request Entrepreneurship"><span>Entrepreneurship</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="permaculture" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Growing%20food" aria-label="Request Growing food"><span>Growing food</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="online-safety" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Staying%20safe%20online" aria-label="Request Staying safe online"><span>Staying safe online</span><b aria-hidden="true">+</b></a></li>
-        <li><a data-req="coding" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20Coding" aria-label="Request Coding"><span>Coding</span><b aria-hidden="true">+</b></a></li>
+        <li>Personal finance</li>
+        <li>AI, explained</li>
+        <li>Entrepreneurship</li>
+        <li>Growing food</li>
+        <li>Staying safe online</li>
+        <li>Coding</li>
       </ul></div>
-    <div class="idea"><p><b>Something else every child should know?</b> A good idea doesn’t need a syllabus code.</p>
-      <a class="btn" id="ideaBtn" href="https://github.com/Ansmou/learnwithfamza/issues/new?labels=request&amp;title=Request%3A%20" target="_blank" rel="noopener">Suggest one</a></div>
-    <div class="wait" id="waitBox" hidden><p><b>No GitHub account?</b> Tell us in a short form instead.</p><a class="btn" id="waitBtn" href="#" target="_blank" rel="noopener">Open the form</a></div>
-    <p class="fine">Buttons open our public requests page on GitHub, where each request counts as a vote. Please leave out personal details.</p>
   </section>
 
   <section class="parents" id="parents" aria-labelledby="parents-h">
@@ -230,9 +217,6 @@
     <p>One chapter a day, 15 to 20 minutes, is plenty. Sit with them for the first one and ask “what do you think will happen?” before they press anything. Let them be wrong: the guess is where the learning starts.</p>
     <p class="plinks"><a class="pbtn" href="plan/">Plan your term</a><a class="pbtn" href="progress/">Progress report</a></p>
     <p class="fine">No accounts and no ads. Progress is saved only on the device your child plays on.</p>
-    <div class="who" id="who"><p>Spotted a mistake, or have an idea? I read everything.</p>
-      <p class="contact"><a class="pbtn ghost" id="contactBtn" href="https://github.com/Ansmou/learnwithfamza/issues" target="_blank" rel="noopener">Send feedback</a></p>
-      <p class="fine">Opens our public page on GitHub (free account needed). Anyone can read what you post, so please leave out names and personal details.</p></div>
   </section>
 
   <section class="faq" id="faq" aria-labelledby="faq-h">
@@ -247,33 +231,15 @@
 
   <footer>
     <span>🦉 Learn with Famza · free for every learner</span>
-    <span>Made at home with 💛 · <a href="#who">Spotted a mistake? Tell us</a></span>
+    <span>Made at home with 💛</span>
   </footer>
 </div>
 <script>
 (function(){
   'use strict';
-  /* ---- Settings: fill these in once the accounts exist; empty = switched off ---- */
-  var WAITLIST_URL = '';   /* e.g. a Google Form or Tally link: shows the "no GitHub account?" box */
+  /* ---- Setting: fill in once the account exists; empty = switched off ---- */
   var GOATCOUNTER  = '';   /* e.g. 'learnwithfamza': anonymous, cookie-free visit counts */
-  var CONTACT_URL  = 'https://github.com/Ansmou/learnwithfamza/issues';   /* where "Report a mistake or send feedback" goes; empty = hide the button */
-  /* One GitHub issue per coming-soon subject lets everyone vote with a 👍 on the same issue.
-     Once the issues exist, list their numbers here, for example {chemistry: 12, biology: 13}.
-     A subject listed here sends people to that issue; every other button opens a new "Request: ..." issue. */
-  var REQUEST_ISSUES = {};
 
-  if (WAITLIST_URL) {
-    document.getElementById('waitBtn').href = WAITLIST_URL;
-    document.getElementById('waitBox').hidden = false;
-  }
-  var cb = document.getElementById('contactBtn');
-  if (CONTACT_URL) cb.href = CONTACT_URL;
-  else cb.parentNode.hidden = true;
-  document.querySelectorAll('[data-req]').forEach(function(a){
-    var n = REQUEST_ISSUES[a.getAttribute('data-req')];
-    if (n) { a.href = 'https://github.com/Ansmou/learnwithfamza/issues/' + n; a.target = '_blank'; a.rel = 'noopener'; }
-    else { a.target = '_blank'; a.rel = 'noopener'; }
-  });
   if (GOATCOUNTER) {
     var s = document.createElement('script');
     s.async = true; s.src = '//gc.zgo.at/count.js';
