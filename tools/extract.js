@@ -16,6 +16,6 @@ for(const f of files){
 }
 const qs=list=>(Array.isArray(list)?list:[]).map(q=>({type:q.type||'mc',c:q.c,q:q.q,a:q.a,why:q.why,hard:!!q.hard,unit:q.unit,
   opts:Array.isArray(q.opts)?q.opts.map(o=>typeof o==='string'?o:o&&o.t):undefined,bank:Array.isArray(q.bank)?q.bank.map(o=>typeof o==='string'?o:o&&o.t):undefined,items:q.items}));
-const strip=e=>({id:e.id,title:e.title,world:e.world,serial:e.serial,room:e.room,concepts:e.concepts,words:e.words,turn:qs(e.turn),recall:qs(e.recall)});
+const strip=e=>({id:e.id,age:e.age,title:e.title,world:e.world,serial:e.serial,room:e.room,concepts:e.concepts,words:e.words,turn:qs(e.turn),recall:qs(e.recall)});
 out.episodes=out.episodes.map(strip);
 process.stdout.write(JSON.stringify(out));

@@ -9,8 +9,8 @@ const BASE = '/learnwithfamza/';
 const ROOT = path.join(__dirname, '..');
 /* the labs are read from the sibling folders; set LABS_DIR to read a clean copy instead
    (for example the published versions, when the lab folders have unfinished edits) */
-const LABS = process.env.LABS_DIR ? { physics: path.relative(ROOT, path.join(process.env.LABS_DIR, 'physics-lab')), maths: path.relative(ROOT, path.join(process.env.LABS_DIR, 'maths-lab')) }
-  : { physics: '../physics-lab', maths: '../maths-lab' };
+const LABS = process.env.LABS_DIR ? { physics: path.relative(ROOT, path.join(process.env.LABS_DIR, 'physics-lab')), maths: path.relative(ROOT, path.join(process.env.LABS_DIR, 'maths-lab')), pakistan: path.relative(ROOT, path.join(process.env.LABS_DIR, 'pakistan-studies-lab')) }
+  : { physics: '../physics-lab', maths: '../maths-lab', pakistan: '../pakistan-studies-lab' };
 const MAP = require('./topics.js');
 const EXAM = require('./exam.js');
 const PRACTICE = require('./practice.js');
@@ -66,10 +66,10 @@ ${ld.map(o => `<script type="application/ld+json">${jsonld(o)}</script>`).join('
 <body>
 <div class="wrap">
 <div class="top"><a class="logo" href="${BASE}"><span>🦉</span>Learn with Famza</a>
-<nav aria-label="Subjects"><a href="${BASE}physics/">Physics</a><a href="${BASE}maths/">Maths</a><a href="${BASE}plan/">Plan</a><a href="${BASE}#parents">For parents</a></nav></div>
+<nav aria-label="Subjects"><a href="${BASE}physics/">Physics</a><a href="${BASE}maths/">Maths</a><a href="${BASE}pakistan/">Pakistan Studies</a><a href="${BASE}plan/">Plan</a><a href="${BASE}#parents">For parents</a></nav></div>
 `;
 }
-const foot = `<footer><span>🦉 <a href="${BASE}">Learn with Famza</a> · free story-first lessons for O Level and IGCSE</span><span>No accounts, no ads · <a href="${BASE}#who">Spotted a mistake? Tell us</a></span></footer>
+const foot = `<footer><span>🦉 <a href="${BASE}">Learn with Famza</a> · free story-based lessons for curious children, ages 8 to 12</span><span>No accounts, no ads · <a href="${BASE}#who">Spotted a mistake? Tell us</a></span></footer>
 </div>
 </body>
 </html>
@@ -173,7 +173,8 @@ ${list.map((q, i) => {
 }
 
 const pages = [];   /* every built page, for the sitemap */
-const SUBJ = {};    /* what the plan and progress pages need from each subject */
+const SUBJ = {};    /* what the plan page needs from each subject */
+const PROG = {};    /* what the progress page needs: every subject */
 const summary = [];
 
 for (const key of Object.keys(MAP)) {
@@ -200,7 +201,8 @@ for (const key of Object.keys(MAP)) {
     const sec = sectionOf(sub, ep), top = sec.split('.')[0];
     const secLab = sectionLabel(sub, sec);
     /* keep titles short enough for search results; add the site name only when it fits */
-    const base = `${m.h} | O Level & IGCSE ${sub.label}`;
+    let base = `${m.h} | O Level & IGCSE ${sub.label}`;
+    if (base.length > 62) base = `${m.h} | IGCSE ${sub.label}`;
     const title = base.length <= 52 ? base + ' | Learn with Famza' : base;
     const desc = snippet(concepts.map(c => c.sum).join(' '), 155);
     const world = sub.worlds[ep.world] || ep.world;
@@ -212,12 +214,14 @@ for (const key of Object.keys(MAP)) {
       { name: m.h, href: url }
     ]);
     const bd = m.board;
+    let board = '';
     const alignment = bd ? [
       { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge IGCSE ${sub.label} (${sub.igcse}) Core: ${bd.cam.join('; ')}` },
       { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge O Level ${sub.label} (${sub.olevel}): ${bd.ol}` },
       { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Pearson Edexcel International GCSE ${sub.label} (4MA1), Foundation: ${bd.edx}` }] : [
       { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge O Level ${sub.label} (${sub.olevel})` },
-      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge IGCSE ${sub.label} (${sub.igcse})${secLab ? ': ' + secLab : ''}` }];
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge IGCSE ${sub.label} (${sub.igcse})${secLab ? ': ' + secLab : ''}` },
+      ...(sub.pearson ? [{ '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Pearson Edexcel International GCSE ${sub.label} (${sub.pearson})` }] : [])];
     const lr = { '@context': 'https://schema.org', '@type': 'LearningResource', name: m.h, description: desc, url: SITE + url,
       inLanguage: 'en', isAccessibleForFree: true, learningResourceType: 'Lesson', educationalLevel: `O Level / IGCSE ${sub.label}`,
       audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
@@ -233,30 +237,32 @@ for (const key of Object.keys(MAP)) {
 
     let h = head({ title, desc, url: SITE + url, ld: [lr, cr.ld], quiz: true });
     /* Maths Lab opens a world's chapters in order; Physics Lab opens them all */
-    const where = `World ${worldNo[ep.world] || ''} “${esc(world)}”, chapter ${ep._ch}: “${esc(ep.title)}”`;
+    const where = `World ${worldNo[ep.world] || ''}, chapter ${ep._ch}`;
     const tip = sub.inOrder && ep._ch > 1
-      ? `${where}. Chapters open one by one, so start at chapter 1 of this world and play up to it.`
-      : `In ${esc(sub.lab)}, pick ${where}.`;
-    const playCard = `<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play this as a story</b><small>${tip}</small></span><span class="go">Open ${esc(sub.lab)} →</span></a>`;
+      ? `${where}. Chapters open one by one, so start at chapter 1 of this world.`
+      : `${where}: “${esc(ep.title)}”`;
+    const playCard = `<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play this as a story</b><small>${tip}</small></span><span class="go">Play →</span></a>`;
     h += `<main>\n${cr.html}\n<header class="intro">
 <p class="kicker">${esc(sub.label)}${secLab ? ' · ' + esc(secLab) : ''}</p>
 <h1>${esc(m.h)}</h1>
 ${playCard}
-<p class="lede">Or learn it here in three levels: start where you are, and climb when you're ready.</p>
-<nav class="levels" aria-label="Levels">
+<p class="lede">Or read it here, one level at a time.</p>
+<nav class="levels${sub.noExam ? ' two' : ''}" aria-label="Levels">
 <a class="lv1" href="#explore"><b>🌱 Explore</b><small>new to this? ages 8+</small></a>
 <a class="lv2" href="#understand"><b>🌿 Understand</b><small>ideas, words, practice</small></a>
-<a class="lv3" href="#exam"><b>🌳 Exam-ready</b><small>IGCSE definitions and formulas</small></a>
+${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Exam-ready</b><small>definitions, formulas, practice</small></a>'}
 </nav>
 </header>\n`;
     if (bd) {
-      h += `<aside class="board" aria-labelledby="board-h"><h2 id="board-h">Where this fits in the exam syllabuses</h2>
+      board = `<details class="board" id="fits"><summary>Where this fits in IGCSE and O Level</summary>
 <dl><dt>Cambridge IGCSE ${esc(sub.label)} ${sub.igcse} (Core)</dt><dd><ul>${bd.cam.map(c => `<li>${esc(c)}</li>`).join('')}</ul></dd>
 <dt>Cambridge O Level ${sub.olevel}</dt><dd>${esc(bd.ol)}</dd>
 <dt>Pearson Edexcel 4MA1 (Foundation)</dt><dd>${esc(bd.edx)}</dd>
 <dt>Builds on</dt><dd>${esc(bd.ks)}</dd></dl>
-<p class="hint">Codes are Cambridge IGCSE ${sub.igcse} Core statements. For O Level and Edexcel we give the topic name only, so check your own board's syllabus for the exact statements.</p></aside>\n`;
+<p class="hint">Codes are Cambridge IGCSE ${sub.igcse} Core statements. For O Level and Edexcel we give the topic name only, so check your own board's syllabus for the exact statements.</p></details>\n`;
     }
+
+    if (!bd && sub.fits) board = `<details class="board" id="fits"><summary>Where this fits in IGCSE and O Level</summary><p>${esc(sub.fits)}</p></details>\n`;
 
     /* ---- level 1: Explore (open; the other two levels start folded so a child sees one short level at a time) ---- */
     h += `<details class="level lv1" id="explore" open><summary><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2></summary>\n`;
@@ -299,8 +305,9 @@ ${playCard}
     }
     h += `</details>\n`;
 
-    /* ---- level 3: Exam-ready ---- */
+    /* ---- level 3: Exam-ready (left out for a subject whose exam level is not written yet) ---- */
     const formal = words.filter(w => w.formal);
+    if (!sub.noExam) {
     h += `<details class="level lv3" id="exam"><summary><h2><span>🌳</span> Exam-ready <small>${bd ? 'What the IGCSE exams expect (Cambridge and Pearson Edexcel).' : 'What the Cambridge IGCSE exam expects.'} For older learners, or anyone ready for more.</small></h2></summary>\n`;
     if (exam.need.length) {
       h += `<h3>What you need to know</h3>\n<ul class="need">\n${exam.need.map(n => /^NEW:\s*/.test(n)
@@ -318,9 +325,11 @@ ${playCard}
       h += `<h3>Exam definitions</h3>\n<dl class="defs">\n${formal.map(w => `<div><dt>${esc(cap(w.w))}</dt><dd>${esc(w.formal)}</dd></div>`).join('\n')}\n</dl>\n`;
     }
     h += `</details>\n`;
+    }
 
+    h += board;
     h += `<nav class="pn" aria-label="More topics">${prev ? `<a href="${BASE}${key}/${sub.chapters[prev.id].slug}/">← ${esc(sub.chapters[prev.id].h)}</a>` : '<span></span>'}<a href="${BASE}${key}/">All ${esc(sub.label)} topics</a>${next ? `<a href="${BASE}${key}/${sub.chapters[next.id].slug}/">${esc(sub.chapters[next.id].h)} →</a>` : '<span></span>'}</nav>
-<p class="note">Written for children aged 8 and up, older IGCSE learners, and the grown-ups helping them. It builds the ideas behind Cambridge IGCSE ${esc(sub.label)} (${sub.igcse}), which covers much the same ground as Cambridge O Level ${esc(sub.label)} (${sub.olevel}). “Exam-ready” follows the IGCSE syllabus; “(Extended)” marks the harder Extended-tier points.</p>
+<p class="note">For children aged 8 and up, and the grown-ups helping them. Builds the ideas behind IGCSE ${esc(sub.label)} (${sub.igcse}) and O Level (${sub.olevel}). ${sub.noExam ? 'A first look from the basics, not exam coverage.' : '“Extended” marks the harder points.'}</p>
 </main>\n` + foot;
 
     fs.mkdirSync(path.join(outDir, m.slug), { recursive: true });
@@ -345,28 +354,29 @@ ${playCard}
     itemListElement: eps.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${BASE}${key}/${sub.chapters[e.id].slug}/`, name: sub.chapters[e.id].h })) };
   let h = head({ title, desc, url: SITE + url, ld: [list, cr.ld] });
   h += `<main>\n${cr.html}\n<header class="intro">
-<p class="kicker">${esc(sub.codes)}</p>
+<p class="kicker">${eps.length} topics</p>
 <h1>${esc(sub.label)} topics, explained simply</h1>
-<p class="lede">Every topic here is also a story chapter in ${esc(sub.lab)}, set in ${esc(sub.host)}. Read the explanation, learn the key words, check the common mistakes, then play the chapter.</p>
-<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play ${esc(sub.lab)}</b><small>Free · no account · progress saved on your device</small></span><span class="go">Open ${esc(sub.lab)} →</span></a>
+<p class="lede">Each topic is also a story chapter. Read it here, then play it.</p>
+<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play ${esc(sub.lab)} as a story</b><small>Free, no account</small></span><span class="go">Play →</span></a>
 </header>\n`;
   groups.forEach(g => {
     const gw = sub.inOrder ? g.eps[0].world : null;
     h += `<section id="s-${esc(g.top)}"><h2>${esc(sub.sections[g.top] || 'Topics')}</h2>\n${gw ? `<p class="hint">World ${worldNo[gw]} “${esc(sub.worlds[gw])}” · ${g.eps.length} chapters, played in this order</p>\n` : ''}<ul class="topics">\n`;
     g.eps.forEach(e => {
       const m = sub.chapters[e.id], c = data.concepts[(e.concepts || [])[0]];
-      h += `<li><a href="${BASE}${key}/${m.slug}/"><b>${esc(m.h)}</b><small>${esc(c ? snippet(c.sum, 110) : '')}</small></a></li>\n`;
+      h += `<li><a href="${BASE}${key}/${m.slug}/"><b>${esc(m.h)}${e.age ? ` <span class="age">${esc(e.age)}</span>` : ''}</b><small>${esc(c ? snippet(c.sum, 110) : '')}</small></a></li>\n`;
     });
     h += `</ul>\n</section>\n`;
   });
-  h += `<p class="note">The topics follow the order of the story. They build the ideas behind Cambridge IGCSE ${esc(sub.label)} (${sub.igcse}), which covers much the same ground as Cambridge O Level ${esc(sub.label)} (${sub.olevel}).</p>\n</main>\n` + foot;
+  h += `<p class="note">${eps.some(e => e.age) ? '8+ and 10+ show the age each chapter suits. ' : ''}Builds the ideas behind IGCSE ${esc(sub.label)} (${sub.igcse}) and O Level (${sub.olevel}).</p>\n</main>\n` + foot;
   fs.writeFileSync(path.join(outDir, 'index.html'), h);
   pages.unshift(url);
-  SUBJ[key] = { sub, eps, worldNo, quizCount: Object.fromEntries(summary.filter(s => s.key === key).map(s => [s.id, s.quiz])) };
+  PROG[key] = { sub, eps, worldNo };
+  if (!sub.noExam) SUBJ[key] = { sub, eps, worldNo, quizCount: Object.fromEntries(summary.filter(s => s.key === key).map(s => [s.id, s.quiz])) };
 }
 
 /* the parents' pages: plan your term, and printable progress */
-const parents = require('./parents.js')({ SITE, BASE, SUBJ, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf });
+const parents = require('./parents.js')({ SITE, BASE, SUBJ, PROG, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf });
 for (const pg of parents.pages) {
   fs.mkdirSync(path.join(ROOT, pg.dir), { recursive: true });
   fs.writeFileSync(path.join(ROOT, pg.dir, 'index.html'), pg.html);
@@ -374,12 +384,13 @@ for (const pg of parents.pages) {
 }
 
 /* sitemap: the hub, the subject lists and every topic page, plus the labs themselves */
-const all = [BASE, ...pages];
+const all = [BASE, BASE + "story/", ...pages];   /* the story page is written by hand */
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${all.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
   <url><loc>${SITE}/physics-lab/</loc></url>
   <url><loc>${SITE}/maths-lab/</loc></url>
+  <url><loc>${SITE}/pakistan-studies-lab/</loc></url>
 </urlset>
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sm);
