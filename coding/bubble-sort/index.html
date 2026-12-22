@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bubble Sort: Swap the Neighbours: Coding for Ages 8 to 12</title>
+<meta name="description" content="“Bubble Sort: Swap the Neighbours” is a Coding story lesson for ages 8 to 12. Bubble sort looks at two neighbouring cards. If the left one is bigger, they swap.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ansmou.github.io/learnwithfamza/coding/bubble-sort/">
+<meta name="theme-color" content="#1f4e5f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Famza">
+<meta property="og:title" content="Bubble Sort: Swap the Neighbours: Coding for Ages 8 to 12">
+<meta property="og:description" content="“Bubble Sort: Swap the Neighbours” is a Coding story lesson for ages 8 to 12. Bubble sort looks at two neighbouring cards. If the left one is bigger, they swap.">
+<meta property="og:url" content="https://ansmou.github.io/learnwithfamza/coding/bubble-sort/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ansmou.github.io/learnwithfamza/assets/og/coding.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding: story lessons for ages 8 to 12, Learn with Famza">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<link rel="stylesheet" href="/learnwithfamza/assets/fonts/quicksand.css">
+<link rel="stylesheet" href="/learnwithfamza/assets/topic.css">
+<script src="/learnwithfamza/assets/quiz.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Bubble Sort: Swap the Neighbours","description":"“Bubble Sort: Swap the Neighbours” is a Coding story lesson for ages 8 to 12. Bubble sort looks at two neighbouring cards. If the left one is bigger, they swap.","url":"https://ansmou.github.io/learnwithfamza/coding/bubble-sort/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Ages 8 to 12","audience":{"@type":"EducationalAudience","educationalRole":"student"},"teaches":["Compare two neighbours","One pass at a time","Knowing when it is done"],"keywords":"sort, bubble sort, pass","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge IGCSE Computer Science (0478)"},{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge O Level Computer Science (2210)"}],"isPartOf":{"@type":"Course","name":"Coding","url":"https://ansmou.github.io/coding-lab/"},"publisher":{"@type":"Organization","name":"Learn with Famza","url":"https://ansmou.github.io/learnwithfamza/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ansmou.github.io/learnwithfamza/"},{"@type":"ListItem","position":2,"name":"Coding","item":"https://ansmou.github.io/learnwithfamza/coding/"},{"@type":"ListItem","position":3,"name":"Bubble Sort: Swap the Neighbours","item":"https://ansmou.github.io/learnwithfamza/coding/bubble-sort/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="logo" href="/learnwithfamza/"><span aria-hidden="true">🦉</span>Learn with Famza</a>
+<nav aria-label="Main"><a class="all" href="/learnwithfamza/#subjects">Subjects</a><a class="sub" href="/learnwithfamza/physics/">Physics</a><a class="sub" href="/learnwithfamza/maths/">Maths</a><a class="sub" href="/learnwithfamza/pakistan/">Pakistan Studies</a><a class="sub" href="/learnwithfamza/english/">English</a><a class="sub" href="/learnwithfamza/geography/">Geography</a><a class="sub" href="/learnwithfamza/coding/">Coding</a><a href="/learnwithfamza/homeschool/">Homeschool</a><a href="/learnwithfamza/plan/">Plan</a></nav></div>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/learnwithfamza/">Home</a> › <a href="/learnwithfamza/coding/">Coding</a> › <span aria-current="page">Bubble Sort: Swap the Neighbours</span></nav>
+<header class="intro">
+<p class="kicker">Coding · Variables, lists, searching and sorting</p>
+<h1>Bubble Sort: Swap the Neighbours</h1>
+<a class="play" href="/coding-lab/"><span class="ico">🤖</span><span><b>Play this as a story</b><small>World 3, chapter 4: “Tidy the Shelf”</small></span><span class="go">Play →</span></a>
+<p class="lede">Or read it here, one level at a time.</p>
+<nav class="levels two" aria-label="Levels">
+<a class="lv1" href="#explore"><b>🌱 Explore</b><small>new to this? ages 8+</small></a>
+<a class="lv2" href="#understand"><b>🌿 Understand</b><small>ideas, words, practice</small></a>
+
+</nav>
+</header>
+<details class="level lv1" id="explore" open><summary><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2></summary>
+<h3>Questions to think about</h3>
+<div class="q"><p>In the row 5, 2, 8, which two cards would you swap first? Are they next to each other?</p></div>
+<div class="q"><p>Why might one pass not be enough to put 5 2 8 1 9 in order?</p></div>
+<div class="q"><p>After pass 3 the cards are in order. Why does Bolt still do a fourth pass?</p></div>
+<h3>Try it at home</h3>
+<div class="home"><p>Put 5 numbered cards in a muddle. Put them in order using only neighbour swaps, and count your swaps.</p></div>
+<div class="home"><p>Do one pass with 5 cards. Compare each neighbour pair once, left to right, and swap when needed. Write the order after the pass.</p></div>
+<div class="home"><p>Sort 5 cards using neighbour swaps. When you think you are done, do one more pass to check that nothing swaps.</p></div>
+</details>
+<details class="level lv2" id="understand"><summary><h2><span>🌿</span> Understand <small>The big ideas, the key words, and a quick check. Ages 10 and up.</small></h2></summary>
+<h3>The big ideas</h3>
+<div class="idea"><h4>Compare two neighbours</h4><p>Bubble sort looks at two neighbouring cards. If the left one is bigger, they swap. It only ever swaps neighbours.</p></div>
+<div class="idea"><h4>One pass at a time</h4><p>A pass is one trip along the cards, comparing each pair. One pass does not sort everything. Big cards move toward the end, a little at a time.</p></div>
+<div class="idea"><h4>Knowing when it is done</h4><p>Bubble sort is finished when a whole pass makes no swaps. The deck 5 2 8 1 9 takes 3 passes with swaps and a 4th with none. That is 4 swaps in all.</p></div>
+<h3>Key words</h3>
+<dl class="words">
+<div class="word" id="w-sort"><dt>Sort <span class="say">(SORT)</span></dt>
+<dd><p>To put things in order, such as numbers from smallest to biggest.</p><p class="ex">Example: Shelby asked Bolt to sort the shelf, so the books went 1, 2, 3 in order.</p><p class="root">Where the word comes from: It comes from an old word for a kind or a group. To sort is to put things in their proper place.</p></dd></div>
+<div class="word" id="w-bubblesort"><dt>Bubble sort <span class="say">(BUB-ul SORT)</span></dt>
+<dd><p>A way to sort by comparing two neighbours and swapping them if they are the wrong way round. Big cards drift toward the end.</p><p class="ex">Example: Kip watched the big cards drift to the end of the row, one swap at a time.</p><p class="root">Where the word comes from: Big values slowly float to the end, like bubbles rising in a drink.</p></dd></div>
+<div class="word" id="w-pass"><dt>Pass <span class="say">(PASS)</span></dt>
+<dd><p>One whole trip along the cards in a bubble sort, comparing each pair of neighbours once.</p><p class="ex">Example: Mina counted the passes. The cards 5 2 8 1 9 needed three passes with swaps, and then a fourth with none.</p><p class="root">Where the word comes from: To pass along means to go past each card in turn, from the first to the last.</p></dd></div>
+</dl>
+<h3>Common mistakes</h3>
+<ul class="miscs">
+<li><p>In a bubble sort you swap only neighbours, one pair at a time. You cannot swap any two cards you like.</p><p class="talk"><b>Talk about it:</b> Ask: can Bolt swap the first card with the last card in one move? Why not?</p></li>
+<li><p>It is easy to think one pass sorts everything. One pass moves some cards only. Bolt needs several passes.</p><p class="talk"><b>Talk about it:</b> Ask: after the first pass of 5 2 8 1 9 the row is 2 5 1 8 9. Is it in order yet?</p></li>
+<li><p>A common idea is that Bolt can stop before a pass with no swaps. He cannot be sure the shelf is in order until a whole pass makes no swaps.</p><p class="talk"><b>Talk about it:</b> Ask: how can Bolt prove that no card is left in the wrong place?</p></li>
+<li><p>Watch one pass: the biggest card moves toward the end, like a bubble. So it gets there first. The smallest creeps toward the start more slowly.</p><p class="talk"><b>Talk about it:</b> Ask: in a pass, which card keeps getting carried along until it meets a bigger one?</p></li>
+</ul>
+<h3 id="test">✏️ Test yourself</h3>
+<p class="hint">6 questions. Tap an answer to check it. </p>
+<div class="quiz">
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">1</span>In a bubble sort, the 5 and the 9 are far apart. Kip says: “Bolt cannot swap them in one big jump.” Bolt says a jump is quicker. Who is right?</p><div class="opts"><button type="button" data-i="0">Kip: a bubble sort swaps only neighbours</button><button type="button" data-i="1">Bolt: any two cards can swap in one go</button><button type="button" data-i="2">Bolt, if they are the biggest and smallest</button></div><div class="why" hidden><p class="res"></p><p>A bubble sort swaps only two cards that stand side by side. Bolt cannot jump over the cards between them. Cards in a row are fixed in their places until a neighbour swap moves them.</p></div></div>
+<div class="qz" data-t="num" data-a="2"><p class="qq"><span class="n">2</span>Bolt does pass 1 on the row 5 2 8 1 9. How many swaps does he make?</p><div class="numrow"><input type="number" inputmode="decimal" step="any" aria-label="Your answer"><span class="unit">swaps</span><button type="button" class="check">Check</button></div><div class="why" hidden><p class="res"></p><p>5 and 2 swap, 5 and 8 stay, 8 and 1 swap, 8 and 9 stay. That is 2 swaps. The 4 is the number of swaps in all the passes together. One pass does not do them all.</p></div></div>
+<div class="qz" data-t="order" data-n="4"><p class="qq"><span class="n">3</span>Put the steps of one bubble-sort pass in order.</p><p class="hint">Tap the steps in order, first to last.</p><div class="opts ord"><button type="button" data-k="3">Move one place along and repeat to the end</button><button type="button" data-k="2">Swap them if the left one is bigger</button><button type="button" data-k="1">Compare the two neighbours</button><button type="button" data-k="0">Start with the first two cards</button></div><div class="why" hidden><p class="res"></p><ol><li>Start with the first two cards</li><li>Compare the two neighbours</li><li>Swap them if the left one is bigger</li><li>Move one place along and repeat to the end</li></ol><p>A pass starts at the left. At each pair, Bolt compares first and swaps only if the left card is bigger. Then he steps along one place, until he reaches the end of the row.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">4</span>Bolt may stop only after a pass with ___ swaps.</p><div class="opts"><button type="button" data-i="0">no</button><button type="button" data-i="1">four</button><button type="button" data-i="2">one</button></div><div class="why" hidden><p class="res"></p><p>A pass with no swaps proves that every pair is in order. Four was the number of swaps in all, not a sign that Bolt is done. A pass with one swap shows something was still wrong.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">5</span>After pass 3 the row is 1 2 5 8 9, and it looks in order. What does Bolt do next?</p><div class="opts"><button type="button" data-i="0">Do one more pass, to check for swaps</button><button type="button" data-i="1">Stop at once, it looks in order</button><button type="button" data-i="2">Start again from the muddled row</button></div><div class="why" hidden><p class="res"></p><p>Bolt only looks at two cards at a time. He is sure the row is in order only when a whole pass makes no swaps. Stopping early is a guess, and Bolt never guesses.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">6</span>Bolt does one pass on the row 3 9 4. Which card ends at the right-hand end?</p><div class="opts"><button type="button" data-i="0">The 9, the biggest card</button><button type="button" data-i="1">The 3, the smallest card</button><button type="button" data-i="2">The 4, the card in the end place</button></div><div class="why" hidden><p class="res"></p><p>3 and 9 stay. Then 9 and 4 swap, so the row becomes 3 4 9. The biggest card drifts to the end, like a bubble. The smallest card moves left, and only one place at a time.</p></div></div>
+<p class="score" aria-live="polite"></p>
+</div>
+</details>
+<details class="board" id="fits"><summary>Where this fits in IGCSE and O Level</summary><p>These ideas come up again in Cambridge IGCSE Computer Science 0478 and O Level Computer Science 2210. This chapter is a first look at the ideas, written for children aged 8 and up. It is foundation coverage only, not exam coverage.</p></details>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">Related topics</h2>
+<ul><li><a href="/learnwithfamza/coding/variables/">Variables: Boxes with Names</a></li><li><a href="/learnwithfamza/coding/lists-arrays/">Lists and Arrays</a></li><li><a href="/learnwithfamza/coding/repeat-loops/">Loops: Repeat Without Saying It Twice</a></li><li><a href="/learnwithfamza/coding/sequence-robot-commands/">Sequence: Giving a Robot Step-by-Step Commands</a></li></ul>
+<p><a class="share" href="https://wa.me/?text=Bubble%20Sort%3A%20Swap%20the%20Neighbours%3A%20a%20Coding%20story%20lesson%20for%20ages%208%20to%2012%0Ahttps%3A%2F%2Fansmou.github.io%2Flearnwithfamza%2Fcoding%2Fbubble-sort%2F" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></p></section>
+<nav class="pn" aria-label="More topics"><a href="/learnwithfamza/coding/linear-search/">← Linear Search: Look One by One</a><a href="/learnwithfamza/coding/">All Coding topics</a><a href="/learnwithfamza/coding/trace-tables/">Trace Tables and Test Data →</a></nav>
+<p class="note">For ages 8 to 12, and the grown-ups helping them. Children meet these ideas again later at IGCSE Computer Science (0478) and O Level Computer Science (2210). This page builds understanding; it is not exam preparation.</p>
+</main>
+<footer>
+<nav aria-label="Subjects"><a href="/learnwithfamza/physics/">Physics</a><a href="/learnwithfamza/maths/">Maths</a><a href="/learnwithfamza/pakistan/">Pakistan Studies</a><a href="/learnwithfamza/english/">English</a><a href="/learnwithfamza/geography/">Geography</a><a href="/learnwithfamza/coding/">Coding</a></nav>
+<nav aria-label="About this site"><a href="/learnwithfamza/about/">About</a><a href="/learnwithfamza/homeschool/">Homeschool</a><a href="/learnwithfamza/privacy/">Privacy</a><a href="/learnwithfamza/terms/">Terms</a><a href="/learnwithfamza/contact/">Contact</a></nav>
+<p>© 2026 Learn with Famza</p>
+<p>An independent project. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</p>
+</footer>
+</div>
+</body>
+</html>

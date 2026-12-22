@@ -27,6 +27,7 @@ const fixText = require('./corrections.js');
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const jsonld = o => JSON.stringify(o).replace(/</g, '\\u003c');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const aAn = word => (/^[AEIOU]/i.test(word) ? 'an ' : 'a ') + word;   /* "a Physics", "an English" */
 
 /* "Question text? (Answer text.)" -> {q, a}; questions with no answer at the end keep a = '' */
 function splitQA(t) {
@@ -50,6 +51,10 @@ function snippet(t, max) {
   const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
   return stop > 60 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }
+
+/* one link per subject, in the order of topics.js. The top menu shows them on a wide screen; on a phone it shows one
+   "Subjects" link instead (to the subject cards on the front page), and the footer of every page lists them all */
+const SUBJECT_LINKS = cls => Object.keys(MAP).map(k => `<a${cls ? ` class="${cls}"` : ''} href="${BASE}${k}/">${esc(MAP[k].label)}</a>`).join('');
 
 /* image = a file name in assets/og/ (made by tools/og-cards.js); css = the page's stylesheet in assets/ */
 function head({ title, desc, url, ld, quiz, type, image, css }) {
@@ -83,10 +88,11 @@ ${ld.map(o => `<script type="application/ld+json">${jsonld(o)}</script>`).join('
 <body>
 <div class="wrap">
 <div class="top"><a class="logo" href="${BASE}"><span aria-hidden="true">🦉</span>${NAME}</a>
-<nav aria-label="Main"><a href="${BASE}physics/">Physics</a><a href="${BASE}maths/">Maths</a><a href="${BASE}pakistan/">Pakistan Studies</a><a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}plan/">Plan</a></nav></div>
+<nav aria-label="Main"><a class="all" href="${BASE}#subjects">Subjects</a>${SUBJECT_LINKS('sub')}<a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}plan/">Plan</a></nav></div>
 `;
 }
 const foot = `<footer>
+<nav aria-label="Subjects">${SUBJECT_LINKS()}</nav>
 <nav aria-label="About this site"><a href="${BASE}about/">About</a><a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}privacy/">Privacy</a><a href="${BASE}terms/">Terms</a><a href="${BASE}contact/">Contact</a></nav>
 <p>© ${YEAR} ${NAME}</p>
 <p>An independent project. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</p>
@@ -104,6 +110,8 @@ function crumbs(items) {
   return { html, ld };
 }
 
+/* "IGCSE Physics (0625) and O Level (5054)", or the subject's own wording where the exam has another name */
+const meet = sub => sub.meet || `IGCSE ${sub.label} (${sub.igcse}) and O Level (${sub.olevel})`;
 function sectionOf(sub, ep) {
   if (sub.sectionOf) return sub.sectionOf(ep);
   return String(ep.room || '');
@@ -201,7 +209,7 @@ function topicTitle(m, label) {
   return [`${h}: ${label} for Ages 8 to 12`, `${h} | ${label}, Ages 8 to 12`, `${h} | Ages 8 to 12`, `${h} | ${label}`, h].find(t => t.length <= MAXTITLE) || h;
 }
 function topicDesc(m, label, sums) {
-  let d = `“${m.h}” is a ${label} story lesson for ages 8 to 12.`;
+  let d = `“${m.h}” is ${aAn(label)} story lesson for ages 8 to 12.`;
   let added = false;
   for (const s of sentences(sums)) { if (!/[.!?]$/.test(s) || d.length + 1 + s.length > MAXDESC) break; d += ' ' + s; added = true; }
   if (!added) for (const s of ['It has key words, common mistakes and a quick quiz.', 'With key words and a quiz.']) if (d.length + 1 + s.length <= MAXDESC) { d += ' ' + s; break; }
@@ -218,6 +226,10 @@ for (const key of Object.keys(MAP)) {
 /* related topics: the topics that share the most unusual words (names, ideas and key words count, common words do not),
    with a nudge towards the same part of the subject. Previous and next are left out: the page links them already. */
 const PAIRS = { 'fair-prob': ['fair-averages'], 'num-primes': ['mkt-equivalent'], 'fair-averages': ['sci-repeat', 'fair-tally'], 'sci-repeat': ['fair-averages'], 'num-place': ['mkt-decimals', 'mkt-rounding'] };
+/* topics that share a word but not an idea ("push and pull factors" and the factors of a number, "linear search" and linear
+   equations, a map's scale and a chart's scale): never listed as related to each other */
+const APART = [['g3-towns', 'num-primes'], ['g3-towns', 'kite-enlarge'], ['cs-search', 'alg-solve'], ['g1-scale', 'fair-tally']];
+const apart = (a, b) => APART.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
 const RELATED = (() => {
   const stop = new Set('the a an and of in on to is are was were it its that this with for from by at as or not be can one two more than so what why how when which each every they you your we our his her their has have had into out up down does do did about same other another called means many most some people long first only also very because between'.split(' '));
   const docs = [];
@@ -235,7 +247,7 @@ const RELATED = (() => {
   docs.forEach(d => { let n = 0; d.v = {}; for (const t in d.tf) { d.v[t] = (1 + Math.log(d.tf[t])) * Math.log(docs.length / df[t]); n += d.v[t] ** 2; } d.n = Math.sqrt(n) || 1; });
   const out = {};
   docs.forEach(a => {
-    out[a.key + '/' + a.id] = docs.filter(b => b !== a && !(b.key === a.key && Math.abs(b.i - a.i) === 1)).map(b => {
+    out[a.key + '/' + a.id] = docs.filter(b => b !== a && !(b.key === a.key && Math.abs(b.i - a.i) === 1) && !apart(a.id, b.id)).map(b => {
       let dot = 0; for (const t in a.v) if (b.v[t]) dot += a.v[t] * b.v[t];
       return { b, s: dot / a.n / b.n + (a.key === b.key ? (a.sec === b.sec ? 0.2 : 0.06) : -0.04) };
     }).sort((x, y) => y.s - x.s).map(x => x.b);
@@ -291,7 +303,9 @@ for (const key of Object.keys(MAP)) {
     const alignment = bd ? [
       { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge IGCSE ${sub.label} (${sub.igcse}) Core: ${bd.cam.join('; ')}` },
       { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge O Level ${sub.label} (${sub.olevel}): ${bd.ol}` },
-      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Pearson Edexcel International GCSE ${sub.label} (4MA1), Foundation: ${bd.edx}` }] : [
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Pearson Edexcel International GCSE ${sub.label} (4MA1), Foundation: ${bd.edx}` }]
+      /* a subject whose exam has another name (Coding leads to Computer Science) lists its own */
+      : sub.align ? sub.align.map(targetName => ({ '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName })) : [
       { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge O Level ${sub.label} (${sub.olevel})` },
       { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Cambridge IGCSE ${sub.label} (${sub.igcse})${secLab ? ': ' + secLab : ''}` },
       ...(sub.pearson ? [{ '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: `Pearson Edexcel International GCSE ${sub.label} (${sub.pearson})` }] : [])];
@@ -339,6 +353,12 @@ ${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Look ahead</b><small>wh
 
     /* ---- level 1: Explore (open; the other two levels start folded so a child sees one short level at a time) ---- */
     h += `<details class="level lv1" id="explore" open><summary><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2></summary>\n`;
+    if (sub.pairs) {
+      /* English: the task for the child comes first, with the grown-up's part straight under it */
+      const tasks = concepts.filter(c => c.home || c.dinner);
+      if (tasks.length) h += `<h3>Try it at home</h3>\n`;
+      tasks.forEach(c => { h += `<div class="home">${c.home ? `<p>${esc(c.home)}</p>` : ''}${c.dinner ? `<p class="talk"><b>For the grown-up:</b> ${esc(c.dinner)}</p>` : ''}</div>\n`; });
+    } else {
     if (kidQs.length) {
       h += `<h3>Questions to think about</h3>\n`;
       kidQs.forEach(c => {
@@ -349,6 +369,7 @@ ${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Look ahead</b><small>wh
     if (homes.length) {
       h += `<h3>Try it at home</h3>\n`;
       homes.forEach(c => { h += `<div class="home"><p>${esc(c.home)}</p></div>\n`; });
+    }
     }
     h += `</details>\n`;
 
@@ -401,12 +422,12 @@ ${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Look ahead</b><small>wh
     }
 
     h += board;
-    const share = `${m.h}: a ${sub.label} story lesson for ages 8 to 12\n${SITE}${url}`;
+    const share = `${m.h}: ${aAn(sub.label)} story lesson for ages 8 to 12\n${SITE}${url}`;
     h += `<section class="related" aria-labelledby="related-h"><h2 id="related-h">Related topics</h2>
 <ul>${RELATED[key + '/' + ep.id].map(b => `<li><a href="${b.href}">${esc(b.h)}</a>${b.key !== key ? ` <small>${esc(MAP[b.key].label)}</small>` : ''}</li>`).join('')}</ul>
 <p><a class="share" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></p></section>\n`;
     h += `<nav class="pn" aria-label="More topics">${prev ? `<a href="${BASE}${key}/${sub.chapters[prev.id].slug}/">← ${esc(sub.chapters[prev.id].h)}</a>` : '<span></span>'}<a href="${BASE}${key}/">All ${esc(sub.label)} topics</a>${next ? `<a href="${BASE}${key}/${sub.chapters[next.id].slug}/">${esc(sub.chapters[next.id].h)} →</a>` : '<span></span>'}</nav>
-<p class="note">For ages 8 to 12, and the grown-ups helping them. Children meet these ideas again later at IGCSE ${esc(sub.label)} (${sub.igcse}) and O Level (${sub.olevel}). This page builds understanding; it is not exam preparation.${sub.noExam ? '' : ' “Extended” marks the harder points.'}</p>
+<p class="note">For ages 8 to 12, and the grown-ups helping them. Children meet these ideas again later at ${esc(meet(sub))}. This page builds understanding; it is not exam preparation.${sub.noExam ? '' : ' “Extended” marks the harder points.'}</p>
 </main>\n` + foot;
 
     fs.mkdirSync(path.join(outDir, m.slug), { recursive: true });
@@ -434,7 +455,7 @@ ${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Look ahead</b><small>wh
 <p class="kicker">${eps.length} topics</p>
 <h1>${esc(sub.label)} topics, explained simply</h1>
 <p class="lede">Each topic is also a story chapter. Read it here, then play it.</p>
-<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play ${esc(sub.lab)} as a story</b><small>No account needed</small></span><span class="go">Play →</span></a>
+${sub.intro ? `<p class="hint">${esc(sub.intro)}</p>\n` : ''}<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play ${esc(sub.lab)} as a story</b><small>No account needed</small></span><span class="go">Play →</span></a>
 </header>\n`;
   groups.forEach(g => {
     const gw = sub.inOrder ? g.eps[0].world : null;
@@ -447,7 +468,7 @@ ${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Look ahead</b><small>wh
     });
     h += `</ul>\n</section>\n`;
   });
-  h += `<p class="note">${eps.some(e => e.age) ? '8+ and 10+ show the age each chapter suits. ' : ''}Children meet these ideas again later at IGCSE ${esc(sub.label)} (${sub.igcse}) and O Level (${sub.olevel}).</p>\n</main>\n` + foot;
+  h += `<p class="note">${eps.some(e => e.age) ? '8+ and 10+ show the age each chapter suits. ' : ''}Children meet these ideas again later at ${esc(meet(sub))}.${sub.noExam && sub.intro ? ' These chapters are a foundation, not exam preparation.' : ''}</p>\n</main>\n` + foot;
   fs.writeFileSync(path.join(outDir, 'index.html'), h);
   pages.unshift(url);
   PROG[key] = { sub, eps, worldNo };
@@ -462,17 +483,23 @@ for (const pg of sitePages) {
   if (pg.dir) pages.push(BASE + pg.dir + '/');
 }
 
-/* every subject the progress page can show. The first three have topic pages here; the last three do not yet,
-   so their chapter lists come straight from the lab folder and link nowhere. pre = where the lab keeps its saves (never change these) */
+/* every subject the progress page can show. All six have topic pages here now, so each chapter links to its page. A subject
+   that is not in topics.js would still be listed: its chapters come straight from the lab folder and link nowhere.
+   pre = where the lab keeps its saves (never change these). Where the lab has a pack.js, the build checks pre against it. */
 const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding']].map(([key, pre, label]) => {
   const hub = PROG[key];
-  let eps, worlds;
+  const packFile = path.join(ROOT, LABS[key], 'js', 'pack.js');
+  let eps, worlds, pack = null;
+  if (fs.existsSync(packFile)) {
+    const box = { window: {} };
+    require('vm').runInNewContext(fs.readFileSync(packFile, 'utf8'), box);
+    pack = box.window.PACK;
+    if (pack.keyPrefix !== pre) throw new Error(`${key}: the lab saves under ${pack.keyPrefix}, not ${pre}`);
+  }
   if (hub) { eps = hub.eps; worlds = Object.entries(hub.sub.worlds); }
   else {
-    const box = { window: {} };
-    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, LABS[key], 'js', 'pack.js'), 'utf8'), box);
-    if (box.window.PACK.keyPrefix !== pre) throw new Error(`${key}: the lab saves under ${box.window.PACK.keyPrefix}, not ${pre}`);
-    eps = extract(key).episodes; worlds = box.window.PACK.worlds.map(w => [w.id, w.name]);
+    if (!pack) throw new Error(`${key}: no pack.js in the lab folder, and no entry in topics.js`);
+    eps = extract(key).episodes; worlds = pack.worlds.map(w => [w.id, w.name]);
   }
   const lost = eps.filter(e => !worlds.some(w => w[0] === e.world));
   if (!eps.length || lost.length) throw new Error(`${key}: ${eps.length} chapters, ${lost.length} in no known world`);
@@ -482,7 +509,7 @@ const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', '
 });
 
 /* the parents' pages: plan your term, and printable progress */
-const parents = require('./parents.js')({ SITE, BASE, SUBJ, REPORT, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf });
+const parents = require('./parents.js')({ SITE, BASE, SUBJ, PROG, REPORT, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf });
 for (const pg of parents.pages) {
   fs.mkdirSync(path.join(ROOT, pg.dir), { recursive: true });
   fs.writeFileSync(path.join(ROOT, pg.dir, 'index.html'), pg.html);

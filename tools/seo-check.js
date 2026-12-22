@@ -8,6 +8,8 @@ const fs = require('fs'), path = require('path');
 const { SITE, BASE } = require('./site-url.js');
 const ROOT = path.join(__dirname, '..');
 const skip = new Set(['.git', '.preview', '.claude', 'node_modules', 'tools', 'assets']);
+/* the subject folders (physics, maths, ...) come from topics.js, so a new subject is checked like the others */
+const SUBJECT = new RegExp('^(' + Object.keys(require('./topics.js')).join('|') + ')/');
 const pages = [];
 (function walk(dir) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -40,7 +42,7 @@ for (const file of pages) {
     if (d.length > 165) bad(`meta description is ${d.length} characters (keep it under about 160)`);
     if (!/[.!?]$/.test(d)) bad(`meta description does not end as a sentence: ${d}`);
     if (/\bfree\b/i.test(d)) bad('meta description says free');
-    if (/^(physics|maths|pakistan)\//.test(url.slice(BASE.length)) && !/ages 8 to 12/.test(d)) bad('meta description does not say "ages 8 to 12"');
+    if (SUBJECT.test(url.slice(BASE.length)) && !/ages 8 to 12/.test(d)) bad('meta description does not say "ages 8 to 12"');
     (descs.get(d) || descs.set(d, []).get(d)).push(url);
   }
   const canon = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
@@ -58,8 +60,12 @@ for (const file of pages) {
   for (const p of ['about', 'homeschool', 'privacy', 'terms', 'contact']) if (!foot.includes(`href="${BASE}${p}/"`)) bad(`footer has no link to ${p}`);
   if (/fonts\.(googleapis|gstatic)/.test(html)) bad('uses Google Fonts');
   for (const m of html.matchAll(/<(?:script|img|iframe|link rel="stylesheet")[^>]*(?:src|href)="((?:https?:)?\/\/[^"]*)"/g)) bad(`loads something from another site: ${m[1]}`);
-  /* a price is fine inside a maths question, so that word is only checked away from the topic pages */
-  const word = html.match(/\bforever\b|always free|free for every|premium|subscription|subscribe|coming soon/i) || (!/^(physics|maths|pakistan|plan)\//.test(url.slice(BASE.length)) && html.match(/\bpric(e|es|ing)\b/i));
+  /* a price is fine inside a maths question, and a loop that runs forever is fine in a coding lesson, so those two words are only
+     checked away from the topic pages. A promise ("free forever", "always free") is checked on every page. */
+  const rel = url.slice(BASE.length), lesson = SUBJECT.test(rel);
+  const word = html.match(/free forever|forever free|always free|free for every|premium|subscription|subscribe|coming soon/i)
+    || (!lesson && html.match(/\bforever\b/i))
+    || (!lesson && !/^plan\//.test(rel) && html.match(/\bpric(e|es|ing)\b/i));
   if (word) bad(`says "${word[0]}"`);
   /* mistakes that were corrected in December 2026 and must not come back */
   for (const [re, why] of [[/some people were hurt/i, 'Partition'], [/\b258\b[^<]{0,40}(years|Hundreds)|had 258/i, 'years of British rule'], [/made of four provinces/i, 'the parts of Pakistan'],

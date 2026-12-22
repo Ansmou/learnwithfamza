@@ -1,12 +1,13 @@
 /* The two pages for parents, built by tools/build.js:
-     plan/      "Plan your term": a printable checklist per subject (no coverage figures: our lists are our own summary, not the official statements)
+     plan/      "Plan your term": a printable checklist per subject (no coverage figures: our lists are our own summary, not the official statements).
+                Physics and Maths carry syllabus points. The first-look subjects (noExam in topics.js) get a plain list of chapters to tick.
      progress/  a printable progress report (its script is progress-client.js) that READS the labs' saves on this device (it never writes, renames or deletes them)
    Nothing on either page is sent anywhere. */
 'use strict';
 
 const fs = require('fs'), path = require('path');
 
-module.exports = function ({ SITE, BASE, SUBJ, REPORT, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf }) {
+module.exports = function ({ SITE, BASE, SUBJ, PROG, REPORT, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf }) {
   const out = [];
 
   /* ---------- the syllabus points of a chapter ----------
@@ -29,13 +30,16 @@ module.exports = function ({ SITE, BASE, SUBJ, REPORT, EXAM, PRACTICE, head, foo
 
   const report = [];
   const subjects = Object.keys(SUBJ);
+  /* the first-look subjects: every subject the build knows that has no "Look ahead" level */
+  const first = Object.keys(PROG || {}).filter(k => !SUBJ[k]);
+  const names = list => list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list.join('');
 
   /* ================= plan/ ================= */
   {
     const url = `${BASE}plan/`;
     const cr = crumbs([{ name: 'Home', href: BASE }, { name: 'Plan your term', href: url }]);
-    const title = 'Plan Your Term: Physics and Maths Checklist, Ages 8 to 12';
-    const desc = 'A printable Physics and Maths checklist for home learners, ages 8 to 12, with the story chapter and topic page for each topic and a weekly rhythm.';
+    const title = 'Plan Your Term: A Checklist per Subject, Ages 8 to 12';
+    const desc = 'A printable checklist for each subject, for home learners aged 8 to 12, with the story chapter and topic page for every topic and a simple weekly rhythm.';
     const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Plan your term', description: desc, url: SITE + url, inLanguage: 'en',
       isAccessibleForFree: true, audience: { '@type': 'Audience', audienceType: 'Parents and homeschoolers' },
       isPartOf: { '@type': 'WebSite', name: 'Learn with Famza', url: SITE + BASE } };
@@ -61,7 +65,7 @@ module.exports = function ({ SITE, BASE, SUBJ, REPORT, EXAM, PRACTICE, head, foo
 <li>Redo the quiz that went least well.</li>
 <li>Older learners: try the practice questions in “Look ahead” on paper.</li></ol></div>
 </div>
-<p class="note">At four chapters a week, Physics (${SUBJ.physics ? SUBJ.physics.eps.length : 0} chapters) takes about ${SUBJ.physics ? Math.ceil(SUBJ.physics.eps.length / 4) : 0} weeks and Maths (${SUBJ.maths ? SUBJ.maths.eps.length : 0} chapters) about ${SUBJ.maths ? Math.ceil(SUBJ.maths.eps.length / 4) : 0}. Go slower if a topic is new.</p>
+<p class="note">At four chapters a week, Physics (${SUBJ.physics ? SUBJ.physics.eps.length : 0} chapters) takes about ${SUBJ.physics ? Math.ceil(SUBJ.physics.eps.length / 4) : 0} weeks and Maths (${SUBJ.maths ? SUBJ.maths.eps.length : 0} chapters) about ${SUBJ.maths ? Math.ceil(SUBJ.maths.eps.length / 4) : 0}. Go slower if a topic is new.${first.length ? ` The other subjects are shorter: ${names(first.map(k => `${PROG[k].sub.label} has ${PROG[k].eps.length} chapters`))}.` : ''}</p>
 </section>
 `;
 
@@ -77,9 +81,15 @@ module.exports = function ({ SITE, BASE, SUBJ, REPORT, EXAM, PRACTICE, head, foo
 <p class="big">${eps.length} chapters</p><p>${ideas(eps)} big ideas, in ${Object.keys(sub.worlds).length} story worlds.</p>
 ${sub.coverNote ? `<p>${esc(sub.coverNote)}</p>` : ''}</div>\n`;
     });
+    first.forEach(key => {
+      const { sub, eps } = PROG[key];
+      report.push(`${sub.label}: ${eps.length} chapters, ${ideas(eps)} big ideas (a first look: a plain checklist)`);
+      h += `<div class="covcard"><h3>${esc(sub.label)} <small>A first look at the subject</small></h3>
+<p class="big">${eps.length} chapters</p><p>${ideas(eps)} big ideas, in ${Object.keys(sub.worlds).length} story worlds.</p></div>\n`;
+    });
     h += `</div>
 <p>Under each topic below, “The syllabus points” is our own short summary of what comes up later at IGCSE. It is not the official list. “Not in the story yet” marks a point that is on the topic page only, and “Extended” marks the harder ones. For exams, use the Cambridge syllabus and past papers.</p>
-</section>\n`;
+${first.length ? `<p>${esc(names(first.map(k => PROG[k].sub.label)))} ${first.length > 1 ? 'are' : 'is'} a first look at the subject, from the basics. Their checklists have chapters to tick and no syllabus points.</p>\n` : ''}</section>\n`;
 
     /* ---- the checklist ---- */
     subjects.forEach(key => {
@@ -114,6 +124,28 @@ ${pts.length ? `<details class="pts"><summary>The syllabus points</summary><ul>$
       if (sub.later) {
         h += `<div class="area"><h3>Still to come</h3><p>Not covered by the ${eps.length} chapters yet. Use other resources for these:</p><ul class="later">${Object.keys(sub.later).map(k => `<li><b>${esc(k)}:</b> ${esc(sub.later[k])}</li>`).join('')}</ul></div>\n`;
       }
+      h += `</section>\n`;
+    });
+
+    /* ---- the first-look subjects: the chapters of each world, with a tick for the story and one for the topic page's quiz ---- */
+    first.forEach(key => {
+      const { sub, eps, worldNo } = PROG[key];
+      h += `<section class="subj" id="${key}" aria-labelledby="${key}-h">
+<h2 id="${key}-h">${esc(sub.label)} checklist <small>A first look, from the basics. It is not exam coverage.</small></h2>
+<p class="hint">Tick the story and the quiz as you go.</p>\n`;
+      Object.keys(sub.worlds).forEach(w => {
+        const inW = eps.filter(e => e.world === w);
+        if (!inW.length) return;
+        const theme = sub.sections[sectionOf(sub, inW[0]).split('.')[0]];
+        h += `<div class="area" id="${key}-${worldNo[w]}"><h3>World ${worldNo[w]}: ${esc(sub.worlds[w])}${theme ? ` <small>${esc(theme)}</small>` : ''}</h3>\n<ul class="chk">\n`;
+        inW.forEach(e => {
+          const m = sub.chapters[e.id];
+          h += `<li class="ch"><div class="chhead"><a href="${BASE}${key}/${m.slug}/">${esc(m.h)}</a>
+<small>Chapter ${e._ch}: “${esc(e.title)}”${e.age ? ` · ages ${esc(e.age)}` : ''}</small></div>
+<div class="ticks"><label><input type="checkbox"> Story</label><label><input type="checkbox"> Quiz</label></div></li>\n`;
+        });
+        h += `</ul>\n</div>\n`;
+      });
       h += `</section>\n`;
     });
 

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linear Search: Look One by One: Coding for Ages 8 to 12</title>
+<meta name="description" content="“Linear Search: Look One by One” is a Coding story lesson for ages 8 to 12. A linear search checks the items one at a time, from the first one onward.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ansmou.github.io/learnwithfamza/coding/linear-search/">
+<meta name="theme-color" content="#1f4e5f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Famza">
+<meta property="og:title" content="Linear Search: Look One by One: Coding for Ages 8 to 12">
+<meta property="og:description" content="“Linear Search: Look One by One” is a Coding story lesson for ages 8 to 12. A linear search checks the items one at a time, from the first one onward.">
+<meta property="og:url" content="https://ansmou.github.io/learnwithfamza/coding/linear-search/">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ansmou.github.io/learnwithfamza/assets/og/coding.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding: story lessons for ages 8 to 12, Learn with Famza">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>">
+<link rel="stylesheet" href="/learnwithfamza/assets/fonts/quicksand.css">
+<link rel="stylesheet" href="/learnwithfamza/assets/topic.css">
+<script src="/learnwithfamza/assets/quiz.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Linear Search: Look One by One","description":"“Linear Search: Look One by One” is a Coding story lesson for ages 8 to 12. A linear search checks the items one at a time, from the first one onward.","url":"https://ansmou.github.io/learnwithfamza/coding/linear-search/","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Lesson","educationalLevel":"Ages 8 to 12","audience":{"@type":"EducationalAudience","educationalRole":"student"},"teaches":["Look one by one","Count the flips","When it is not there"],"keywords":"search, linear search","educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge IGCSE Computer Science (0478)"},{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":"Cambridge O Level Computer Science (2210)"}],"isPartOf":{"@type":"Course","name":"Coding","url":"https://ansmou.github.io/coding-lab/"},"publisher":{"@type":"Organization","name":"Learn with Famza","url":"https://ansmou.github.io/learnwithfamza/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ansmou.github.io/learnwithfamza/"},{"@type":"ListItem","position":2,"name":"Coding","item":"https://ansmou.github.io/learnwithfamza/coding/"},{"@type":"ListItem","position":3,"name":"Linear Search: Look One by One","item":"https://ansmou.github.io/learnwithfamza/coding/linear-search/"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="logo" href="/learnwithfamza/"><span aria-hidden="true">🦉</span>Learn with Famza</a>
+<nav aria-label="Main"><a class="all" href="/learnwithfamza/#subjects">Subjects</a><a class="sub" href="/learnwithfamza/physics/">Physics</a><a class="sub" href="/learnwithfamza/maths/">Maths</a><a class="sub" href="/learnwithfamza/pakistan/">Pakistan Studies</a><a class="sub" href="/learnwithfamza/english/">English</a><a class="sub" href="/learnwithfamza/geography/">Geography</a><a class="sub" href="/learnwithfamza/coding/">Coding</a><a href="/learnwithfamza/homeschool/">Homeschool</a><a href="/learnwithfamza/plan/">Plan</a></nav></div>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/learnwithfamza/">Home</a> › <a href="/learnwithfamza/coding/">Coding</a> › <span aria-current="page">Linear Search: Look One by One</span></nav>
+<header class="intro">
+<p class="kicker">Coding · Variables, lists, searching and sorting</p>
+<h1>Linear Search: Look One by One</h1>
+<a class="play" href="/coding-lab/"><span class="ico">🤖</span><span><b>Play this as a story</b><small>World 3, chapter 3: “Finding Mr Zip”</small></span><span class="go">Play →</span></a>
+<p class="lede">Or read it here, one level at a time.</p>
+<nav class="levels two" aria-label="Levels">
+<a class="lv1" href="#explore"><b>🌱 Explore</b><small>new to this? ages 8+</small></a>
+<a class="lv2" href="#understand"><b>🌿 Understand</b><small>ideas, words, practice</small></a>
+
+</nav>
+</header>
+<details class="level lv1" id="explore" open><summary><h2><span>🌱</span> Explore <small>Start here if the topic is new. Ages 8 and up.</small></h2></summary>
+<h3>Questions to think about</h3>
+<div class="q"><p>If you lose a sock in a pile of socks, how do you check them one by one?</p></div>
+<div class="q"><p>What is the luckiest place for the item to be, and what is the least lucky place?</p></div>
+<div class="q"><p>Why must Bolt check all the cards before he says “not there”?</p></div>
+<h3>Try it at home</h3>
+<div class="home"><p>Put 8 cards face down in a row. Flip them from the left, one at a time, until you find the card you want. Count your flips.</p></div>
+<div class="home"><p>Hide a coin under one of 6 cups in a row. A friend lifts cups from the left. Move the coin, and count the lifts each time.</p></div>
+<div class="home"><p>Make a row of 6 cards with no 99 among them. Search for 99, count the flips, and then say “not found” out loud.</p></div>
+</details>
+<details class="level lv2" id="understand"><summary><h2><span>🌿</span> Understand <small>The big ideas, the key words, and a quick check. Ages 10 and up.</small></h2></summary>
+<h3>The big ideas</h3>
+<div class="idea"><h4>Look one by one</h4><p>A linear search checks the items one at a time, from the first one onward. It does not jump to the middle.</p></div>
+<div class="idea"><h4>Count the flips</h4><p>The number of flips depends on where the item is. In the deck 7 19 3 42 28 11, finding 42 takes 4 flips and finding 3 takes 3 flips.</p></div>
+<div class="idea"><h4>When it is not there</h4><p>If the item is not in the list, you only know after checking every card. 99 is not in the deck, so Bolt flips all 6 cards and then says “not found”.</p></div>
+<h3>Key words</h3>
+<dl class="words">
+<div class="word" id="w-search"><dt>Search <span class="say">(SERCH)</span></dt>
+<dd><p>Looking through a collection to find one item you want.</p><p class="ex">Example: Shelby asked Bolt to search for the book called Mr Zip’s Big Day, shelf number 42.</p><p class="root">Where the word comes from: It comes from an old word meaning to go round, looking in every part.</p></dd></div>
+<div class="word" id="w-linearsearch"><dt>Linear search <span class="say">(LIN-ee-er SERCH)</span></dt>
+<dd><p>A search that checks the items one at a time, from the first onward. It stops when it finds the item or reaches the end.</p><p class="ex">Example: Bolt flipped the cards one by one: 7, 19, 3, then 42. Found it in 4 flips.</p><p class="root">Where the word comes from: Linear means in a line. The search moves along the line from one end.</p></dd></div>
+</dl>
+<h3>Common mistakes</h3>
+<ul class="miscs">
+<li><p>You cannot know an item is missing until you have checked every card. So you cannot stop early.</p><p class="talk"><b>Talk about it:</b> Ask: if you stop after three cards, could the missing card be the fourth one?</p></li>
+<li><p>A search is not always quick. It depends on luck. Card 42 took 4 flips, but 99 took all 6. A longer shelf takes longer.</p><p class="talk"><b>Talk about it:</b> Ask: what would be the slowest place for a book to be, and why?</p></li>
+<li><p>Many people first think a linear search starts in the middle. It always starts at the first item and goes one by one.</p><p class="talk"><b>Talk about it:</b> Ask: which card does Bolt look at first, and which card does he look at second?</p></li>
+<li><p>It can seem that “not found” means the computer failed. The search worked. It checked every card, and the answer is that the item is not there.</p><p class="talk"><b>Talk about it:</b> Ask: if you look in every cupboard and the biscuit tin is not there, did your search fail?</p></li>
+</ul>
+<h3 id="test">✏️ Test yourself</h3>
+<p class="hint">6 questions. Tap an answer to check it. </p>
+<div class="quiz">
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">1</span>Bolt flips 3 of the 6 cards looking for 99. He finds nothing and says: “99 is not here. Beep-boop.” What do you tell him?</p><div class="opts"><button type="button" data-i="0">No. Check the other 3 cards</button><button type="button" data-i="1">Well done. Halfway is enough to be sure</button><button type="button" data-i="2">You should have started in the middle</button></div><div class="why" hidden><p class="res"></p><p>The 99 could be the fourth, fifth or sixth card. Bolt can only say “not here” after every card is checked. Starting in the middle would not help with cards in a muddle.</p></div></div>
+<div class="qz" data-t="num" data-a="3"><p class="qq"><span class="n">2</span>The cards are 7, 19, 3, 42, 28, 11. Bolt flips from the left to find 3. How many flips does he need?</p><div class="numrow"><input type="number" inputmode="decimal" step="any" aria-label="Your answer"><span class="unit">flips</span><button type="button" class="check">Check</button></div><div class="why" hidden><p class="res"></p><p>He flips 7, then 19, then 3. That is 3 flips, and he stops there. It is not 1 flip, because the 3 is not the first card.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">3</span>Bolt does a linear search for 42 in the deck 7, 19, 3, 42, 28, 11. Which card does he flip FIRST?</p><div class="opts"><button type="button" data-i="0">7, the first card</button><button type="button" data-i="1">3 or 42, a card in the middle</button><button type="button" data-i="2">11, the last card</button></div><div class="why" hidden><p class="res"></p><p>A linear search always starts at the first card and goes along one by one. It does not jump to the middle, and it does not start at the end.</p></div></div>
+<div class="qz" data-t="order" data-n="4"><p class="qq"><span class="n">4</span>Put Bolt’s search in order.</p><p class="hint">Tap the steps in order, first to last.</p><div class="opts ord"><button type="button" data-k="3">If the cards run out, say “not found”</button><button type="button" data-k="2">If no, flip the next card</button><button type="button" data-k="1">Is it the card you want? If yes, stop. Found!</button><button type="button" data-k="0">Flip the first card</button></div><div class="why" hidden><p class="res"></p><ol><li>Flip the first card</li><li>Is it the card you want? If yes, stop. Found!</li><li>If no, flip the next card</li><li>If the cards run out, say “not found”</li></ol><p>Start with the first card. Check it, and stop if it is right. If not, go to the next card. Only when no cards are left can you say “not found”.</p></div></div>
+<div class="qz" data-t="num" data-a="13"><p class="qq"><span class="n">5</span>Bolt searched for 42, then 3, then 99. He flipped 4, then 3, then 6 cards. How many flips in all?</p><div class="numrow"><input type="number" inputmode="decimal" step="any" aria-label="Your answer"><span class="unit">flips</span><button type="button" class="check">Check</button></div><div class="why" hidden><p class="res"></p><p>The three rounds took 4 flips, 3 flips and 6 flips: 4 + 3 + 6 = 13. Each round counted its own flips.</p></div></div>
+<div class="qz" data-t="pick" data-a="0"><p class="qq"><span class="n">6</span>Bolt checks all 6 cards for 99 and says “not found”. Kip says: “Bolt failed.” Is Kip right?</p><div class="opts"><button type="button" data-i="0">No. The search worked. 99 is not there</button><button type="button" data-i="1">Yes. A good search always finds the card</button><button type="button" data-i="2">Yes. Bolt should flip some cards twice</button></div><div class="why" hidden><p class="res"></p><p>Bolt checked every card, so the search did its job. The answer is that 99 is not there. A search does not have to find the card to be a good search.</p></div></div>
+<p class="score" aria-live="polite"></p>
+</div>
+</details>
+<details class="board" id="fits"><summary>Where this fits in IGCSE and O Level</summary><p>These ideas come up again in Cambridge IGCSE Computer Science 0478 and O Level Computer Science 2210. This chapter is a first look at the ideas, written for children aged 8 and up. It is foundation coverage only, not exam coverage.</p></details>
+<section class="related" aria-labelledby="related-h"><h2 id="related-h">Related topics</h2>
+<ul><li><a href="/learnwithfamza/coding/trace-tables/">Trace Tables and Test Data</a></li><li><a href="/learnwithfamza/coding/variables/">Variables: Boxes with Names</a></li><li><a href="/learnwithfamza/coding/and-or-not-logic/">AND, OR, NOT and Truth Tables</a></li><li><a href="/learnwithfamza/coding/sequence-robot-commands/">Sequence: Giving a Robot Step-by-Step Commands</a></li></ul>
+<p><a class="share" href="https://wa.me/?text=Linear%20Search%3A%20Look%20One%20by%20One%3A%20a%20Coding%20story%20lesson%20for%20ages%208%20to%2012%0Ahttps%3A%2F%2Fansmou.github.io%2Flearnwithfamza%2Fcoding%2Flinear-search%2F" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a></p></section>
+<nav class="pn" aria-label="More topics"><a href="/learnwithfamza/coding/lists-arrays/">← Lists and Arrays</a><a href="/learnwithfamza/coding/">All Coding topics</a><a href="/learnwithfamza/coding/bubble-sort/">Bubble Sort: Swap the Neighbours →</a></nav>
+<p class="note">For ages 8 to 12, and the grown-ups helping them. Children meet these ideas again later at IGCSE Computer Science (0478) and O Level Computer Science (2210). This page builds understanding; it is not exam preparation.</p>
+</main>
+<footer>
+<nav aria-label="Subjects"><a href="/learnwithfamza/physics/">Physics</a><a href="/learnwithfamza/maths/">Maths</a><a href="/learnwithfamza/pakistan/">Pakistan Studies</a><a href="/learnwithfamza/english/">English</a><a href="/learnwithfamza/geography/">Geography</a><a href="/learnwithfamza/coding/">Coding</a></nav>
+<nav aria-label="About this site"><a href="/learnwithfamza/about/">About</a><a href="/learnwithfamza/homeschool/">Homeschool</a><a href="/learnwithfamza/privacy/">Privacy</a><a href="/learnwithfamza/terms/">Terms</a><a href="/learnwithfamza/contact/">Contact</a></nav>
+<p>© 2026 Learn with Famza</p>
+<p>An independent project. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</p>
+</footer>
+</div>
+</body>
+</html>
