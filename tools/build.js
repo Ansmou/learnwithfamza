@@ -16,8 +16,8 @@ const NAME = 'Learn with Famza', YEAR = 2026;
 const ROOT = path.join(__dirname, '..');
 /* the labs are read from the sibling folders; set LABS_DIR to read a clean copy instead
    (for example the published versions, when the lab folders have unfinished edits) */
-const LABS = process.env.LABS_DIR ? { physics: path.relative(ROOT, path.join(process.env.LABS_DIR, 'physics-lab')), maths: path.relative(ROOT, path.join(process.env.LABS_DIR, 'maths-lab')), pakistan: path.relative(ROOT, path.join(process.env.LABS_DIR, 'pakistan-studies-lab')) }
-  : { physics: '../physics-lab', maths: '../maths-lab', pakistan: '../pakistan-studies-lab' };
+const LAB_DIRS = { physics: 'physics-lab', maths: 'maths-lab', pakistan: 'pakistan-studies-lab', english: 'english-lab', geography: 'geography-lab', coding: 'coding-lab' };
+const LABS = Object.fromEntries(Object.entries(LAB_DIRS).map(([k, d]) => [k, path.relative(ROOT, path.join(process.env.LABS_DIR || path.join(ROOT, '..'), d))]));
 const MAP = require('./topics.js');
 const EXAM = require('./exam.js');
 const PRACTICE = require('./practice.js');
@@ -208,9 +208,10 @@ function topicDesc(m, label, sums) {
 }
 
 /* ---------- read every lab first, so topics can point to related topics in other subjects ---------- */
+const extract = key => JSON.parse(execFileSync(process.execPath, [path.join(__dirname, 'extract.js'), path.join(ROOT, LABS[key])], { maxBuffer: 64 << 20 }).toString());
 const DATA = {};
 for (const key of Object.keys(MAP)) {
-  const d = JSON.parse(execFileSync(process.execPath, [path.join(__dirname, 'extract.js'), path.join(ROOT, LABS[key])], { maxBuffer: 64 << 20 }).toString());
+  const d = extract(key);
   DATA[key] = fixText(key, d);
 }
 /* related topics: the topics that share the most unusual words (names, ideas and key words count, common words do not),
@@ -460,8 +461,27 @@ for (const pg of sitePages) {
   if (pg.dir) pages.push(BASE + pg.dir + '/');
 }
 
+/* every subject the progress page can show. The first three have topic pages here; the last three do not yet,
+   so their chapter lists come straight from the lab folder and link nowhere. pre = where the lab keeps its saves (never change these) */
+const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding']].map(([key, pre, label]) => {
+  const hub = PROG[key];
+  let eps, worlds;
+  if (hub) { eps = hub.eps; worlds = Object.entries(hub.sub.worlds); }
+  else {
+    const box = { window: {} };
+    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, LABS[key], 'js', 'pack.js'), 'utf8'), box);
+    if (box.window.PACK.keyPrefix !== pre) throw new Error(`${key}: the lab saves under ${box.window.PACK.keyPrefix}, not ${pre}`);
+    eps = extract(key).episodes; worlds = box.window.PACK.worlds.map(w => [w.id, w.name]);
+  }
+  const lost = eps.filter(e => !worlds.some(w => w[0] === e.world));
+  if (!eps.length || lost.length) throw new Error(`${key}: ${eps.length} chapters, ${lost.length} in no known world`);
+  return { label: label || hub.sub.label, pre,
+    worlds: worlds.map(([id, name]) => [name, eps.filter(e => e.world === id).map(e => hub ? [e.id, e.title, hub.sub.chapters[e.id].h, `${BASE}${key}/${hub.sub.chapters[e.id].slug}/`] : [e.id, e.title])]).filter(w => w[1].length),
+    ideas: [...new Set(eps.flatMap(e => e.concepts || []))] };
+});
+
 /* the parents' pages: plan your term, and printable progress */
-const parents = require('./parents.js')({ SITE, BASE, SUBJ, PROG, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf });
+const parents = require('./parents.js')({ SITE, BASE, SUBJ, REPORT, EXAM, PRACTICE, head, foot, crumbs, esc, jsonld, sectionOf });
 for (const pg of parents.pages) {
   fs.mkdirSync(path.join(ROOT, pg.dir), { recursive: true });
   fs.writeFileSync(path.join(ROOT, pg.dir, 'index.html'), pg.html);

@@ -92,7 +92,7 @@ module.exports = {
     sectionOf: ep => ({ number: '1', market: '2', measure: '3', fair: '4', balloon: '5', recipe: '6', kites: '7' })[ep.world] || '1',
     inOrder: true,
     /* what the 45 chapters do NOT cover yet, taken from the Maths Lab plan; shown on the "Plan your term" page */
-    coverNote: 'Seven story worlds, 45 chapters. They cover the foundations of Number, Algebra, Geometry, Mensuration, Statistics and Probability, but not all of Cambridge IGCSE 0580 Core, so these figures count only the points on our topic pages.',
+    coverNote: 'The stories cover the foundations of Number, Algebra, Geometry, Mensuration, Statistics and Probability, but not all of Cambridge IGCSE 0580 Core.',
     later: {
       'Number': 'calculating with fractions, indices and standard form, ratio in simplest form, percentage increase and decrease, interest',
       'Algebra': 'collecting like terms, expanding and factorising, two-step and simultaneous equations, inequalities, the nth term, graphs of functions',

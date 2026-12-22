@@ -133,7 +133,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 .mk{white-space:nowrap;font-weight:700;color:var(--soft)}
 .tagext{display:inline-block;background:#dfe9f7;color:#1e3a5f;font-size:.75rem;font-weight:800;border-radius:999px;padding:1px 8px;margin-right:4px}
 .msd{margin:0}
-.msd > summary,.pts > summary,.how > summary{display:inline-flex;align-items:center;min-height:48px;padding:0 4px}
+.msd > summary,.pts > summary{display:inline-flex;align-items:center;min-height:48px;padding:0 4px}
 .ms{background:#f4f8f7;border-radius:12px;padding:10px 14px;margin:4px 0 0}
 .ms p{margin:0 0 6px;background:none;padding:0}
 .ms ul{margin:0;padding-left:20px}
@@ -154,9 +154,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 .covcard h3 small,.subj h2 small,.area h3 small{display:block;font-size:.85rem;font-weight:600;color:var(--soft)}
 .covcard p{margin:0 0 6px}
 .covcard .big{font-size:2rem;font-weight:800;color:var(--teal);margin:4px 0 0;line-height:1.1}
-.how > div{background:#f4f8f7;border-radius:12px;padding:10px 14px}
-.how p{background:none;padding:0;margin:0 0 8px}
-.how ul{margin:0 0 8px;padding-left:20px}
 .area{margin:0 0 22px}
 .area h3{background:#fdeed6;border-radius:12px;padding:8px 14px;margin:0 0 10px}
 .area h4{margin:14px 0 6px;color:var(--soft)}
@@ -175,9 +172,27 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 .kid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 20px}
 .kid h2{margin:0 0 2px}
 .kid .when{color:var(--soft);margin:0 0 10px;font-size:.92rem}
-.labrep h3{background:#e2f1ee;border-radius:12px;padding:8px 14px;margin:14px 0 8px}
-.world{margin:0 0 10px;break-inside:avoid}
-.world h4{margin:0 0 4px}
+.kid .week7{background:#e2f1ee;border-radius:12px;padding:8px 14px;margin:0 0 12px}
+.subs{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.4;margin:0 0 10px}
+.subs th,.subs td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.subs thead th{font-size:.82rem;color:var(--soft)}
+.subs small{display:block;color:var(--soft);font-size:.86rem}
+.str{list-style:none;margin:0;padding:0}
+.str li{margin:0 0 3px;padding-left:10px;border-left:4px solid #b9a48c}
+.str .s-strong{border-color:#2d7a3c}.str .s-today{border-color:#3f8fa6}.str .s-faded{border-color:#8a5fb0}.str .s-growing{border-color:#e0a022}.str .s-visit{border-color:#c4472f}
+.kid .key{color:var(--soft);font-size:.88rem;background:none;padding:0;margin:0 0 6px}
+.fins > summary{display:inline-flex;align-items:center;min-height:48px;cursor:pointer;font-weight:700;color:var(--teal)}
+.fins h3{margin:8px 0 4px}
+@media (max-width:600px){
+  .kid{padding:14px 16px}
+  .subs thead{display:none}
+  .subs,.subs tbody,.subs tr,.subs td,.subs tbody th{display:block}
+  .subs tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .subs tbody th{font-size:1.1rem;border:0;padding:0 0 4px}
+  .subs td{border:0;padding:3px 0}
+  .subs td::before{content:attr(data-l) ": ";font-weight:700;color:var(--soft)}
+  .subs td small{display:inline}
+}
 .fin{list-style:none;padding:0;margin:0 0 6px}
 .fin li{margin:0 0 4px}
 .fin .tick{display:inline-block;width:1.4em;color:#2d7a3c;font-weight:800}
@@ -187,16 +202,21 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 @media print{
   body{background:#fff;font-size:11pt;line-height:1.4}
   .wrap{max-width:none;padding:0}
-  .top nav,.crumbs,.pbtns,.pbtns + .hint,footer,.how > summary,.msd,.play{display:none!important}
+  .top nav,.crumbs,.pbtns,.pbtns + .hint,footer,.msd,.play{display:none!important}
   a{color:var(--ink);text-decoration:none}
   .ch,.kid,.day,.covcard,.xq{border-color:#999;box-shadow:none}
-  .area h3,.labrep h3{background:none;border-bottom:2px solid #999;border-radius:0;padding:2px 0}
+  .kid{border:0;padding:0;margin:0}
+  .kid .week7{background:none;padding:0}
+  .subs{font-size:10pt}
+  .subs th,.subs td{padding:5px 8px 5px 0;border-color:#999}
+  .subs tr{break-inside:avoid}
+  .str li{margin:0;border-color:#999!important}
+  .fins:not([open]),.parentpage #report ~ .note{display:none}
+  .area h3{background:none;border-bottom:2px solid #999;border-radius:0;padding:2px 0}
   .ticks label{min-height:0}
   .pts{display:none}
   body.withpts .pts{display:block}
   .pts > summary{display:none}
-  .how{display:block}
-  .how > div{background:none;padding:0}
   .kid + .kid{break-before:page}
 }
 

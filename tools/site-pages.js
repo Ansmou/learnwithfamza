@@ -175,7 +175,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li><b>Thursday</b><strong>Hands on</strong><span>Pick one “Try it at home” idea from either topic page.</span></li>
 <li class="back"><b>Friday</b><strong>Look back</strong><span>Your child explains one idea to you. Fill in the record sheet together.</span></li>
 </ol>
-<p>Some chapters take longer than others, and the first one is slowest. It is fine to stop halfway: the lab keeps your place. For a faster week with four chapters, see <a href="${BASE}plan/">Plan your term</a>.</p>
+<p>Some chapters take longer than others, and the first one is slowest. It is fine to stop for the day: every finished chapter is saved. Physics also keeps your place inside a chapter. In the other subjects, an unfinished chapter starts again from its opening. For a faster week with four chapters, see <a href="${BASE}plan/">Plan your term</a>.</p>
 
 <section aria-labelledby="start-h"><h2 id="start-h">Where to start</h2>
 <p>Begin with one subject for the first two weeks. Add a second when the rhythm feels easy.</p>
@@ -201,7 +201,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li>Use the same device and browser each time. Do not use a private window.</li>
 <li>Clearing the browser’s data for this site clears the progress too.</li>
 <li>Look in “For grown-ups” for <b>“Save a backup file”</b>. Where a lab has it, save a file once a week. You can load that file on another device.</li>
-<li>The <a href="${BASE}progress/">progress report</a> can be printed for your own records.</li>
+<li>The <a href="${BASE}progress/">progress report</a> shows every subject each child has started on this device, how strong each idea is, and what they did this week. It prints on one page per child, for your own records.</li>
 </ul></section>
 
 <section aria-labelledby="limits-h"><h2 id="limits-h">What this is not</h2>
@@ -259,6 +259,7 @@ ${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(d => `<tr><th sco
 <p>The labs save a few things in the browser you use, so your child can carry on next time:</p>
 <ul>
 <li>the nickname your child picks, and any name typed in as the grown-up to ask for help</li>
+<li>a short list of the nicknames used on this device, shared by the subjects, so a child types a name once and can pick it in the next subject</li>
 <li>progress: chapters, answers, stars, words and dates</li>
 <li>settings, such as sound on or off</li>
 </ul>
