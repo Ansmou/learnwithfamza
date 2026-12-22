@@ -65,7 +65,7 @@ for (const file of pages) {
   const rel = url.slice(BASE.length), lesson = SUBJECT.test(rel);
   const word = html.match(/free forever|forever free|always free|free for every|premium|subscription|subscribe|coming soon/i)
     || (!lesson && html.match(/\bforever\b/i))
-    || (!lesson && !/^plan\//.test(rel) && html.match(/\bpric(e|es|ing)\b/i));
+    || (!lesson && !/^(plan|tests)\//.test(rel) && html.match(/\bpric(e|es|ing)\b/i));   /* practice tests print the lessons' own questions */
   if (word) bad(`says "${word[0]}"`);
   /* mistakes that were corrected in December 2026 and must not come back */
   for (const [re, why] of [[/some people were hurt/i, 'Partition'], [/\b258\b[^<]{0,40}(years|Hundreds)|had 258/i, 'years of British rule'], [/made of four provinces/i, 'the parts of Pakistan'],

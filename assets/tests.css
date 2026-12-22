@@ -1,0 +1,111 @@
+/* Learn with Famza: the printable practice tests (pages under /tests/). Loaded after topic.css, which gives the colours and the menu.
+   Screen first, then paper. On paper only the sheets are left: the test, then the answer key on a new sheet. */
+
+/* ---- the lists of tests ---- */
+.t-jump{display:flex;flex-wrap:wrap;gap:8px 10px;margin:4px 0 0}
+.t-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700;text-decoration:none}
+.t-jump a:hover{border-color:var(--teal)}
+.t-about{background:#eef5f3;border-radius:16px;padding:16px 20px}
+.t-about h2{font-size:1.15rem;margin:0 0 8px}
+.t-about ul{margin:0;padding-left:20px}
+.t-about li{margin:0 0 6px}
+.t-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.t-list > li{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.t-list small{display:block;color:var(--soft);font-size:.92rem;line-height:1.4}
+.t-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--teal);color:#fff;border:2px solid var(--teal)}
+.t-links a.t-pdf{background:#fff;color:var(--teal);border-color:var(--line);padding:0 12px;font-size:.9rem;margin-right:8px}
+.t-links a:hover{border-color:var(--sunDk)}
+.t-more{display:flex;flex-wrap:wrap;gap:0 24px;margin:14px 0 0;font-weight:700}
+.t-more a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---- the box above a test: print, PDF, a word for the grown-up ---- */
+.t-tools{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 8px;margin:0 0 20px}
+.t-tools .kicker{margin:0 0 10px}
+.t-tools .pbtns{margin:0 0 4px;align-items:center}
+.t-tools p{margin:0 0 6px}
+.t-tools .hint{max-width:66ch}
+.t-tools .t-more{margin:0}
+.t-keyopt{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:600;cursor:pointer}
+.t-keyopt input{width:22px;height:22px;accent-color:var(--teal)}
+
+/* ---- a sheet: on screen it looks like the paper it will become ---- */
+.t-sheet{background:#fff;color:#1d1410;border:2px solid var(--line);border-radius:6px;padding:26px 30px;margin:0 0 24px;font-size:1.05rem;line-height:1.5}
+.t-brand{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--soft)}
+.t-sheet h1,.t-sheet h2{font-size:1.6rem;line-height:1.2;margin:4px 0 14px;letter-spacing:-.2px;color:var(--teal)}
+.t-fields{display:flex;flex-wrap:wrap;gap:12px 26px;margin:0 0 14px;font-weight:700}
+.t-fields span{display:flex;align-items:flex-end;gap:8px;flex:1 1 170px;white-space:nowrap}
+.t-fields i{flex:1;min-width:70px;height:1.7em;border-bottom:1.5px solid #1d1410}
+.t-fields .t-score{flex:0 0 auto}
+.t-fields .t-score i{flex:0 0 3.4em;min-width:0}
+.t-how{margin:0 0 6px;padding:9px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fffaf0;font-size:.95em}
+.t-note{margin:0 0 6px;padding:0 14px;font-size:.95em;font-weight:600}
+.t-qs,.t-as{list-style:none;padding:0;margin:0}
+.t-q,.t-as > li{display:flex;gap:10px;padding:14px 0 12px;border-top:1.5px solid var(--line)}
+.t-qs > .t-q:first-child{border-top:0}
+.t-q > div,.t-as > li > div{flex:1;min-width:0}
+.t-n{flex:0 0 1.9em;height:1.9em;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--teal);color:var(--teal);font-weight:800;font-size:.92em;line-height:1}
+.t-qt{margin:.15em 0 10px;font-weight:700}
+.t-opts{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.t-opts li{display:flex;align-items:flex-start;gap:10px}
+.t-box{flex:0 0 1.2em;width:1.2em;height:1.2em;margin-top:.16em;border:2px solid #1d1410;border-radius:4px;background:#fff}
+.t-opts b{flex:0 0 1em;font-weight:800}
+.t-opts li > span:last-child{flex:1}
+.t-ans{margin:2px 0 0;display:flex;align-items:flex-end;gap:10px;font-weight:600}
+.t-ans > *{min-width:0}
+.t-line{flex:0 1 9em;min-width:4em;height:1.9em;border-bottom:1.5px solid #1d1410}
+.t-unit{font-weight:700}
+.t-blank{display:inline-block;width:6.5em;height:1.05em;border-bottom:1.5px solid #1d1410;margin:0 .2em;vertical-align:baseline}
+.t-bank{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.t-lab{font-weight:600;color:var(--soft)}
+.t-chip{border:1.5px solid #1d1410;border-radius:8px;padding:1px 12px;font-weight:700;background:#fff}
+.t-end{margin:6px 0 0;padding-top:12px;border-top:1.5px solid var(--line);text-align:center;color:var(--soft);font-weight:600}
+
+/* ---- the answer key ---- */
+.t-key{font-size:.98rem}
+.t-key h3{font-size:1.02rem;margin:16px 0 0;padding:5px 12px;border-radius:8px;background:#eef5f3;color:#1d1410}
+.t-as > li{padding:9px 0 7px;border-top:0;border-bottom:1px solid var(--line)}
+.t-as > li:last-child{border-bottom:0}
+.t-as .t-n{flex-basis:1.75em;height:1.75em;font-size:.85em}
+.t-a{margin:.1em 0 2px}
+.t-a b{font-weight:800;margin-right:2px}
+.t-why{margin:0;color:var(--soft);font-size:.95em;line-height:1.4}
+@media (max-width:600px){.t-sheet{padding:18px 16px}.t-sheet h1,.t-sheet h2{font-size:1.35rem}.t-list > li{padding:12px 14px}}
+
+/* ---- paper: A4, room round the edge, nothing but the sheets ----
+   On paper the text is set in a plain system font and only the headings keep Quicksand. Quicksand here is a variable font,
+   and a browser saves that into a PDF as drawings: with it everywhere, each PDF came out about three times bigger.
+   Two weights only on paper (400 and 700), so a PDF carries two cuts of the font and not three. */
+@page{size:A4;margin:15mm 16mm 18mm;
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:400 9pt 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#555}
+  @bottom-left{font:400 9pt 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#555}}
+@media print{
+  html,body{background:#fff!important}
+  body{font-size:12.5pt;line-height:1.45;color:#000}
+  .top,footer,.crumbs,.noprint,.t-tools{display:none!important}
+  .wrap{max-width:none;padding:0;margin:0}
+  .t-sheet{border:0;border-radius:0;padding:0;margin:0;font:400 12.5pt/1.45 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#000}
+  .t-brand,.t-sheet h1,.t-sheet h2{font-family:'Quicksand','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+  .t-brand{font-size:8.5pt;color:#444}
+  .t-sheet h1,.t-sheet h2{font-size:20pt;margin:2pt 0 10pt;color:#000}
+  .t-fields{margin-bottom:10pt;font-weight:700}
+  .t-how{font-size:11pt;background:none;border-color:#777;margin-bottom:2pt}
+  .t-note{font-size:11pt;font-weight:400;margin:4pt 0 0}
+  .t-q{padding:11pt 0 9pt;border-top-color:#bbb;break-inside:avoid;page-break-inside:avoid}
+  .t-n{border-color:#000;color:#000;font-weight:700}
+  .t-qt{margin-bottom:7pt;font-weight:700}
+  .t-opts{gap:5pt}
+  .t-opts b,.t-a b,.t-chip,.t-unit{font-weight:700}
+  .t-ans,.t-lab{font-weight:400}
+  .t-end{border-top-color:#bbb;color:#444;font-size:10.5pt;font-weight:400;break-inside:avoid;break-before:avoid}
+  /* the answer key starts a new sheet */
+  .t-key{break-before:page;page-break-before:always;font-size:10.5pt;line-height:1.38}
+  .t-key h2{font-size:17pt;margin-bottom:7pt}
+  .t-key .t-how{font-size:10pt;padding:5pt 10pt}
+  .t-key h3{font-size:10.5pt;font-weight:700;margin-top:8pt;padding:2pt 8pt;background:none;border:1pt solid #777;break-after:avoid;page-break-after:avoid}
+  .t-as > li{padding:4pt 0 3pt;border-bottom-color:#ccc;break-inside:avoid;page-break-inside:avoid}
+  .t-as .t-n{font-size:9pt}
+  .t-a{margin:0 0 1pt}
+  .t-why{color:#333;font-size:10pt}
+  body.t-nokey .t-key{display:none}
+}

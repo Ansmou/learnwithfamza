@@ -202,6 +202,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li>Clearing the browser’s data for this site clears the progress too.</li>
 <li>Look in “For grown-ups” for <b>“Save a backup file”</b>. Where a lab has it, save a file once a week. You can load that file on another device.</li>
 <li>The <a href="${BASE}progress/">progress report</a> shows every subject each child has started on this device, how strong each idea is, and what they did this week. It prints on one page per child, for your own records.</li>
+<li>There are <a href="${BASE}tests/">practice tests</a> for every world of every subject: two short paper tests, A and B, each with an answer sheet. Print them or save them as a PDF. Try A before a world and B after it.</li>
 </ul></section>
 
 <section aria-labelledby="limits-h"><h2 id="limits-h">What this is not</h2>

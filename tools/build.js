@@ -88,12 +88,12 @@ ${ld.map(o => `<script type="application/ld+json">${jsonld(o)}</script>`).join('
 <body>
 <div class="wrap">
 <div class="top"><a class="logo" href="${BASE}"><span aria-hidden="true">🦉</span>${NAME}</a>
-<nav aria-label="Main"><a class="all" href="${BASE}#subjects">Subjects</a>${SUBJECT_LINKS('sub')}<a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}plan/">Plan</a></nav></div>
+<nav aria-label="Main"><a class="all" href="${BASE}#subjects">Subjects</a>${SUBJECT_LINKS('sub')}<a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}plan/">Plan</a><a href="${BASE}tests/">Tests</a></nav></div>
 `;
 }
 const foot = `<footer>
 <nav aria-label="Subjects">${SUBJECT_LINKS()}</nav>
-<nav aria-label="About this site"><a href="${BASE}about/">About</a><a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}privacy/">Privacy</a><a href="${BASE}terms/">Terms</a><a href="${BASE}contact/">Contact</a></nav>
+<nav aria-label="About this site"><a href="${BASE}about/">About</a><a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}tests/">Practice tests</a><a href="${BASE}privacy/">Privacy</a><a href="${BASE}terms/">Terms</a><a href="${BASE}contact/">Contact</a></nav>
 <p>© ${YEAR} ${NAME}</p>
 <p>An independent project. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment.</p>
 </footer>
@@ -515,6 +515,11 @@ for (const pg of parents.pages) {
   fs.writeFileSync(path.join(ROOT, pg.dir, 'index.html'), pg.html);
   pages.push(BASE + pg.dir + '/');
 }
+
+/* printable practice tests (tools/tests.js writes its own pages into tests/; PDFs are made afterwards by tools/make-pdfs.js) */
+const tests = require('./tests.js')({ SITE, BASE, head, foot, crumbs });
+pages.push(...tests.pages);
+console.log(tests.report);
 
 /* sitemap: the hub, the subject lists and every topic page, plus the labs themselves */
 const all = [BASE, ...pages];
