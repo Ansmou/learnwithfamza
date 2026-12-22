@@ -200,34 +200,44 @@
   "bytes": 133316
  },
  "pakistan/bricks-and-gardens-a": {
-  "v": "1ecebf20bc95",
+  "v": "234c6903f8ac",
   "pages": 4,
-  "bytes": 141713
+  "bytes": 141345
  },
  "pakistan/bricks-and-gardens-b": {
-  "v": "d8a16d3da7a3",
+  "v": "ea69e7175a0a",
   "pages": 4,
-  "bytes": 146204
+  "bytes": 145835
  },
  "pakistan/letters-on-the-long-road-a": {
-  "v": "d099a953381e",
+  "v": "90328dd9c92c",
   "pages": 5,
-  "bytes": 157491
+  "bytes": 157124
  },
  "pakistan/letters-on-the-long-road-b": {
-  "v": "47c24065c401",
+  "v": "cbc5438f9443",
   "pages": 5,
-  "bytes": 157830
+  "bytes": 157462
  },
  "pakistan/peaks-rivers-and-people-a": {
-  "v": "f2754bb5c492",
+  "v": "cda093c76829",
   "pages": 5,
-  "bytes": 150925
+  "bytes": 151363
  },
  "pakistan/peaks-rivers-and-people-b": {
-  "v": "41a9f96c2da0",
+  "v": "c1d90d1a102f",
   "pages": 5,
-  "bytes": 157121
+  "bytes": 157560
+ },
+ "pakistan/the-long-table-a": {
+  "v": "eac88cf2c27e",
+  "pages": 6,
+  "bytes": 180083
+ },
+ "pakistan/the-long-table-b": {
+  "v": "bb709dbdeb0a",
+  "pages": 6,
+  "bytes": 180747
  },
  "physics/hot-and-tiny-a": {
   "v": "34e3dfea0f43",
