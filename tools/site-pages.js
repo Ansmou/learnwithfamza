@@ -174,7 +174,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li><b>Thursday</b><strong>Hands on</strong><span>Pick one “Try it at home” idea from either topic page.</span></li>
 <li class="back"><b>Friday</b><strong>Look back</strong><span>Your child explains one idea to you. Fill in the record sheet together.</span></li>
 </ol>
-<p>Some chapters take longer than others, and the first one is slowest. It is fine to stop for the day: every finished chapter is saved. Physics also keeps your place inside a chapter. In the other subjects, an unfinished chapter starts again from its opening. For a faster week with four chapters, see <a href="${BASE}plan/">Plan your term</a>.</p>
+<p>Some chapters take longer than others, and the first one is slowest. It is fine to stop for the day, even in the middle of a chapter: the lab keeps your place and offers to carry on from the same step next time. For a faster week with four chapters, see <a href="${BASE}plan/">Plan your term</a>.</p>
 
 <section aria-labelledby="start-h"><h2 id="start-h">Where to start</h2>
 <p>Begin with one subject for the first two weeks. Add a second when the rhythm feels easy.</p>
