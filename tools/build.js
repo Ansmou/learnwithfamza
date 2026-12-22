@@ -6,6 +6,7 @@
 /* ================= SETTINGS: the only lines to change ================= */
 const BASE_URL = 'https://ansmou.github.io/learnwithfamza';   /* no slash at the end. New domain: change this line and rebuild. The labs are expected at the root of the same domain (/physics-lab/ ...), because progress badges only work there */
 const CONTACT_EMAIL = '';   /* shown on /contact/ when set */
+const SHOW_URDU = false;    /* the Urdu helper word beside key words on topic pages: off since 22 Dec 2026 (owner's decision) */
 const GOATCOUNTER = '';     /* leave empty = no visit counting. If this is ever set, /privacy/ must be rewritten first */
 /* ====================================================================== */
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -360,7 +361,7 @@ ${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Look ahead</b><small>wh
     if (words.length) {
       h += `<h3>Key words</h3>\n<dl class="words">\n`;
       words.forEach(w => {
-        h += `<div class="word" id="w-${esc(w.id)}"><dt>${esc(cap(w.w))}${w.say ? ` <span class="say">(${esc(w.say)})</span>` : ''}${w.ur ? ` <span class="ur" lang="ur" dir="rtl">${esc(w.ur)}</span>` : ''}</dt>
+        h += `<div class="word" id="w-${esc(w.id)}"><dt>${esc(cap(w.w))}${w.say ? ` <span class="say">(${esc(w.say)})</span>` : ''}${SHOW_URDU && w.ur ? ` <span class="ur" lang="ur" dir="rtl">${esc(w.ur)}</span>` : ''}</dt>
 <dd><p>${esc(w.mean)}</p>${w.ex ? `<p class="ex">Example: ${esc(w.ex)}</p>` : ''}${w.root ? `<p class="root">Where the word comes from: ${esc(w.root)}</p>` : ''}</dd></div>\n`;
       });
       h += `</dl>\n`;
