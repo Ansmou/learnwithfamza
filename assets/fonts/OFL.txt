@@ -1,0 +1,5 @@
+Quicksand font: Copyright 2011 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily).
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+The licence text is available at https://openfontlicense.org (OFL-1.1). The font files here are unmodified copies
+of the "latin" and "latin-ext" subsets served by Google Fonts (version v37), stored locally so that pages make no
+request to Google's servers.

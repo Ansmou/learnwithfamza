@@ -7,7 +7,7 @@ module.exports = {
     'kite-move': { slug: 'translation-and-rotation', h: 'Translation and Rotation: Slides and Turns',
       board: { cam: ['Covers C7.1.2: rotating a shape through quarter turns about a centre', 'Covers C7.1.4: translating a shape, including by a column vector'], ol: 'Transformations and vectors: translation and rotation', edx: 'Transformation geometry: translations and rotations',
         ks: 'England KS2 Years 4 to 6: translating a shape left, right, up and down, with clockwise and anticlockwise turns met from Years 2 to 3, while rotating shapes is KS3.' } },
-    'kite-angles': { slug: 'angles-in-triangles-and-quadrilaterals', h: 'Angles on a Line, at a Point, in Triangles and Quadrilaterals',
+    'kite-angles': { slug: 'angles-in-triangles-and-quadrilaterals', t: 'Angles in Triangles and Quadrilaterals', h: 'Angles on a Line, at a Point, in Triangles and Quadrilaterals',
       board: { cam: ['Covers C4.6.1: angles at a point, on a straight line, in a triangle (180°) and in a quadrilateral (360°)', 'Builds toward C4.1: geometrical vocabulary such as quadrilateral and kite'], ol: 'Geometry: angles', edx: 'Angles, lines and triangles',
         ks: 'England KS2 Years 5 to 6: angles at a point (360°) and on a straight line (180°), then missing angles in triangles and quadrilaterals, with KS3 deriving the triangle angle sum.' } },
     'kite-enlarge': { slug: 'enlargement-and-scale-drawings', h: 'Enlargement, Scale Factor and Scale Drawings',
@@ -16,7 +16,7 @@ module.exports = {
     'kite-bearings': { slug: 'three-figure-bearings', h: 'Three-Figure Bearings and Compass Points',
       board: { cam: ['Covers C4.3.2: using and interpreting three-figure bearings, and the compass points'], ol: 'Geometry: scale drawings and bearings', edx: 'Bearings',
         ks: 'England KS2 Geography rather than Maths: the eight points of a compass, with bearings themselves coming later, in secondary school.' } },
-    'kite-pythagoras': { slug: 'pythagoras-theorem', h: 'Pythagoras’ Theorem: Finding a Side of a Right-Angled Triangle',
+    'kite-pythagoras': { slug: 'pythagoras-theorem', t: 'Pythagoras’ Theorem: Right-Angled Triangles', h: 'Pythagoras’ Theorem: Finding a Side of a Right-Angled Triangle',
       board: { cam: ['Covers C6.1: Pythagoras’ theorem, first by counting the squares on the sides'], ol: 'Trigonometry: Pythagoras’ theorem', edx: 'Pythagoras’ theorem',
         ks: 'England KS3: Pythagoras’ theorem for right-angled triangles, building on the square numbers of KS2 Years 5 to 6.' } }
   },

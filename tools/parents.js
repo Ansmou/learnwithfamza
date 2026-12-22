@@ -39,8 +39,8 @@ module.exports = function ({ SITE, BASE, SUBJ, PROG, EXAM, PRACTICE, head, foot,
   {
     const url = `${BASE}plan/`;
     const cr = crumbs([{ name: 'Home', href: BASE }, { name: 'Plan your term', href: url }]);
-    const title = 'Plan Your Term: IGCSE Physics and Maths Checklist | Learn with Famza';
-    const desc = 'A printable checklist of the IGCSE Physics 0625 and Maths 0580 topics we cover, with the story chapter and topic page for each, and a weekly rhythm.';
+    const title = 'Plan Your Term: Physics and Maths Checklist, Ages 8 to 12';
+    const desc = 'A printable Physics and Maths checklist for home learners, ages 8 to 12, with the story chapter and topic page for each topic and a weekly rhythm.';
     const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Plan your term', description: desc, url: SITE + url, inLanguage: 'en',
       isAccessibleForFree: true, audience: { '@type': 'Audience', audienceType: 'Parents and homeschoolers' },
       isPartOf: { '@type': 'WebSite', name: 'Learn with Famza', url: SITE + BASE } };
@@ -55,16 +55,16 @@ module.exports = function ({ SITE, BASE, SUBJ, PROG, EXAM, PRACTICE, head, foot,
 
 <section id="rhythm" aria-labelledby="rhythm-h">
 <h2 id="rhythm-h">A simple weekly rhythm</h2>
-<p>About 15 to 20 minutes a day is plenty.</p>
+<p>About 20 to 30 minutes a day, four chapters a week. For a gentler start, see the two-chapter week on the <a href="${BASE}homeschool/">homeschool page</a>.</p>
 <div class="days">
 <div class="day"><b>Monday to Thursday</b><ol>
 <li><b>Riddles first</b> (2 to 3 minutes), if the Riddles box says READY.</li>
-<li><b>One story chapter</b> (about 10 minutes). Ask “what do you think will happen?” first.</li>
+<li><b>One story chapter</b> (allow 15 to 20 minutes). Ask “what do you think will happen?” first.</li>
 <li><b>The topic page quiz</b> (about 5 minutes): “Understand”, then “Test yourself”.</li></ol></div>
 <div class="day"><b>Friday: look back</b><ol>
 <li>Do any riddles that are ready.</li>
 <li>Redo the quiz that went least well.</li>
-<li>Older learners: try some “Exam-style practice” on paper.</li></ol></div>
+<li>Older learners: try the practice questions in “Look ahead” on paper.</li></ol></div>
 </div>
 <p class="note">At four chapters a week, Physics (${SUBJ.physics ? SUBJ.physics.eps.length : 0} chapters) takes about ${SUBJ.physics ? Math.ceil(SUBJ.physics.eps.length / 4) : 0} weeks and Maths (${SUBJ.maths ? SUBJ.maths.eps.length : 0} chapters) about ${SUBJ.maths ? Math.ceil(SUBJ.maths.eps.length / 4) : 0}. Go slower if a topic is new.</p>
 </section>
@@ -72,19 +72,20 @@ module.exports = function ({ SITE, BASE, SUBJ, PROG, EXAM, PRACTICE, head, foot,
 
     /* ---- coverage ---- */
     h += `<section id="coverage" aria-labelledby="coverage-h">
-<h2 id="coverage-h">How much of the exam syllabus the stories cover</h2>
+<h2 id="coverage-h">How much the stories cover</h2>
+<p>These figures are counted against this site’s own summary list of the syllabus. They are not an official count.</p>
 <div class="cover">\n`;
     subjects.forEach(key => {
       const { sub, eps } = SUBJ[key];
       const t = tally(eps.map(e => e.id));
       report.push(`${sub.label} coverage: Core ${t.coreIn}/${t.core} points in a story chapter (${pct(t.coreIn, t.core)}%), ${t.core - t.coreIn} Core points not in the story yet; Extended ${t.extIn}/${t.ext}`);
       h += `<div class="covcard"><h3>${esc(sub.label)} <small>IGCSE ${esc(sub.igcse)}</small></h3>
-<p class="big">${t.coreIn} of ${t.core}</p><p>Core points are in a story chapter (${pct(t.coreIn, t.core)}%). ${t.core - t.coreIn} more are on the topic pages only. Extended: ${t.extIn} of ${t.ext}.</p>
+<p class="big">${t.coreIn} of ${t.core}</p><p>Core points on our own list are in a story chapter (${pct(t.coreIn, t.core)}%). ${t.core - t.coreIn} more are on the topic pages only. Extended: ${t.extIn} of ${t.ext}.</p>
 ${sub.coverNote ? `<p><b>${esc(sub.coverNote)}</b></p>` : ''}</div>\n`;
     });
     h += `</div>
 <details class="how"><summary>How we counted</summary><div>
-<p>Each topic page has a “What you need to know” list in its Exam-ready level. That list is our own summary of the Cambridge IGCSE syllabus for the topic, not the official syllabus copied out line by line. We counted those points:</p>
+<p>Each topic page has a “What you need to know” list in its “Look ahead” level. That list is our own summary of the Cambridge IGCSE syllabus for the topic, not the official syllabus copied out line by line. We counted those points:</p>
 <ul><li>A point counts as <b>in the story</b> unless the topic page marks it “Not in the story yet”.</li>
 <li>A point is <b>Extended</b> if it ends with “(Extended)”, or if the whole topic is Extended (Momentum). Everything else is <b>Core</b>, including Core points with a small Extended extra in brackets.</li>
 <li>Notes marked “Good to know, not in the syllabus” are not counted.</li>
@@ -106,7 +107,7 @@ ${sub.coverNote ? `<p><b>${esc(sub.coverNote)}</b></p>` : ''}</div>\n`;
         const t = tally(inTop.map(e => e.id));
         const subs = Object.keys(sub.sections).filter(k => k.startsWith(top + '.'));
         const label = /^\d/.test(top) && key === 'physics' ? `${top} ${sub.sections[top]}` : sub.sections[top];
-        h += `<div class="area" id="${key}-${esc(top)}"><h3>${sub.inOrder ? `World ${esc(top)}: ` : ''}${esc(label)}${t.core ? ` <small>Core: ${t.coreIn} of ${t.core} points in the story</small>` : ''}</h3>\n`;
+        h += `<div class="area" id="${key}-${esc(top)}"><h3>${sub.inOrder ? `World ${esc(top)}: ` : ''}${esc(label)}${t.core ? ` <small>Core: ${t.coreIn} of ${t.core} points on our list are in the story</small>` : ''}</h3>\n`;
         const groups = subs.length ? subs.map(s => ({ s, eps: inTop.filter(e => secOf(e) === s) })) : [{ s: null, eps: inTop }];
         groups.forEach(g => {
           if (g.s) h += `<h4>${esc(g.s)} ${esc(sub.sections[g.s])}</h4>\n`;
@@ -154,7 +155,7 @@ ${pts.length ? `<details class="pts"><summary>The syllabus points</summary><ul>$
   {
     const url = `${BASE}progress/`;
     const cr = crumbs([{ name: 'Home', href: BASE }, { name: 'Progress report', href: url }]);
-    const title = 'Progress report: what your child has finished | Learn with Famza';
+    const title = 'Progress Report for Parents | Learn with Famza';
     const desc = 'A printable progress report for parents. It reads the Physics, Maths and Pakistan Studies saves on this device only. Nothing is sent anywhere.';
     const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Progress report', description: desc, url: SITE + url, inLanguage: 'en',
       isAccessibleForFree: true, audience: { '@type': 'Audience', audienceType: 'Parents and homeschoolers' },
