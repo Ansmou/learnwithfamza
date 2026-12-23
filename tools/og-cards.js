@@ -13,7 +13,8 @@ const CARDS = [
   { id: 'english', big: 'English', small: 'Story lessons for ages 8 to 12', icons: [MAP.english.icon], bg: '#f3e0f5', fg: '#4a2350', chip: '#fff' },
   { id: 'geography', big: 'Geography', small: 'Story lessons for ages 8 to 12', icons: [MAP.geography.icon], bg: '#d3efe9', fg: '#17463f', chip: '#fff' },
   { id: 'coding', big: 'Coding', small: 'Story lessons for ages 8 to 12', icons: [MAP.coding.icon], bg: '#fff0c2', fg: '#5a4208', chip: '#fff' },
-  { id: 'biology', big: 'Biology', small: 'Story lessons for ages 8 to 12', icons: [MAP.biology.icon], bg: '#ddf0e0', fg: '#1d4a2c', chip: '#fff' }
+  { id: 'biology', big: 'Biology', small: 'Story lessons for ages 8 to 12', icons: [MAP.biology.icon], bg: '#ddf0e0', fg: '#1d4a2c', chip: '#fff' },
+  { id: 'chemistry', big: 'Chemistry', small: 'Story lessons for ages 8 to 12', icons: [MAP.chemistry.icon], bg: '#fbdfe9', fg: '#5e1f3a', chip: '#fff' }
 ].filter(c => process.argv.length < 3 || process.argv.slice(2).includes(c.id));
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
 for (const c of CARDS) {
