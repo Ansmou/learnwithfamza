@@ -4,7 +4,9 @@
 const FIX = {
   pakistan: [],
   physics: [],
-  maths: [['They go on forever.', 'They never end.']]
+  maths: [['They go on forever.', 'They never end.']],
+  /* right in the story, but unclear on a page where nobody has seen the potato strips */
+  biology: [['At first it can seem that 46 is the change. The strip went from 50 to 46, so it changed by 4.', 'A potato strip was 50 mm long. In salty water it is now 46 mm. It is easy to say the change is 46, but it changed by 4 mm.']]
 };
 module.exports = function fixText(key, data) {
   const list = FIX[key] || [];

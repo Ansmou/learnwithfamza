@@ -18,14 +18,15 @@ const OUT = path.join(ROOT, 'tests');
 const NAME = 'Learn with Famza';
 const LABS_DIR = process.env.LABS_DIR || path.join(ROOT, '..');
 
-/* the six subjects, in the order they are listed. dir = the lab's folder beside this one */
+/* the subjects, in the order they are listed. dir = the lab's folder beside this one */
 const SUBJECTS = [
   { key: 'physics', dir: 'physics-lab', label: 'Physics' },
   { key: 'maths', dir: 'maths-lab', label: 'Maths' },
   { key: 'pakistan', dir: 'pakistan-studies-lab', label: 'Pakistan Studies' },
   { key: 'english', dir: 'english-lab', label: 'English' },
   { key: 'geography', dir: 'geography-lab', label: 'Geography' },
-  { key: 'coding', dir: 'coding-lab', label: 'Coding' }
+  { key: 'coding', dir: 'coding-lab', label: 'Coding' },
+  { key: 'biology', dir: 'biology-lab', label: 'Biology' }
 ];
 /* Physics Lab keeps its world names in js/brain.js (NEXT.WORLDS), not in a pack.js. This copy is used only if that cannot be read */
 const PHYSICS_WORLDS = [['mfe', 'Move, Push & Power'], ['heat', 'Hot & Tiny'], ['wave', 'Waves, Light & Sound'], ['elec', 'Sparks & Magnets'],

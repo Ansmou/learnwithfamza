@@ -17,7 +17,7 @@ const NAME = 'Learn with Famza', YEAR = 2026;
 const ROOT = path.join(__dirname, '..');
 /* the labs are read from the sibling folders; set LABS_DIR to read a clean copy instead
    (for example the published versions, when the lab folders have unfinished edits) */
-const LAB_DIRS = { physics: 'physics-lab', maths: 'maths-lab', pakistan: 'pakistan-studies-lab', english: 'english-lab', geography: 'geography-lab', coding: 'coding-lab' };
+const LAB_DIRS = { physics: 'physics-lab', maths: 'maths-lab', pakistan: 'pakistan-studies-lab', english: 'english-lab', geography: 'geography-lab', coding: 'coding-lab', biology: 'biology-lab' };
 const LABS = Object.fromEntries(Object.entries(LAB_DIRS).map(([k, d]) => [k, path.relative(ROOT, path.join(process.env.LABS_DIR || path.join(ROOT, '..'), d))]));
 const MAP = require('./topics.js');
 const EXAM = require('./exam.js');
@@ -225,10 +225,12 @@ for (const key of Object.keys(MAP)) {
 }
 /* related topics: the topics that share the most unusual words (names, ideas and key words count, common words do not),
    with a nudge towards the same part of the subject. Previous and next are left out: the page links them already. */
-const PAIRS = { 'fair-prob': ['fair-averages'], 'num-primes': ['mkt-equivalent'], 'fair-averages': ['sci-repeat', 'fair-tally'], 'sci-repeat': ['fair-averages'], 'num-place': ['mkt-decimals', 'mkt-rounding'] };
+const PAIRS = { 'fair-prob': ['fair-averages'], 'num-primes': ['mkt-equivalent'], 'fair-averages': ['sci-repeat', 'fair-tally'], 'sci-repeat': ['fair-averages'], 'num-place': ['mkt-decimals', 'mkt-rounding'],
+  'w1-leaf': ['g3-forest'], 'w1-roots': ['g2-cycle'], 'w1-squeeze': ['hot-particles'], 'w1-keys': ['g4-biomes'] };
 /* topics that share a word but not an idea ("push and pull factors" and the factors of a number, "linear search" and linear
-   equations, a map's scale and a chart's scale): never listed as related to each other */
-const APART = [['g3-towns', 'num-primes'], ['g3-towns', 'kite-enlarge'], ['cs-search', 'alg-solve'], ['g1-scale', 'fair-tally']];
+   equations, a map's scale and a chart's scale, a plant's roots and square roots, a map's key and an animal key): never listed as related to each other */
+const APART = [['g3-towns', 'num-primes'], ['g3-towns', 'kite-enlarge'], ['cs-search', 'alg-solve'], ['g1-scale', 'fair-tally'],
+  ['w1-leaf', 'atom-twins'], ['w1-roots', 'num-squares'], ['w1-keys', 'g1-above']];
 const apart = (a, b) => APART.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
 const RELATED = (() => {
   const stop = new Set('the a an and of in on to is are was were it its that this with for from by at as or not be can one two more than so what why how when which each every they you your we our his her their has have had into out up down does do did about same other another called means many most some people long first only also very because between'.split(' '));
@@ -483,10 +485,10 @@ for (const pg of sitePages) {
   if (pg.dir) pages.push(BASE + pg.dir + '/');
 }
 
-/* every subject the progress page can show. All six have topic pages here now, so each chapter links to its page. A subject
+/* every subject the progress page can show. All of them have topic pages here now, so each chapter links to its page. A subject
    that is not in topics.js would still be listed: its chapters come straight from the lab folder and link nowhere.
    pre = where the lab keeps its saves (never change these). Where the lab has a pack.js, the build checks pre against it. */
-const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding']].map(([key, pre, label]) => {
+const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding'], ['biology', 'bioLab_', 'Biology']].map(([key, pre, label]) => {
   const hub = PROG[key];
   const packFile = path.join(ROOT, LABS[key], 'js', 'pack.js');
   let eps, worlds, pack = null;

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ansmou.github.io/learnwithfamza/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/coding/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/geography/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/english/</loc></url>
@@ -204,6 +205,12 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/coding/strong-passwords/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/coding/spotting-phishing/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/coding/digital-footprint/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/signs-of-life-living-things/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/classifying-living-things-kingdoms-keys/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/cells-tissues-organs-microscope/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/photosynthesis-how-plants-make-food/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/water-transport-in-plants-roots-xylem/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/diffusion-and-osmosis-for-kids/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/story/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/homeschool/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/about/</loc></url>
@@ -280,6 +287,9 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/coding/the-tea-cafe-a/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/coding/the-tea-cafe-b/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/coding/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-green-glasshouse-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-green-glasshouse-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/</loc></url>
   <url><loc>https://ansmou.github.io/physics-lab/</loc></url>
   <url><loc>https://ansmou.github.io/maths-lab/</loc></url>
@@ -287,4 +297,5 @@
   <url><loc>https://ansmou.github.io/english-lab/</loc></url>
   <url><loc>https://ansmou.github.io/geography-lab/</loc></url>
   <url><loc>https://ansmou.github.io/coding-lab/</loc></url>
+  <url><loc>https://ansmou.github.io/biology-lab/</loc></url>
 </urlset>
