@@ -12,7 +12,8 @@ const CARDS = [
   { id: 'pakistan', big: 'Pakistan Studies', small: 'Story lessons for ages 8 to 12', icons: [MAP.pakistan.icon], bg: '#fde4d0', fg: '#5a2d14', chip: '#fff' },
   { id: 'english', big: 'English', small: 'Story lessons for ages 8 to 12', icons: [MAP.english.icon], bg: '#f3e0f5', fg: '#4a2350', chip: '#fff' },
   { id: 'geography', big: 'Geography', small: 'Story lessons for ages 8 to 12', icons: [MAP.geography.icon], bg: '#d3efe9', fg: '#17463f', chip: '#fff' },
-  { id: 'coding', big: 'Coding', small: 'Story lessons for ages 8 to 12', icons: [MAP.coding.icon], bg: '#fff0c2', fg: '#5a4208', chip: '#fff' }
+  { id: 'coding', big: 'Coding', small: 'Story lessons for ages 8 to 12', icons: [MAP.coding.icon], bg: '#fff0c2', fg: '#5a4208', chip: '#fff' },
+  { id: 'biology', big: 'Biology', small: 'Story lessons for ages 8 to 12', icons: [MAP.biology.icon], bg: '#ddf0e0', fg: '#1d4a2c', chip: '#fff' }
 ].filter(c => process.argv.length < 3 || process.argv.slice(2).includes(c.id));
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
 for (const c of CARDS) {
@@ -23,7 +24,7 @@ h1{margin:0;font-size:${c.icons.length > 1 ? 84 : 112}px;line-height:1.05;font-w
 p{margin:26px 0 0;font-size:42px;font-weight:600}
 .n{position:absolute;left:80px;bottom:62px;font-size:34px;font-weight:700}
 .i{position:absolute;right:80px;top:0;height:630px;display:${c.icons.length > 3 ? 'grid;grid-template-columns:repeat(2,auto);align-content:center' : 'flex;flex-direction:column;justify-content:center'};gap:22px}
-.i span{display:flex;align-items:center;justify-content:center;background:${c.chip};border:8px solid #8a5530;border-radius:${c.icons.length > 1 ? 36 : 64}px;width:${c.icons.length > 1 ? 160 : 320}px;height:${c.icons.length > 1 ? 160 : 320}px;font-size:${c.icons.length > 1 ? 88 : 180}px}</style>
+.i span{display:flex;align-items:center;justify-content:center;background:${c.chip};border:8px solid #8a5530;border-radius:${c.icons.length > 6 ? 30 : c.icons.length > 1 ? 36 : 64}px;width:${c.icons.length > 6 ? 126 : c.icons.length > 1 ? 160 : 320}px;height:${c.icons.length > 6 ? 126 : c.icons.length > 1 ? 160 : 320}px;font-size:${c.icons.length > 1 ? 88 : 180}px}</style>
 <div class="t"><h1>${c.big}</h1><p>${c.small}</p></div><div class="n">🦉 Learn with Famza</div><div class="i">${c.icons.map(i => `<span>${i}</span>`).join('')}</div></html>`;
   const src = path.join(TMP, `og-${c.id}.html`);
   fs.writeFileSync(src, html);

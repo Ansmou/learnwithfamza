@@ -114,7 +114,7 @@
     var c=el('div','kid empty');
     c.appendChild(el('h2',null,'No saved progress found on this device'));
     c.appendChild(el('p',null,'Nobody has played here yet, or they played on another device or browser. Open this page where your child plays and it will appear.'));
-    var p=el('p');[['Physics','/physics-lab/'],['Maths','/maths-lab/'],['Pakistan Studies','/pakistan-studies-lab/'],['English','/english-lab/'],['Geography','/geography-lab/'],['Coding','/coding-lab/']].forEach(function(x,i){if(i)p.appendChild(document.createTextNode(' · '));var a=el('a',null,'Open '+x[0]);a.href=x[1];p.appendChild(a);});c.appendChild(p);
+    var p=el('p');[['Physics','/physics-lab/'],['Maths','/maths-lab/'],['Pakistan Studies','/pakistan-studies-lab/'],['English','/english-lab/'],['Geography','/geography-lab/'],['Coding','/coding-lab/'],['Biology','/biology-lab/']].forEach(function(x,i){if(i)p.appendChild(document.createTextNode(' · '));var a=el('a',null,'Open '+x[0]);a.href=x[1];p.appendChild(a);});c.appendChild(p);
     box.appendChild(c);
   }
   kids.forEach(function(kid){

@@ -18,14 +18,15 @@ const OUT = path.join(ROOT, 'tests');
 const NAME = 'Learn with Famza';
 const LABS_DIR = process.env.LABS_DIR || path.join(ROOT, '..');
 
-/* the six subjects, in the order they are listed. dir = the lab's folder beside this one */
+/* the subjects, in the order they are listed. dir = the lab's folder beside this one */
 const SUBJECTS = [
   { key: 'physics', dir: 'physics-lab', label: 'Physics' },
   { key: 'maths', dir: 'maths-lab', label: 'Maths' },
   { key: 'pakistan', dir: 'pakistan-studies-lab', label: 'Pakistan Studies' },
   { key: 'english', dir: 'english-lab', label: 'English' },
   { key: 'geography', dir: 'geography-lab', label: 'Geography' },
-  { key: 'coding', dir: 'coding-lab', label: 'Coding' }
+  { key: 'coding', dir: 'coding-lab', label: 'Coding' },
+  { key: 'biology', dir: 'biology-lab', label: 'Biology' }
 ];
 /* Physics Lab keeps its world names in js/brain.js (NEXT.WORLDS), not in a pack.js. This copy is used only if that cannot be read */
 const PHYSICS_WORLDS = [['mfe', 'Move, Push & Power'], ['heat', 'Hot & Tiny'], ['wave', 'Waves, Light & Sound'], ['elec', 'Sparks & Magnets'],
@@ -355,7 +356,7 @@ module.exports = function buildTests(site) {
         const other = pair[1 - which];
         const sheet = sheetHtml(t);
         const footLeft = `${sub.label} · ${w.name} · Practice test ${t.letter}`;
-        t.v = crypto.createHash('sha1').update(sheet + '\n' + css + '\n' + footLeft).digest('hex').slice(0, 12);
+        t.v = crypto.createHash('sha1').update((sheet + '\n' + css + '\n' + footLeft).replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
         const title = fit([`${sub.label} Practice Test ${t.letter}: ${w.name}`, `${sub.label} Test ${t.letter}: ${w.name}`, `Practice Test ${t.letter}: ${w.name}`.slice(0, 60)], 60);
         const d1 = `Practice test ${t.letter} for “${w.name}”, world ${w.no} of ${sub.label}, for ages 8 to 12.`;
         const desc = fit([`${d1} ${plural(t.items.length, 'question')} and an answer key. Print it or save it as a PDF.`,
