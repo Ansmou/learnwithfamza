@@ -9,7 +9,8 @@
     'english-lab':function(){return chapterBadge(/^engLab_p[1-9]\d?$/);},
     'geography-lab':function(){return chapterBadge(/^geoStory_p[1-9]\d?$/);},
     'coding-lab':function(){return chapterBadge(/^codingLab_p[1-9]\d?$/);},
-    'biology-lab':function(){return chapterBadge(/^bioLab_p[1-9]\d?$/);}
+    'biology-lab':function(){return chapterBadge(/^bioLab_p[1-9]\d?$/);},
+    'chemistry-lab':function(){return chapterBadge(/^chemLab_p[1-9]\d?$/);}
   };
   document.querySelectorAll('[data-g]').forEach(function(a){
     var f=BADGES[a.getAttribute('data-g')],t='';

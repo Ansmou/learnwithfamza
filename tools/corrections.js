@@ -6,7 +6,13 @@ const FIX = {
   physics: [],
   maths: [['They go on forever.', 'They never end.']],
   /* right in the story, but unclear on a page where nobody has seen the potato strips */
-  biology: [['At first it can seem that 46 is the change. The strip went from 50 to 46, so it changed by 4.', 'A potato strip was 50 mm long. In salty water it is now 46 mm. It is easy to say the change is 46, but it changed by 4 mm.']]
+  biology: [['At first it can seem that 46 is the change. The strip went from 50 to 46, so it changed by 4.', 'A potato strip was 50 mm long. In salty water it is now 46 mm. It is easy to say the change is 46, but it changed by 4 mm.']],
+  /* the first two keep the mystery of the vanished bird (the answer comes in chapter 5); the others make sense without the toy */
+  chemistry: [["Put the bird’s trip in order.","Put the water’s trip in order."],
+    ["The ice bird sits in a warm room","An ice cube sits in a warm room"],
+    ["Look at the cold window. Water from the tray is sitting there, so it never stopped existing.","Water that dries up does not stop existing. It is in the air as a gas, and some of it can turn back into drops on a cold window."],
+    ["Tilt the tumbler and see: the same walls are still there, yet water gets in. It was the air that kept it out.","Push an upside-down tumbler straight into water and the inside stays dry. Tilt it and water gets in, though the walls are the same. It was the air that kept the water out."],
+    ["Watch the bowls as the box warms. Ice goes runny first, while chocolate and candle wax are still solid.","Warm some ice, chocolate and candle wax slowly together. Ice goes runny first, while the chocolate and the wax are still solid."]]
 };
 module.exports = function fixText(key, data) {
   const list = FIX[key] || [];
