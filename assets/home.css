@@ -1,0 +1,112 @@
+/* Learn with Famza: the front page only (every other page uses topic.css) */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#3a2418;--soft:#6b4a36;--teal:#1f4e5f;--sun:#ffb64d;--sunDk:#b96d10;--paper:#fff6e6;--line:#ecd3b0;--card:#fff;--wood:#8a5530;--leaf:#2d7a3c}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;font-family:'Quicksand','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-weight:500;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+a{color:var(--teal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.logo span{font-size:1.6rem}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;font-size:.95rem}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#2a1a02;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:48px;font-size:1rem;box-shadow:0 4px 0 var(--wood);border:3px solid var(--wood);cursor:pointer;font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sunDk)}
+section{margin:0 0 44px}
+h2{font-size:1.6rem;margin:0 0 6px;letter-spacing:-.3px;line-height:1.2}
+h3{line-height:1.25}
+.lead{margin:0 0 18px;color:var(--soft);max-width:640px}
+.fine{font-size:.9rem;color:var(--soft);max-width:680px;margin:10px 0 0}
+.tile{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:#eef5f3;border-radius:24px;padding:28px 32px}
+.tile > div{flex:1 1 380px}
+.tile h2{margin:0 0 8px}
+.tile p:last-child{margin:0;max-width:600px}
+.pbtn.ghost{background:transparent;box-shadow:none;border:2px solid var(--teal);color:var(--teal)}
+.pbtn{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:#2a1a02;font-weight:800;text-decoration:none;border:3px solid var(--wood);box-shadow:0 3px 0 var(--wood);border-radius:999px;padding:8px 18px;min-height:48px;font-family:inherit;cursor:pointer}
+.pbtn:active{transform:translateY(3px);box-shadow:none}
+/* subjects */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 2px 0 var(--line)}
+.lab{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.lab:hover{transform:translateY(-3px)}
+.lab .ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.lab h3{margin:4px 0 0;font-size:1.3rem}
+.lab .tag{font-size:.85rem;font-weight:700;color:var(--soft)}
+.lab p{margin:0;color:var(--soft)}
+.lab .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+.lab .go{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:.95rem;text-decoration:none}
+.lab .go::after{content:"";position:absolute;inset:0;border-radius:20px}
+.lab .go:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.lab .start{font-size:.88rem;font-weight:600;color:var(--soft)}
+.lab .start a{position:relative;z-index:2;font-weight:700}
+.badge{background:#fff3dc;border:1px solid #f3c47a;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
+.badge[hidden]{display:none}
+.topicsline{margin:14px 0 0;color:var(--soft)}
+.topicsline a{font-weight:700}
+/* how it works */
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));list-style:none;padding:0;margin:0 0 16px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:700}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#2a1a02;font-weight:800;margin-bottom:6px}
+.steps small{display:block;font-weight:500;color:var(--soft);font-size:.9rem}
+details.more{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.more summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:48px}
+details.more ul{margin:0 0 10px;padding-left:20px;color:var(--soft)}
+details.more li{margin:0 0 8px}
+details.more li b{color:var(--ink)}
+details.more .src{display:block;font-size:.82rem;font-style:italic}
+details.more p{margin:0 0 12px;color:var(--soft);font-size:.92rem}
+/* parents + faq */
+.plinks{display:flex;gap:10px;flex-wrap:wrap}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
+.faq summary{cursor:pointer;font-weight:800;padding:14px 18px;min-height:48px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--sunDk);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 18px 16px;color:var(--soft);max-width:720px}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.pbtn:focus-visible{outline-color:var(--teal)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lab{transition:none}.btn:active,.pbtn:active{transform:none}}
+
+/* the opening: a claim on the left, a real puzzle to try on the right */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--teal);color:#fff;border-radius:28px;padding:36px;margin:4px 0 44px}
+.hero h1{margin:0 0 14px;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-.5px;text-wrap:balance}
+.hero .say p{margin:0 0 20px;font-size:1.1rem;color:#e5f2f2}
+.hero .say p:last-child{margin:0}
+.puzzle{background:var(--paper);color:var(--ink);border:3px solid var(--wood);border-radius:22px;padding:20px;box-shadow:0 6px 0 #123641}
+.qq{margin:0 0 14px;font-weight:700;font-size:1.12rem;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opts button{font:inherit;font-weight:600;text-align:left;background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 14px;min-height:52px;cursor:pointer;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--teal)}
+.opts button:disabled{cursor:default}
+.opts button.ok{background:#e1f3e4;border-color:var(--leaf)}
+.opts button.no{background:#fbe4e2;border-color:#c0392b}
+.why{margin-top:12px}
+.why p{margin:0 0 4px}
+.why .res{font-weight:800}
+.right .res{color:var(--leaf)}
+.wrong .res{color:#b03a2e}
+/* learning at home */
+.athome{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.athome p{margin:0 0 16px}
+.tools{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
+.tools li{border-bottom:2px solid var(--line);padding:12px 2px}
+.tools a{font-weight:800;display:inline-block;padding:4px 0}
+.tools small{display:block;color:var(--soft);font-size:.92rem}
+button:focus-visible{outline:3px solid var(--sunDk);outline-offset:3px}
+@media (max-width:760px){.hero,.athome{grid-template-columns:1fr}.hero{padding:26px 20px;gap:22px;border-radius:22px}.puzzle{padding:16px}.tile{padding:22px 20px;border-radius:20px}}
+/* footer, the same on every page */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;color:var(--soft);font-size:.92rem}
+footer nav{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 8px;font-weight:700}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--teal)}
+footer p{margin:0 0 4px}
+/* the menu drops under the name on a phone */
+.top{flex-wrap:wrap}
+.top nav{flex-wrap:wrap}
+.top nav a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:760px){.top{padding:10px 0 6px;gap:0}.top nav{gap:0 16px;font-size:.95rem;width:100%}}
+/* the top menu, now with six subjects. A wide screen shows every subject. A narrow one shows one "Subjects" link instead
+   (it goes to the subject cards on the front page), so the menu stays on one line. The footer of every page lists all the subjects. */
+.top nav .all{display:none}
+@media (max-width:760px){.top nav .sub{display:none}.top nav .all{display:inline-flex}}
+footer nav + nav{margin-top:-4px}

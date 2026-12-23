@@ -12,7 +12,7 @@ const NEXT=new Proxy({concept:c=>{out.concepts[c.id]=c;},misc:m=>{out.miscs.push
 for(const f of files){
   const ctx=new Proxy({PL,NEXT,Math,JSON,String,Number,Array,Object,console,parseInt,parseFloat,isNaN},{has:()=>true,get:(t,k)=>k in t?t[k]:(k===Symbol.unscopables?undefined:sink())});
   try{vm.runInNewContext('with(this){'+fs.readFileSync(path.join(labDir,f),'utf8')+'\n}',ctx,{filename:f});}
-  catch(e){console.error('FAILED',f,e.message);}
+  catch(e){console.error('FAILED',f,e.message);process.exitCode=1;}
 }
 const qs=list=>(Array.isArray(list)?list:[]).map(q=>({type:q.type||'mc',c:q.c,q:q.q,a:q.a,why:q.why,hard:!!q.hard,unit:q.unit,
   opts:Array.isArray(q.opts)?q.opts.map(o=>typeof o==='string'?o:o&&o.t):undefined,bank:Array.isArray(q.bank)?q.bank.map(o=>typeof o==='string'?o:o&&o.t):undefined,items:q.items}));

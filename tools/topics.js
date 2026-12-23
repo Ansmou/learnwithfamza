@@ -5,6 +5,8 @@ module.exports = {
     label: 'Physics', lab: 'Physics', labUrl: '/physics-lab/', icon: '🔬',
     codes: 'O Level Physics 5054 · IGCSE Physics 0625', olevel: '5054', igcse: '0625',
     host: "Khala Zara's rooftop workshop",
+    /* the chapter a new learner begins with (shown as "Start here" and on the front page), and the suggested age of every chapter */
+    start: 'speed-race', ages: require('./physics-ages.js'),
     worlds: {
       mfe: 'Move, Push & Power', heat: 'Hot & Tiny', wave: 'Waves, Light & Sound', elec: 'Sparks & Magnets',
       atom: 'Inside the Atom', space: 'Space', sci: 'Scientist Skills'
@@ -80,6 +82,7 @@ module.exports = {
     label: 'Maths', lab: 'Maths', labUrl: '/maths-lab/', icon: '🔦',
     codes: 'O Level Mathematics 4024 · IGCSE Mathematics 0580', olevel: '4024', igcse: '0580',
     host: 'Pebblewick Harbour',
+    start: 'num-place',
     /* the seven worlds of Maths Lab, in story order (the progress page uses these names) */
     worlds: { number: 'The Lighthouse Locks', market: 'Market Day', measure: 'The Sandcastle Contest', fair: 'The Summer Fair',
       balloon: 'The Runaway Balloon', recipe: 'The Secret Recipe', kites: 'The Kite Festival' },
@@ -89,7 +92,7 @@ module.exports = {
     sectionOf: ep => ({ number: '1', market: '2', measure: '3', fair: '4', balloon: '5', recipe: '6', kites: '7' })[ep.world] || '1',
     inOrder: true,
     /* what the 45 chapters do NOT cover yet, taken from the Maths Lab plan; shown on the "Plan your term" page */
-    coverNote: 'Seven story worlds, 45 chapters. They cover the foundations of Number, Algebra, Geometry, Mensuration, Statistics and Probability, but not all of Cambridge IGCSE 0580 Core, so these figures count only the points on our topic pages.',
+    coverNote: 'The stories cover the foundations of Number, Algebra, Geometry, Mensuration, Statistics and Probability, but not all of Cambridge IGCSE 0580 Core.',
     later: {
       'Number': 'calculating with fractions, indices and standard form, ratio in simplest form, percentage increase and decrease, interest',
       'Algebra': 'collecting like terms, expanding and factorising, two-step and simultaneous equations, inequalities, the nth term, graphs of functions',
@@ -117,3 +120,9 @@ Object.keys(board1).forEach(id => { module.exports.maths.chapters[id].board = bo
 
 /* Pakistan Studies Lab: written in its own file */
 module.exports.pakistan = require("./pakistan.js");
+
+/* English, Geography and Coding: each in its own file, in the same shape as Pakistan Studies.
+   The order of the subjects here is their order in the menus, on the front page and in the sitemap. */
+module.exports.english = require('./english.js');
+module.exports.geography = require('./geography.js');
+module.exports.coding = require('./coding.js');
