@@ -1,6 +1,7 @@
 /* Learn with Famza: topic pages and subject lists (the hub page keeps its own styles) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--ink:#3a2418;--soft:#6b4a36;--teal:#1f4e5f;--sun:#ffb64d;--sunDk:#b96d10;--paper:#fff6e6;--line:#ecd3b0;--card:#fff;--wood:#8a5530}
+:root{--ink:#3a2418;--soft:#6b4a36;--teal:#1f4e5f;--sun:#ffb64d;--sunDk:#8f5206;--paper:#fff6e6;--line:#ecd3b0;--card:#fff;--wood:#8a5530}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font-family:'Quicksand','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-weight:500;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
 a{color:var(--teal)}
 .wrap{max-width:780px;margin:0 auto;padding:0 20px}
@@ -53,8 +54,8 @@ details p{background:#f4f8f7;border-radius:10px;padding:10px 12px;margin:6px 0 0
 .topics small{display:block;color:var(--soft);font-size:.9rem;line-height:1.4}
 .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0;font-weight:600;font-size:.95rem}
 .note{color:var(--soft);font-size:.9rem}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-@media (max-width:600px){body{font-size:16px}.logo{white-space:nowrap}.play .go{width:100%;text-align:center}}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (max-width:600px){body{font-size:16px}.play .go{width:100%;text-align:center}}
 /* ---- three levels ---- */
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 0}
 .levels a{display:block;text-decoration:none;color:var(--ink);border-radius:16px;padding:12px 14px;border:2px solid transparent}
@@ -229,16 +230,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offse
 .board ul{margin:0;padding-left:18px}
 .board .hint{margin:6px 0 0}
 @media (max-width:600px){.board dl{grid-template-columns:1fr;gap:2px}.board dd{margin-bottom:8px}}
-.levels.two{grid-template-columns:repeat(2,1fr)}
+.levels.two{grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr))}
 @media (max-width:600px){.top{flex-wrap:wrap;row-gap:4px}.top nav{flex-wrap:wrap}}
 
 /* folded exam-codes note, and age chips on the topic lists */
 details.board{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:18px 0}
 details.board summary{font-size:.92rem;color:var(--soft)}
 details.board p,details.board .hint{background:none;padding:0;margin:8px 0 0}
-.here{font-size:.72rem;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.here{font-size:.8rem;font-weight:800;background:var(--teal);color:#fff;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .here.soft{background:transparent;color:var(--teal);border:1px solid var(--teal);padding:0 8px}
-.age{font-size:.72rem;font-weight:800;background:#fff3dc;border:1px solid #f3c47a;border-radius:999px;padding:0 8px;margin-left:6px;color:var(--sunDk);vertical-align:middle}
+.age{font-size:.8rem;font-weight:800;background:#fff3dc;border:1px solid #f3c47a;border-radius:999px;padding:0 8px;margin-left:6px;color:var(--sunDk);vertical-align:middle}
 /* footer, the same on every page */
 footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;color:var(--soft);font-size:.92rem}
 footer nav{display:flex;flex-wrap:wrap;gap:0 22px;margin:0 0 8px;font-weight:700}
@@ -254,7 +255,7 @@ footer p{margin:0 0 4px}
 .related h2{font-size:1.2rem;margin:0 0 6px}
 .related ul{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 24px}
 .related li{padding:4px 0}
-.related li a{display:inline-flex;align-items:center;min-height:40px;font-weight:700}
+.related li a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .related small{color:var(--soft);font-size:.88rem}
 .related p{margin:0}
 .share{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:#1b6b34}
@@ -318,3 +319,15 @@ a.pbtn{display:inline-flex;align-items:center;text-decoration:none}
 @media (min-width:1020px){.top{margin:0 -100px}}
 @media print{.top{margin:0}}
 footer nav + nav{margin-top:-4px}
+/* quality pass, 24 December 2026: the same on every page */
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.skip{position:absolute;left:8px;top:8px;z-index:9;background:#fff;color:var(--teal);border:3px solid var(--teal);border-radius:12px;padding:10px 16px;font-weight:800}
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;border:0;overflow:hidden;white-space:nowrap}
+main:focus,.why:focus{outline:none}
+body{overflow-wrap:break-word}
+.logo{min-height:44px}
+.top nav a{min-width:44px;justify-content:center}
+@media (max-width:760px){.top nav{margin-left:-2px}}
+.pn a{display:inline-flex;align-items:center;min-height:44px}
+@media screen{.t-page .t-fields span{flex-wrap:wrap;white-space:normal}.t-page .t-fields .t-score{flex:0 1 auto}.t-page .t-ans{flex-wrap:wrap}}
+@media print{.skip{display:none!important}}

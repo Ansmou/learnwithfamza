@@ -44,7 +44,7 @@ module.exports = function ({ SITE, BASE, SUBJ, PROG, REPORT, EXAM, PRACTICE, hea
       isAccessibleForFree: true, audience: { '@type': 'Audience', audienceType: 'Parents and homeschoolers' },
       isPartOf: { '@type': 'WebSite', name: 'Learn with Famza', url: SITE + BASE } };
     let h = head({ title, desc, url: SITE + url, ld: [ld, cr.ld], type: 'website' });
-    h += `<main class="parentpage">\n${cr.html}\n<header class="intro">
+    h += `<main class="parentpage" id="main" tabindex="-1">\n${cr.html}\n<header class="intro">
 <p class="kicker">For parents</p>
 <h1>Plan your term</h1>
 <p class="lede">A printable checklist for each subject, with a simple weekly rhythm.</p>
@@ -179,7 +179,7 @@ ${pts.length ? `<details class="pts"><summary>The syllabus points</summary><ul>$
     const client = fs.readFileSync(path.join(__dirname, 'progress-client.js'), 'utf8'), mark = '/*SUBJECTS*/[]';
     if (client.split(mark).length !== 2) throw new Error('progress-client.js needs its SUBJECTS marker exactly once');
     let h = head({ title, desc, url: SITE + url, ld: [ld, cr.ld], type: 'website' });
-    h += `<main class="parentpage">\n${cr.html}\n<header class="intro">
+    h += `<main class="parentpage" id="main" tabindex="-1">\n${cr.html}\n<header class="intro">
 <p class="kicker">For parents</p>
 <h1>Progress report</h1>
 <p class="lede">Every subject each child has started on this device, and what to play next.</p>
