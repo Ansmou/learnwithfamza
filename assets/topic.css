@@ -314,8 +314,6 @@ a.pbtn{display:inline-flex;align-items:center;text-decoration:none}
 .level .q > p:last-child,.level .home > p:last-child{margin:0}
 /* the top menu, now with six subjects. A wide screen shows every subject. A narrow one shows one "Subjects" link instead
    (it goes to the subject cards on the front page), so the menu stays on one line. The footer of every page lists all the subjects. */
-.top nav .all{display:none}
-@media (max-width:760px){.top nav .sub{display:none}.top nav .all{display:inline-flex}}
 @media (min-width:1020px){.top{margin:0 -100px}}
 @media print{.top{margin:0}}
 footer nav + nav{margin-top:-4px}

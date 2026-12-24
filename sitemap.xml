@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ansmou.github.io/learnwithfamza/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/business/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/history/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/money/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/</loc></url>
@@ -218,6 +220,14 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/pollination-bees-flowers-and-fruit/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/germination-seeds-and-cuttings/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/variation-and-inheritance-first-look/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/balanced-diet-food-groups/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/digestion-for-kids-enzymes/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/heart-and-blood-circulation/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/lungs-and-breathing-gas-exchange/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/respiration-energy-from-food/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/nerves-senses-and-reflexes/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/germs-hygiene-and-vaccines/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/medicines-antibiotics-and-smoking/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/objects-and-materials/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/properties-of-materials/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/solids-liquids-and-gases/</loc></url>
@@ -237,6 +247,18 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/money/comparing-prices-fairly/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/money/making-a-money-plan/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/money/saving-for-a-goal/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/history/evidence-and-clues/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/history/timelines-bce-and-ce/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/history/farming-and-first-cities/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/history/how-writing-began/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/history/ancient-trade/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/history/when-accounts-differ/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/business/what-is-a-business-for/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/business/finding-out-what-people-need/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/business/steps-jobs-and-bottlenecks/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/business/quality-and-fixing-mistakes/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/business/honest-adverts/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/business/when-things-change/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/story/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/homeschool/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/about/</loc></url>
@@ -317,6 +339,8 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-green-glasshouse-b/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/wings-and-seeds-a/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/wings-and-seeds-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-amazing-body-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-amazing-body-b/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/chemistry/what-things-are-a/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/chemistry/what-things-are-b/</loc></url>
@@ -326,6 +350,12 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/money/the-sunday-stalls-a/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/money/the-sunday-stalls-b/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/money/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/history/the-old-inn-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/history/the-old-inn-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/history/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/business/the-boathouse-workshop-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/business/the-boathouse-workshop-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/business/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/</loc></url>
   <url><loc>https://ansmou.github.io/physics-lab/</loc></url>
   <url><loc>https://ansmou.github.io/maths-lab/</loc></url>
@@ -336,4 +366,6 @@
   <url><loc>https://ansmou.github.io/biology-lab/</loc></url>
   <url><loc>https://ansmou.github.io/chemistry-lab/</loc></url>
   <url><loc>https://ansmou.github.io/money-lab/</loc></url>
+  <url><loc>https://ansmou.github.io/history-lab/</loc></url>
+  <url><loc>https://ansmou.github.io/business-lab/</loc></url>
 </urlset>

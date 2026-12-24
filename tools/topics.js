@@ -121,7 +121,7 @@ Object.keys(board1).forEach(id => { module.exports.maths.chapters[id].board = bo
 /* Pakistan Studies Lab: written in its own file */
 module.exports.pakistan = require("./pakistan.js");
 
-/* English, Geography, Coding, Biology, Chemistry and Money: each in its own file, in the same shape as Pakistan Studies.
+/* English, Geography, Coding, Biology, Chemistry, Money, World History and Business: each in its own file, in the same shape as Pakistan Studies.
    The order of the subjects here is their order in the menus, on the front page and in the sitemap. */
 module.exports.english = require('./english.js');
 module.exports.geography = require('./geography.js');
@@ -129,3 +129,5 @@ module.exports.coding = require('./coding.js');
 module.exports.biology = require('./biology.js');
 module.exports.chemistry = require('./chemistry.js');
 module.exports.money = require('./money.js');
+module.exports.history = require('./history.js');
+module.exports.business = require('./business.js');

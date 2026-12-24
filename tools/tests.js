@@ -28,7 +28,9 @@ const SUBJECTS = [
   { key: 'coding', dir: 'coding-lab', label: 'Coding' },
   { key: 'biology', dir: 'biology-lab', label: 'Biology' },
   { key: 'chemistry', dir: 'chemistry-lab', label: 'Chemistry' },
-  { key: 'money', dir: 'money-lab', label: 'Money' }
+  { key: 'money', dir: 'money-lab', label: 'Money' },
+  { key: 'history', dir: 'history-lab', label: 'World History' },
+  { key: 'business', dir: 'business-lab', label: 'Business' }
 ];
 /* Physics Lab keeps its world names in js/brain.js (NEXT.WORLDS), not in a pack.js. This copy is used only if that cannot be read */
 const PHYSICS_WORLDS = [['mfe', 'Move, Push & Power'], ['heat', 'Hot & Tiny'], ['wave', 'Waves, Light & Sound'], ['elec', 'Sparks & Magnets'],
