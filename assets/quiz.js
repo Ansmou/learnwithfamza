@@ -7,6 +7,9 @@
     var why = qz.querySelector('.why');
     why.querySelector('.res').textContent = msg;
     why.hidden = false;
+    /* the button that was pressed is resting now, so put the focus on the answer: a screen reader reads it, and the next Tab goes on from here */
+    why.tabIndex = -1;
+    why.focus({ preventScroll: true });
     var quiz = qz.closest('.quiz'), all = quiz.querySelectorAll('.qz'), done = quiz.querySelectorAll('.qz.done'), right = quiz.querySelectorAll('.qz.right');
     quiz.querySelector('.score').textContent = done.length === all.length
       ? 'You got ' + right.length + ' out of ' + all.length + '. ' + (right.length === all.length ? 'Brilliant!' : 'Read the explanations, then try the story chapter to make it stick.')
@@ -65,6 +68,8 @@
     var lv = d.closest ? d.closest('details.level') : null;
     if (lv && !lv.open) lv.open = true;
     d.scrollIntoView({ block: 'start' });
+    if (!d.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SUMMARY|DETAILS)$/.test(d.tagName)) d.tabIndex = -1;
+    d.focus({ preventScroll: true });
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href^="#"]');

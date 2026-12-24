@@ -1,7 +1,7 @@
 /* Learn with Famza: the front page only (every other page uses topic.css) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--ink:#3a2418;--soft:#6b4a36;--teal:#1f4e5f;--sun:#ffb64d;--sunDk:#b96d10;--paper:#fff6e6;--line:#ecd3b0;--card:#fff;--wood:#8a5530;--leaf:#2d7a3c}
-html{scroll-behavior:smooth;scroll-padding-top:12px}
+:root{--ink:#3a2418;--soft:#6b4a36;--teal:#1f4e5f;--sun:#ffb64d;--sunDk:#8f5206;--paper:#fff6e6;--line:#ecd3b0;--card:#fff;--wood:#8a5530;--leaf:#2d7a3c}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:12px}
 body{margin:0;font-family:'Quicksand','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-weight:500;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
 a{color:var(--teal)}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
@@ -35,9 +35,9 @@ h3{line-height:1.25}
 .lab .tag{font-size:.85rem;font-weight:700;color:var(--soft)}
 .lab p{margin:0;color:var(--soft)}
 .lab .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
-.lab .go{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:.95rem;text-decoration:none}
+.lab .go{background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:800;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .lab .go::after{content:"";position:absolute;inset:0;border-radius:20px}
-.lab .go:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.lab .go:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .lab .start{font-size:.88rem;font-weight:600;color:var(--soft)}
 .lab .start a{position:relative;z-index:2;font-weight:700}
 .badge{background:#fff3dc;border:1px solid #f3c47a;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
@@ -64,7 +64,8 @@ details.more p{margin:0 0 12px;color:var(--soft);font-size:.92rem}
 .faq summary::after{content:"+";font-size:1.4rem;color:var(--sunDk);flex:none}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:0;padding:0 18px 16px;color:var(--soft);max-width:720px}
-a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hero .btn:focus-visible{outline-color:#fff}
 .pbtn:focus-visible{outline-color:var(--teal)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lab{transition:none}.btn:active,.pbtn:active{transform:none}}
 
@@ -90,10 +91,10 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
 .athome{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
 .athome p{margin:0 0 16px}
 .tools{list-style:none;margin:0;padding:0;border-top:2px solid var(--line)}
-.tools li{border-bottom:2px solid var(--line);padding:12px 2px}
-.tools a{font-weight:800;display:inline-block;padding:4px 0}
+.tools li{border-bottom:2px solid var(--line);padding:6px 2px 12px}
+.tools a{font-weight:800;display:inline-flex;align-items:center;min-height:44px}
 .tools small{display:block;color:var(--soft);font-size:.92rem}
-button:focus-visible{outline:3px solid var(--sunDk);outline-offset:3px}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 @media (max-width:760px){.hero,.athome{grid-template-columns:1fr}.hero{padding:26px 20px;gap:22px;border-radius:22px}.puzzle{padding:16px}.tile{padding:22px 20px;border-radius:20px}}
 /* footer, the same on every page */
 footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;color:var(--soft);font-size:.92rem}
@@ -107,6 +108,13 @@ footer p{margin:0 0 4px}
 @media (max-width:760px){.top{padding:10px 0 6px;gap:0}.top nav{gap:0 16px;font-size:.95rem;width:100%}}
 /* the top menu, now with six subjects. A wide screen shows every subject. A narrow one shows one "Subjects" link instead
    (it goes to the subject cards on the front page), so the menu stays on one line. The footer of every page lists all the subjects. */
-.top nav .all{display:none}
-@media (max-width:760px){.top nav .sub{display:none}.top nav .all{display:inline-flex}}
 footer nav + nav{margin-top:-4px}
+/* quality pass, 24 December 2026: the same on every page */
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.skip{position:absolute;left:8px;top:8px;z-index:9;background:#fff;color:var(--teal);border:3px solid var(--teal);border-radius:12px;padding:10px 16px;font-weight:800}
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;border:0;overflow:hidden;white-space:nowrap}
+main:focus,.why:focus{outline:none}
+body{overflow-wrap:break-word}
+.logo{min-height:44px}
+.top nav a{min-width:44px;justify-content:center}
+@media (max-width:760px){.top nav{margin-left:-2px}}

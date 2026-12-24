@@ -1,6 +1,6 @@
 /* Biology: search-friendly names and addresses for its chapters. Same shape as tools/coding.js.
    Data: biology-notes/HUB-DATA.md. noExam = no "Look ahead" level: these chapters are a first look, foundation coverage only.
-   Worlds 1 and 2 (11 chapters) are written so far. When a new world is ready, add its chapters below: the addresses planned for them
+   Worlds 1 to 3 (19 chapters) are written so far. When a new world is ready, add its chapters below: the addresses planned for them
    are in HUB-DATA.md. All four world names are listed because a world's number on the page is its place in this list.
    Syllabus names and codes are the subject-level ones only (Cambridge IGCSE Biology 0610, O Level Biology 5090).
    The per-chapter topic numbers in HUB-DATA.md are not printed: nobody has checked them against the syllabus. */
@@ -12,7 +12,7 @@ module.exports = {
   start: 'w1-alive',       /* the chapter a new learner begins with */
   worldStarts: true,       /* chapters open one by one inside a world, so the list marks each world's first chapter */
   align: ['Cambridge IGCSE Biology (0610)', 'Cambridge O Level Biology (5090)'],
-  intro: 'A first look at living things: what counts as alive, what everything living is built from, how plants feed and drink, animal groups, life cycles, flowers, seeds and genes. These are the first two worlds of the story, with eleven chapters.',
+  intro: 'A first look at living things: what counts as alive, what everything living is built from, how plants feed and drink, animal groups, life cycles, flowers, seeds and genes, and how the body works: food, the heart, the lungs, nerves, germs and medicines. These are the first three worlds of the story, with nineteen chapters.',
   fits: 'These ideas come up again in Cambridge IGCSE Biology 0610 and O Level Biology 5090. This chapter is a first look at the ideas, written for children aged 8 and up. It is foundation coverage only, not exam coverage.',
   worlds: { w1: 'The Green Glasshouse', w2: 'Wings and Seeds', w3: 'The Amazing Body', w4: 'The Web of Life' },
   /* each world is one theme here (not an official syllabus heading) */
@@ -29,6 +29,14 @@ module.exports = {
     'w2-wings': { slug: 'animal-life-cycles-bees-frogs', h: 'Life Cycles of Bees, Butterflies and Frogs' },
     'w2-flowers': { slug: 'pollination-bees-flowers-and-fruit', h: 'Pollination: How Bees and Wind Carry Pollen' },
     'w2-sprouts': { slug: 'germination-seeds-and-cuttings', h: 'Germination: What Seeds Need to Sprout' },
-    'w2-family': { slug: 'variation-and-inheritance-first-look', h: 'Variation and Genes: Same Family, Not the Same' }
+    'w2-family': { slug: 'variation-and-inheritance-first-look', h: 'Variation and Genes: Same Family, Not the Same' },
+    'w3-dinner': { slug: 'balanced-diet-food-groups', h: 'A Balanced Diet: Food Groups and Their Jobs' },
+    'w3-tunnel': { slug: 'digestion-for-kids-enzymes', h: 'Digestion: The Long Food Tunnel' },
+    'w3-pump': { slug: 'heart-and-blood-circulation', h: 'The Heart and Blood Circulation' },
+    'w3-breath': { slug: 'lungs-and-breathing-gas-exchange', h: 'The Lungs: Breathing and Gas Exchange' },
+    'w3-energy': { slug: 'respiration-energy-from-food', h: 'Respiration: Energy From Food' },
+    'w3-messages': { slug: 'nerves-senses-and-reflexes', h: 'Nerves, Senses and Reflexes' },
+    'w3-germs': { slug: 'germs-hygiene-and-vaccines', h: 'Germs, Clean Hands and Vaccines' },
+    'w3-choices': { slug: 'medicines-antibiotics-and-smoking', h: 'Medicines, Antibiotics and Smoke' }
   }
 };

@@ -28,7 +28,9 @@ const SUBJECTS = [
   { key: 'coding', dir: 'coding-lab', label: 'Coding' },
   { key: 'biology', dir: 'biology-lab', label: 'Biology' },
   { key: 'chemistry', dir: 'chemistry-lab', label: 'Chemistry' },
-  { key: 'money', dir: 'money-lab', label: 'Money' }
+  { key: 'money', dir: 'money-lab', label: 'Money' },
+  { key: 'history', dir: 'history-lab', label: 'World History' },
+  { key: 'business', dir: 'business-lab', label: 'Business' }
 ];
 /* Physics Lab keeps its world names in js/brain.js (NEXT.WORLDS), not in a pack.js. This copy is used only if that cannot be read */
 const PHYSICS_WORLDS = [['mfe', 'Move, Push & Power'], ['heat', 'Hot & Tiny'], ['wave', 'Waves, Light & Sound'], ['elec', 'Sparks & Magnets'],
@@ -373,7 +375,7 @@ module.exports = function buildTests(site) {
         const pdf = made[t.rel] && made[t.rel].v === t.v && fs.existsSync(path.join(OUT, t.rel + '.pdf')) ? made[t.rel] : null;
         t.pdfReady = !!pdf;
         let h = pageHead({ title, desc, url: SITE + t.url, ld: [lr, cr.ld], image: ogImage(sub.key) }, pageStyle);
-        h += `<main class="t-page" data-v="${t.v}">
+        h += `<main class="t-page" data-v="${t.v}" id="main" tabindex="-1">
 ${cr.html}
 <div class="t-tools noprint">
 <p class="kicker">${esc(sub.label)} · World ${w.no} of ${worlds.length} · ${plural(t.items.length, 'question')}</p>
@@ -400,7 +402,7 @@ ${sheet}</main>
       const desc = `${sub.label} practice tests to print, for ages 8 to 12. Two tests for each of the ${plural(rows.length, 'world')}, with different questions and an answer key.`;
       const cr = crumbs([{ name: 'Home', href: BASE }, { name: 'Practice tests', href: allUrl }, { name: sub.label, href: subUrl }]);
       let h = pageHead({ title, desc, url: SITE + subUrl, ld: [cr.ld], image: ogImage(sub.key) });
-      h += `<main class="t-page">
+      h += `<main class="t-page" id="main" tabindex="-1">
 ${cr.html}
 <header class="intro">
 <p class="kicker">${plural(count, 'practice test')}</p>
@@ -429,7 +431,7 @@ ${rowsHtml}
       `Practice tests to print for ages 8 to 12, in ${plural(names.length, 'subject')}. Two tests for every world, each with an answer key.`], 160);
     const cr = crumbs([{ name: 'Home', href: BASE }, { name: 'Practice tests', href: allUrl }]);
     let h = pageHead({ title, desc, url: SITE + allUrl, ld: [cr.ld] });
-    h += `<main class="t-page">
+    h += `<main class="t-page" id="main" tabindex="-1">
 ${cr.html}
 <header class="intro">
 <p class="kicker">${plural(tests.length, 'practice test')} · ${plural(names.length, 'subject')}</p>

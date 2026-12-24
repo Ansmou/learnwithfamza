@@ -17,7 +17,7 @@ const NAME = 'Learn with Famza', YEAR = 2026;
 const ROOT = path.join(__dirname, '..');
 /* the labs are read from the sibling folders; set LABS_DIR to read a clean copy instead
    (for example the published versions, when the lab folders have unfinished edits) */
-const LAB_DIRS = { physics: 'physics-lab', maths: 'maths-lab', pakistan: 'pakistan-studies-lab', english: 'english-lab', geography: 'geography-lab', coding: 'coding-lab', biology: 'biology-lab', chemistry: 'chemistry-lab', money: 'money-lab', islamiyat: 'islamiyat-lab' };
+const LAB_DIRS = { physics: 'physics-lab', maths: 'maths-lab', pakistan: 'pakistan-studies-lab', english: 'english-lab', geography: 'geography-lab', coding: 'coding-lab', biology: 'biology-lab', chemistry: 'chemistry-lab', money: 'money-lab', history: 'history-lab', business: 'business-lab', islamiyat: 'islamiyat-lab' };
 const LABS = Object.fromEntries(Object.entries(LAB_DIRS).map(([k, d]) => [k, path.relative(ROOT, path.join(process.env.LABS_DIR || path.join(ROOT, '..'), d))]));
 const MAP = require('./topics.js');
 const EXAM = require('./exam.js');
@@ -52,8 +52,8 @@ function snippet(t, max) {
   return stop > 60 ? cut.slice(0, stop + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }
 
-/* one link per subject, in the order of topics.js. The top menu shows them on a wide screen; on a phone it shows one
-   "Subjects" link instead (to the subject cards on the front page), and the footer of every page lists them all */
+/* one link per subject, in the order of topics.js. The top menu has one
+   "Subjects" link (to the subject cards on the front page): eleven names no longer fit in one line. The footer of every page lists them all */
 const SUBJECT_LINKS = cls => Object.keys(MAP).map(k => `<a${cls ? ` class="${cls}"` : ''} href="${BASE}${k}/">${esc(MAP[k].label)}</a>`).join('');
 
 /* image = a file name in assets/og/ (made by tools/og-cards.js); css = the page's stylesheet in assets/ */
@@ -86,9 +86,10 @@ function head({ title, desc, url, ld, quiz, type, image, css, noindex }) {
 ${ld.map(o => `<script type="application/ld+json">${jsonld(o)}</script>`).join('\n')}
 </head>
 <body>
+<a class="skip" href="#main">Skip to the main part</a>
 <div class="wrap">
 <div class="top"><a class="logo" href="${BASE}"><span aria-hidden="true">🦉</span>${NAME}</a>
-<nav aria-label="Main"><a class="all" href="${BASE}#subjects">Subjects</a>${SUBJECT_LINKS('sub')}<a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}plan/">Plan</a><a href="${BASE}tests/">Tests</a></nav></div>
+<nav aria-label="Main"><a class="all" href="${BASE}#subjects">Subjects</a><a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}plan/">Plan</a><a href="${BASE}tests/">Tests</a></nav></div>
 `;
 }
 const foot = `<footer>
@@ -332,7 +333,7 @@ for (const key of Object.keys(MAP)) {
       ? `${where}. Chapters open one by one, so start at chapter 1 of this world.`
       : `${where}: “${esc(ep.title)}”`;
     const playCard = `<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play this as a story</b><small>${tip}</small></span><span class="go">Play →</span></a>`;
-    h += `<main>\n${cr.html}\n<header class="intro">
+    h += `<main id="main" tabindex="-1">\n${cr.html}\n<header class="intro">
 <p class="kicker">${esc(sub.label)}${secLab ? ' · ' + esc(secLab) : ''}</p>
 <h1>${esc(m.h)}</h1>
 ${playCard}
@@ -454,7 +455,7 @@ ${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Look ahead</b><small>wh
   const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${sub.label} topics`,
     itemListElement: eps.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${BASE}${key}/${sub.chapters[e.id].slug}/`, name: sub.chapters[e.id].h })) };
   let h = head({ title, desc, url: SITE + url, ld: [list, cr.ld], image: key });
-  h += `<main>\n${cr.html}\n<header class="intro">
+  h += `<main id="main" tabindex="-1">\n${cr.html}\n<header class="intro">
 <p class="kicker">${eps.length} topics</p>
 <h1>${esc(sub.label)} topics, explained simply</h1>
 <p class="lede">Each topic is also a story chapter. Read it here, then play it.</p>
@@ -489,7 +490,7 @@ for (const pg of sitePages) {
 /* every subject the progress page can show. All of them have topic pages here now, so each chapter links to its page. A subject
    that is not in topics.js would still be listed: its chapters come straight from the lab folder and link nowhere.
    pre = where the lab keeps its saves (never change these). Where the lab has a pack.js, the build checks pre against it. */
-const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding'], ['biology', 'bioLab_', 'Biology'], ['chemistry', 'chemLab_', 'Chemistry'], ['money', 'moneyLab_', 'Money'], ['islamiyat', 'islamiyatLab_', 'Islamiyat']].map(([key, pre, label]) => {
+const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding'], ['biology', 'bioLab_', 'Biology'], ['chemistry', 'chemLab_', 'Chemistry'], ['money', 'moneyLab_', 'Money'], ['history', 'historyLab_', 'World History'], ['business', 'businessLab_', 'Business'], ['islamiyat', 'islamiyatLab_', 'Islamiyat']].map(([key, pre, label]) => {
   const hub = PROG[key];
   const packFile = path.join(ROOT, LABS[key], 'js', 'pack.js');
   let eps, worlds, pack = null;
