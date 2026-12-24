@@ -15,7 +15,7 @@ module.exports = function ({ SITE, BASE, NAME, CONTACT_EMAIL, PROG, head, foot, 
     const url = `${BASE}${dir}/`, cr = crumbs([{ name: 'Home', href: BASE }, { name: crumb, href: url }]);
     const ld = { '@context': 'https://schema.org', '@type': type, name: h1, description: desc, url: SITE + url, inLanguage: 'en', isPartOf: site };
     out.push({ dir, html: head({ title, desc, url: SITE + url, ld: [ld, cr.ld], type: type === 'WebPage' ? 'website' : 'article' })
-      + `<main class="prose ${cls}">\n${cr.html}\n<h1>${h1}</h1>\n${lede ? `<p class="lede">${lede}</p>\n` : ''}${body}\n</main>\n` + foot });
+      + `<main class="prose ${cls}" id="main" tabindex="-1">\n${cr.html}\n<h1>${h1}</h1>\n${lede ? `<p class="lede">${lede}</p>\n` : ''}${body}\n</main>\n` + foot });
   }
 
   /* ================= front page ================= */
@@ -47,7 +47,7 @@ module.exports = function ({ SITE, BASE, NAME, CONTACT_EMAIL, PROG, head, foot, 
       { '@type': 'WebSite', '@id': SITE + BASE + '#site', name: NAME, url: SITE + BASE, inLanguage: 'en', publisher: { '@id': org }, description: desc },
       ...SUBJECTS.map(s => ({ '@type': 'Course', name: `${PROG[s.key].sub.label} for ages 8 to 12`, url: SITE + PROG[s.key].sub.labUrl, description: `${s.p} ${n(s.key)} story chapters.`, provider: { '@id': org }, educationalLevel: 'Ages 8 to 12' })),
       { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
-    const home = `<main>
+    const home = `<main id="main" tabindex="-1">
 <header class="hero">
 <div class="say">
 <h1>Story lessons for ages 8 to 12, for learning at home</h1>
@@ -202,7 +202,8 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li>Progress lives in one browser on one device. It does not follow your child to another tablet by itself.</li>
 <li>Use the same device and browser each time. Do not use a private window.</li>
 <li>Clearing the browser’s data for this site clears the progress too.</li>
-<li>Look in “For grown-ups” for <b>“Save a backup file”</b>. Where a lab has it, save a file once a week. You can load that file on another device.</li>
+<li><b>On an iPhone or iPad, or in Safari:</b> Safari can delete what a site has saved if nobody taps on the site for 7 days of browsing. Before a holiday or a long break, save a backup file.</li>
+<li>Look in “For grown-ups” for <b>“Save a backup file”</b>. Save a file once a week. You can load that file on another device.</li>
 <li>The <a href="${BASE}progress/">progress report</a> shows every subject each child has started on this device, how strong each idea is, and what they did this week. It prints on one page per child, for your own records.</li>
 <li>There are <a href="${BASE}tests/">practice tests</a> for every world of every subject: two short paper tests, A and B, each with an answer sheet. Print them or save them as a PDF. Try A before a world and B after it.</li>
 </ul></section>
@@ -267,6 +268,7 @@ ${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map(d => `<tr><th sco
 <li>settings, such as sound on or off</li>
 </ul>
 <p>This is kept in the browser’s own storage. It is not sent to us, and we cannot see it. The <a href="${BASE}progress/">progress report</a> reads it on your device to show it to you. A nickname is better than a full name, because anyone who uses the same browser can see it.</p>
+<p>A browser can clear saved data by itself. Safari can do this if nobody taps on the site for 7 days of browsing. A backup file keeps the progress safe.</p>
 <h2>Backup files</h2>
 <p>If you save a backup file, it is made on your device and kept where you put it. It is never uploaded to us. It holds your child’s nickname and progress, so look after it.</p>
 <h2>Read aloud</h2>

@@ -86,6 +86,7 @@ function head({ title, desc, url, ld, quiz, type, image, css }) {
 ${ld.map(o => `<script type="application/ld+json">${jsonld(o)}</script>`).join('\n')}
 </head>
 <body>
+<a class="skip" href="#main">Skip to the main part</a>
 <div class="wrap">
 <div class="top"><a class="logo" href="${BASE}"><span aria-hidden="true">🦉</span>${NAME}</a>
 <nav aria-label="Main"><a class="all" href="${BASE}#subjects">Subjects</a>${SUBJECT_LINKS('sub')}<a href="${BASE}homeschool/">Homeschool</a><a href="${BASE}plan/">Plan</a><a href="${BASE}tests/">Tests</a></nav></div>
@@ -332,7 +333,7 @@ for (const key of Object.keys(MAP)) {
       ? `${where}. Chapters open one by one, so start at chapter 1 of this world.`
       : `${where}: “${esc(ep.title)}”`;
     const playCard = `<a class="play" href="${sub.labUrl}"><span class="ico">${sub.icon}</span><span><b>Play this as a story</b><small>${tip}</small></span><span class="go">Play →</span></a>`;
-    h += `<main>\n${cr.html}\n<header class="intro">
+    h += `<main id="main" tabindex="-1">\n${cr.html}\n<header class="intro">
 <p class="kicker">${esc(sub.label)}${secLab ? ' · ' + esc(secLab) : ''}</p>
 <h1>${esc(m.h)}</h1>
 ${playCard}
@@ -454,7 +455,7 @@ ${sub.noExam ? '' : '<a class="lv3" href="#exam"><b>🌳 Look ahead</b><small>wh
   const list = { '@context': 'https://schema.org', '@type': 'ItemList', name: `${sub.label} topics`,
     itemListElement: eps.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${BASE}${key}/${sub.chapters[e.id].slug}/`, name: sub.chapters[e.id].h })) };
   let h = head({ title, desc, url: SITE + url, ld: [list, cr.ld], image: key });
-  h += `<main>\n${cr.html}\n<header class="intro">
+  h += `<main id="main" tabindex="-1">\n${cr.html}\n<header class="intro">
 <p class="kicker">${eps.length} topics</p>
 <h1>${esc(sub.label)} topics, explained simply</h1>
 <p class="lede">Each topic is also a story chapter. Read it here, then play it.</p>
