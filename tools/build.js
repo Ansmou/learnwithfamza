@@ -17,7 +17,7 @@ const NAME = 'Learn with Famza', YEAR = 2026;
 const ROOT = path.join(__dirname, '..');
 /* the labs are read from the sibling folders; set LABS_DIR to read a clean copy instead
    (for example the published versions, when the lab folders have unfinished edits) */
-const LAB_DIRS = { physics: 'physics-lab', maths: 'maths-lab', pakistan: 'pakistan-studies-lab', english: 'english-lab', geography: 'geography-lab', coding: 'coding-lab', biology: 'biology-lab', chemistry: 'chemistry-lab' };
+const LAB_DIRS = { physics: 'physics-lab', maths: 'maths-lab', pakistan: 'pakistan-studies-lab', english: 'english-lab', geography: 'geography-lab', coding: 'coding-lab', biology: 'biology-lab', chemistry: 'chemistry-lab', money: 'money-lab', islamiyat: 'islamiyat-lab' };
 const LABS = Object.fromEntries(Object.entries(LAB_DIRS).map(([k, d]) => [k, path.relative(ROOT, path.join(process.env.LABS_DIR || path.join(ROOT, '..'), d))]));
 const MAP = require('./topics.js');
 const EXAM = require('./exam.js');
@@ -57,7 +57,7 @@ function snippet(t, max) {
 const SUBJECT_LINKS = cls => Object.keys(MAP).map(k => `<a${cls ? ` class="${cls}"` : ''} href="${BASE}${k}/">${esc(MAP[k].label)}</a>`).join('');
 
 /* image = a file name in assets/og/ (made by tools/og-cards.js); css = the page's stylesheet in assets/ */
-function head({ title, desc, url, ld, quiz, type, image, css }) {
+function head({ title, desc, url, ld, quiz, type, image, css, noindex }) {
   const img = `${SITE}${BASE}assets/og/${image || 'site'}.png`;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -66,7 +66,7 @@ function head({ title, desc, url, ld, quiz, type, image, css }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#1f4e5f">
 <meta property="og:type" content="${type || 'article'}">
@@ -483,13 +483,13 @@ const sitePages = require('./site-pages.js')({ SITE, BASE, NAME, CONTACT_EMAIL, 
 for (const pg of sitePages) {
   fs.mkdirSync(path.join(ROOT, pg.dir), { recursive: true });
   fs.writeFileSync(path.join(ROOT, pg.dir, 'index.html'), pg.html);
-  if (pg.dir) pages.push(BASE + pg.dir + '/');
+  if (pg.dir && !pg.noindex) pages.push(BASE + pg.dir + '/');   /* a draft page stays out of the sitemap */
 }
 
 /* every subject the progress page can show. All of them have topic pages here now, so each chapter links to its page. A subject
    that is not in topics.js would still be listed: its chapters come straight from the lab folder and link nowhere.
    pre = where the lab keeps its saves (never change these). Where the lab has a pack.js, the build checks pre against it. */
-const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding'], ['biology', 'bioLab_', 'Biology'], ['chemistry', 'chemLab_', 'Chemistry']].map(([key, pre, label]) => {
+const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding'], ['biology', 'bioLab_', 'Biology'], ['chemistry', 'chemLab_', 'Chemistry'], ['money', 'moneyLab_', 'Money'], ['islamiyat', 'islamiyatLab_', 'Islamiyat']].map(([key, pre, label]) => {
   const hub = PROG[key];
   const packFile = path.join(ROOT, LABS[key], 'js', 'pack.js');
   let eps, worlds, pack = null;

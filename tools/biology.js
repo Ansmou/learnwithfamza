@@ -1,6 +1,6 @@
 /* Biology: search-friendly names and addresses for its chapters. Same shape as tools/coding.js.
    Data: biology-notes/HUB-DATA.md. noExam = no "Look ahead" level: these chapters are a first look, foundation coverage only.
-   Only World 1 (6 chapters) is written so far. When a new world is ready, add its chapters below: the addresses planned for them
+   Worlds 1 and 2 (11 chapters) are written so far. When a new world is ready, add its chapters below: the addresses planned for them
    are in HUB-DATA.md. All four world names are listed because a world's number on the page is its place in this list.
    Syllabus names and codes are the subject-level ones only (Cambridge IGCSE Biology 0610, O Level Biology 5090).
    The per-chapter topic numbers in HUB-DATA.md are not printed: nobody has checked them against the syllabus. */
@@ -12,7 +12,7 @@ module.exports = {
   start: 'w1-alive',       /* the chapter a new learner begins with */
   worldStarts: true,       /* chapters open one by one inside a world, so the list marks each world's first chapter */
   align: ['Cambridge IGCSE Biology (0610)', 'Cambridge O Level Biology (5090)'],
-  intro: 'A first look at living things: what counts as alive, what everything living is built from, and how plants feed and drink. This is the first world of the story, with six chapters.',
+  intro: 'A first look at living things: what counts as alive, what everything living is built from, how plants feed and drink, animal groups, life cycles, flowers, seeds and genes. These are the first two worlds of the story, with eleven chapters.',
   fits: 'These ideas come up again in Cambridge IGCSE Biology 0610 and O Level Biology 5090. This chapter is a first look at the ideas, written for children aged 8 and up. It is foundation coverage only, not exam coverage.',
   worlds: { w1: 'The Green Glasshouse', w2: 'Wings and Seeds', w3: 'The Amazing Body', w4: 'The Web of Life' },
   /* each world is one theme here (not an official syllabus heading) */
@@ -24,6 +24,11 @@ module.exports = {
     'w1-cells': { slug: 'cells-tissues-organs-microscope', h: 'Cells, Tissues and Organs' },
     'w1-leaf': { slug: 'photosynthesis-how-plants-make-food', h: 'Photosynthesis: How Plants Make Food' },
     'w1-roots': { slug: 'water-transport-in-plants-roots-xylem', h: 'How Water Travels Up a Plant' },
-    'w1-squeeze': { slug: 'diffusion-and-osmosis-for-kids', h: 'Diffusion and Osmosis' }
+    'w1-squeeze': { slug: 'diffusion-and-osmosis-for-kids', h: 'Diffusion and Osmosis' },
+    'w2-backbone': { slug: 'vertebrates-and-invertebrates', h: 'Vertebrates and Invertebrates: Animal Groups' },
+    'w2-wings': { slug: 'animal-life-cycles-bees-frogs', h: 'Life Cycles of Bees, Butterflies and Frogs' },
+    'w2-flowers': { slug: 'pollination-bees-flowers-and-fruit', h: 'Pollination: How Bees and Wind Carry Pollen' },
+    'w2-sprouts': { slug: 'germination-seeds-and-cuttings', h: 'Germination: What Seeds Need to Sprout' },
+    'w2-family': { slug: 'variation-and-inheritance-first-look', h: 'Variation and Genes: Same Family, Not the Same' }
   }
 };

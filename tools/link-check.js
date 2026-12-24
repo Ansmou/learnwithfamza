@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { SITE, BASE } = require('./site-url.js');
 const ROOT = path.join(__dirname, '..');
-const LABS = new Set(Object.values(require('./topics.js')).map(s => s.labUrl));
+const LABS = new Set([...Object.values(require('./topics.js')).map(s => s.labUrl), '/islamiyat-lab/']);   /* Islamiyat is a draft: an app and one page, no topic pages */
 const skip = new Set(['.git', '.preview', '.claude', 'node_modules', 'tools']);
 const files = new Map();   /* address -> file */
 (function walk(dir) {

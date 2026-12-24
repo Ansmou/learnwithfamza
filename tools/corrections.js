@@ -12,7 +12,11 @@ const FIX = {
     ["The ice bird sits in a warm room","An ice cube sits in a warm room"],
     ["Look at the cold window. Water from the tray is sitting there, so it never stopped existing.","Water that dries up does not stop existing. It is in the air as a gas, and some of it can turn back into drops on a cold window."],
     ["Tilt the tumbler and see: the same walls are still there, yet water gets in. It was the air that kept it out.","Push an upside-down tumbler straight into water and the inside stays dry. Tilt it and water gets in, though the walls are the same. It was the air that kept the water out."],
-    ["Watch the bowls as the box warms. Ice goes runny first, while chocolate and candle wax are still solid.","Warm some ice, chocolate and candle wax slowly together. Ice goes runny first, while the chocolate and the wax are still solid."]]
+    ["Watch the bowls as the box warms. Ice goes runny first, while chocolate and candle wax are still solid.","Warm some ice, chocolate and candle wax slowly together. Ice goes runny first, while the chocolate and the wax are still solid."],
+    ["Look at the balance. The number went up with the spoon, and stirring did not bring it down.","Weigh it and see. 100 g of water and 5 g of sugar weigh 105 g, before and after stirring."],
+    ["Race a lump against crushed sugar. In the pretend race, big grains took 60 s and crushed took 40 s.","Race a lump against crushed sugar. The crushed sugar dissolves first, because more of it touches the water at once."],
+    ["Both sugar cups ended with 5 g dissolved. The quick one just finished first.","Put 5 g of sugar in each of two cups and stir one. Both end with 5 g dissolved. The stirred one just finishes first."],
+    ["How many dyes did the label ink show on its paper strip?","Water climbs a paper strip through a dot of black ink. It leaves a blue, a pink and a yellow band. How many dyes does the ink show?"]]
 };
 module.exports = function fixText(key, data) {
   const list = FIX[key] || [];
