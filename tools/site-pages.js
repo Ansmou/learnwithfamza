@@ -11,10 +11,10 @@ module.exports = function ({ SITE, BASE, NAME, CONTACT_EMAIL, PROG, head, foot, 
   const n8 = key => PROG[key].eps.filter(e => e.age === '8+').length;
 
   /* one plain page: breadcrumb, heading, body */
-  function page({ dir, title, desc, crumb, h1, lede, body, type = 'WebPage', cls = '' }) {
+  function page({ dir, title, desc, crumb, h1, lede, body, type = 'WebPage', cls = '', noindex = false }) {
     const url = `${BASE}${dir}/`, cr = crumbs([{ name: 'Home', href: BASE }, { name: crumb, href: url }]);
     const ld = { '@context': 'https://schema.org', '@type': type, name: h1, description: desc, url: SITE + url, inLanguage: 'en', isPartOf: site };
-    out.push({ dir, html: head({ title, desc, url: SITE + url, ld: [ld, cr.ld], type: type === 'WebPage' ? 'website' : 'article' })
+    out.push({ dir, noindex, html: head({ title, desc, url: SITE + url, ld: [ld, cr.ld], type: type === 'WebPage' ? 'website' : 'article', noindex })
       + `<main class="prose ${cls}" id="main" tabindex="-1">\n${cr.html}\n<h1>${h1}</h1>\n${lede ? `<p class="lede">${lede}</p>\n` : ''}${body}\n</main>\n` + foot });
   }
 
@@ -23,27 +23,28 @@ module.exports = function ({ SITE, BASE, NAME, CONTACT_EMAIL, PROG, head, foot, 
     { key: 'physics', g: 'physics-lab', bg: '#dbe7ff', tag: `${n('physics')} chapters`, p: 'Forces, heat, light, electricity, atoms and space, from a rooftop workshop.' },
     { key: 'maths', g: 'maths-lab', bg: '#e2f0d0', tag: `${n('maths')} chapters`, p: 'From place value to first algebra, in a harbour that needs fixing.' },
     { key: 'pakistan', g: 'pakistan-studies-lab', bg: '#fde4d0', tag: `${n('pakistan')} chapters, history first`, p: 'The Indus cities, the Mughals and 14 August 1947, then the land and its people.' },
-    /* the five newer subjects: a first look at each, not tried at home yet, so the cards make no claim about that */
+    /* the newer subjects: a first look at each, not tried at home yet, so the cards make no claim about that */
     { key: 'english', g: 'english-lab', bg: '#f3e0f5', tag: `New · ${n('english')} chapters`, p: 'Naming words, full stops, reading for clues and writing a paragraph, from a hill-town post office.' },
     { key: 'geography', g: 'geography-lab', bg: '#d3efe9', tag: `New · ${n('geography')} chapters`, p: 'Maps, weather, rivers and the whole planet, from an old railway junction.' },
     { key: 'coding', g: 'coding-lab', bg: '#fff0c2', tag: `New · ${n('coding')} chapters`, p: 'Clear steps, loops, data and staying safe online, with a robot who does exactly what it is told.' },
-    { key: 'biology', g: 'biology-lab', bg: '#ddf0e0', tag: `New · first ${n('biology')} chapters`, p: 'What is alive, tiny cells, and how plants feed and drink, from a glasshouse with a drooping jasmine.' },
-    { key: 'chemistry', g: 'chemistry-lab', bg: '#fbdfe9', tag: `New · first ${n('chemistry')} chapters`, p: 'What things are made of, and solids, liquids and gases, from a sherbet shop where a clear little bird has vanished.' }
+    { key: 'biology', g: 'biology-lab', bg: '#ddf0e0', tag: `New · first ${n('biology')} chapters`, p: 'What is alive, tiny cells, thirsty plants, busy bees and sprouting seeds, from a glasshouse in a hillside garden.' },
+    { key: 'chemistry', g: 'chemistry-lab', bg: '#fbdfe9', tag: `New · first ${n('chemistry')} chapters`, p: 'What things are made of, solids, liquids and gases, and how to un-mix a mixture, from a sherbet shop in an old lane.' },
+    { key: 'money', g: 'money-lab', bg: '#ffe3c2', tag: `New · first ${n('money')} chapters`, p: 'Swapping, choosing, planning and saving, from winter stalls where a number on a painted swing keeps shrinking.' }
   ];
   const FAQ = [
     ['What ages is it for?', 'Ages 8 to 12. Each chapter shows the age it suits: 8+ or 10+. Younger children can join in with a grown-up.'],
     ['Do we have to be homeschooling?', 'No. It is planned for learning at home, and that includes evenings and weekends for children who go to school.'],
     ['Will it prepare my child for exams?', 'No. It is not exam preparation. It builds the big ideas children meet later at IGCSE and O Level. Closer to exams, use the official syllabus, a textbook and past papers.'],
-    ['Which syllabuses do the ideas lead to?', 'Physics: IGCSE 0625 and O Level 5054. Maths: IGCSE 0580 and O Level 4024. Pakistan Studies: IGCSE 0448 and O Level 2059. English: O Level English Language 1123 and IGCSE 0500. Geography: IGCSE 0460 and O Level 2217. Coding: IGCSE Computer Science 0478 and O Level 2210. Biology: IGCSE 0610 and O Level 5090. Chemistry: IGCSE 0620 and O Level 5070. We also borrow ideas from what children of this age learn in other countries.'],
+    ['Which syllabuses do the ideas lead to?', 'Physics: IGCSE 0625 and O Level 5054. Maths: IGCSE 0580 and O Level 4024. Pakistan Studies: IGCSE 0448 and O Level 2059. English: O Level English Language 1123 and IGCSE 0500. Geography: IGCSE 0460 and O Level 2217. Coding: IGCSE Computer Science 0478 and O Level 2210. Biology: IGCSE 0610 and O Level 5090. Chemistry: IGCSE 0620 and O Level 5070. Money: some ideas from IGCSE Economics 0455. We also borrow ideas from what children of this age learn in other countries.'],
     ['Do I need an account?', 'No. There are no accounts and no adverts. Progress is saved in the browser your child plays in.'],
     ['Who writes the lessons? Is it AI?', 'One parent, with AI. AI writes a first draft, the parent checks it, and an automatic checker looks for common slips. No outside teacher has reviewed the lessons yet. If you spot a mistake, please tell us.']
   ];
   {
     const title = `${NAME}: Story Lessons for Ages 8 to 12 at Home`;
-    const desc = 'Story lessons in Physics, Chemistry, Biology, Maths, English, Geography, Coding and Pakistan Studies for ages 8 to 12. Guess first, then play. No accounts.';
+    const desc = 'Story lessons in science, maths, English, geography, coding, money and Pakistan Studies for ages 8 to 12. Guess first, then play. No accounts.';
     const org = SITE + BASE + '#org';
     const ld = { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'Organization', '@id': org, name: NAME, url: SITE + BASE, description: 'Story lessons in science, maths, English, geography, coding and history for ages 8 to 12, for learning at home.' },
+      { '@type': 'Organization', '@id': org, name: NAME, url: SITE + BASE, description: 'Story lessons in science, maths, English, geography, coding, money and history for ages 8 to 12, for learning at home.' },
       { '@type': 'WebSite', '@id': SITE + BASE + '#site', name: NAME, url: SITE + BASE, inLanguage: 'en', publisher: { '@id': org }, description: desc },
       ...SUBJECTS.map(s => ({ '@type': 'Course', name: `${PROG[s.key].sub.label} for ages 8 to 12`, url: SITE + PROG[s.key].sub.labUrl, description: `${s.p} ${n(s.key)} story chapters.`, provider: { '@id': org }, educationalLevel: 'Ages 8 to 12' })),
       { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
@@ -72,6 +73,12 @@ ${SUBJECTS.map(s => { const { sub } = PROG[s.key], st = start(s.key); return `<d
 <p class="start">Start with <a href="${st.href}">${esc(st.title)}</a></p>
 <div class="foot"><span class="badge" hidden></span><a class="go" href="${sub.labUrl}" aria-label="Play ${esc(sub.label)}">Play</a></div>
 </div>`; }).join('\n')}
+<div class="card lab" data-g="islamiyat-lab">
+<div class="ico" style="background:#e3efdd" aria-hidden="true">🌿</div><h3>Islamiyat</h3><div class="tag">Early draft · first 6 chapters</div>
+<p>The five pillars, told through a family story in a Pakistani lane. No scholar has read it yet, so a grown-up should read it first.</p>
+<p class="start"><a href="${BASE}islamiyat/">Read this first</a></p>
+<div class="foot"><span class="badge" hidden></span><a class="go" href="/islamiyat-lab/" aria-label="Play Islamiyat">Play</a></div>
+</div>
 </div>
 <p class="topicsline">Prefer to read first? ${SUBJECTS.map(s => `<a href="${BASE}${s.key}/">${n(s.key)} ${esc(PROG[s.key].sub.label)} topics</a>`).join(', ')}.</p>
 <p class="fine">The lessons build the big ideas children meet later at IGCSE and O Level. They are not exam preparation.</p>
@@ -163,8 +170,38 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 
 <p class="pbtns"><a class="pbtn" href="${BASE}#subjects">Pick a subject</a></p>` });
 
+  /* ================= Islamiyat: a draft. Its page and its app are kept out of search engines until a scholar has read every line.
+     No religious text is quoted here on purpose, there are no topic pages and no printed tests, and nothing may say a scholar has read it unless one really has ================= */
+  page({ dir: 'islamiyat', crumb: 'Islamiyat', noindex: true, title: 'Islamiyat for Ages 8 to 12: An Early Draft',
+    desc: 'An early draft of a gentle first look at the five pillars for ages 8 to 12, told through a family story. No scholar has read it yet.',
+    h1: 'Islamiyat: an early draft', lede: 'A gentle first look at the five pillars for children of about 8 to 12, told through a family story.',
+    body: `<h2>Please read this first</h2>
+<p><b>No scholar has read it yet.</b> It was written with the help of AI tools and checked only by AI readers. Please read a chapter yourself before your child does, and take any question to a scholar you trust.</p>
+<p><a class="pbtn" href="/islamiyat-lab/">Open the draft</a></p>
+
+<h2>The story</h2>
+<p>Every evening somebody leaves a covered dish at a neighbour’s gate. Mehreen, Shayan and little Hina want to know who. Their grandmother knows, but she has given her word.</p>
+<ol>
+<li><b>What Holds It Up?</b> What a pillar is, and what the five pillars are.</li>
+<li><b>A Word Is Kept.</b> Keeping a promise, and the declaration of faith.</li>
+<li><b>The Shadow in the Courtyard.</b> The parts of the day, and the times of salah.</li>
+<li><b>A Portion for Someone.</b> Sharing by need, and zakah.</li>
+<li><b>Lanterns in the Lane.</b> Patience, and fasting in Ramadan.</li>
+<li><b>One Small Bag.</b> Getting ready for a long journey, and Hajj.</li>
+</ol>
+
+<h2>What it does, and what it leaves out</h2>
+<ul>
+<li>It explains meanings in simple words. The text of the Holy Qur’an is not shown, and neither is a translation.</li>
+<li>It says what each pillar is, not how to perform it. It gives no religious rulings.</li>
+<li>Muslims of different schools do some things a little differently, and some teach these basics in a different list. Please teach your child the way of your own family.</li>
+<li>There are no pictures of any sacred person and no pictures of anyone praying.</li>
+<li>The topics follow the outline of the Cambridge O Level Islamiyat syllabus (2058). We are not connected with Cambridge or with any government, textbook or ulama board, and none of them has approved it.</li>
+</ul>
+<p>There are no printed tests for this subject.</p>` });
+
   /* ================= homeschool ================= */
-  const st = { p: start('physics'), m: start('maths'), k: start('pakistan'), e: start('english'), g: start('geography'), c: start('coding'), b: start('biology'), h: start('chemistry') };
+  const st = { p: start('physics'), m: start('maths'), k: start('pakistan'), e: start('english'), g: start('geography'), c: start('coding'), b: start('biology'), h: start('chemistry'), y: start('money') };
   page({ dir: 'homeschool', crumb: 'Homeschool', cls: 'hs', title: `Homeschool Lessons, Ages 8 to 12 | ${NAME}`,
     desc: 'How to use our story lessons at home with ages 8 to 12: a simple weekly rhythm, where to start, what the grown-up does, and a record sheet to print.',
     h1: 'How a week at home can look',
@@ -185,7 +222,8 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <tr><th scope="row">Age 10 to 12</th><td>Physics: <a href="${st.p.href}">${esc(st.p.title)}</a><br>and Maths: <a href="${st.m.href}">${esc(st.m.title)}</a></td><td>Start Maths at the beginning even if it looks easy. Early chapters go quickly, and later ones build on them.</td></tr>
 <tr><th scope="row">Reading is hard work</th><td>Any chapter marked 8+, read aloud together</td><td>Take turns being the characters. The puzzles work just as well out loud.</td></tr>
 </tbody></table>
-<p>English, Geography, Coding, Biology and Chemistry are the newest subjects. Each begins at its first chapter: English with <a href="${st.e.href}">${esc(st.e.title)}</a>, Geography with <a href="${st.g.href}">${esc(st.g.title)}</a> and Coding with <a href="${st.c.href}">${esc(st.c.title)}</a>. Most of their chapters are marked 8+: ${n8('english')} of ${n('english')} in English, ${n8('geography')} of ${n('geography')} in Geography and ${n8('coding')} of ${n('coding')} in Coding. Biology has its first world so far: ${n('biology')} chapters, ${n8('biology')} of them marked 8+, starting with <a href="${st.b.href}">${esc(st.b.title)}</a> Chemistry has its first world too: ${n('chemistry')} chapters, ${n8('chemistry') === n('chemistry') ? 'all' : n8('chemistry') + ' of them'} marked 8+, starting with <a href="${st.h.href}">${esc(st.h.title)}</a></p>
+<p>English, Geography, Coding, Biology, Chemistry and Money are the newest subjects. Each begins at its first chapter: English with <a href="${st.e.href}">${esc(st.e.title)}</a>, Geography with <a href="${st.g.href}">${esc(st.g.title)}</a> and Coding with <a href="${st.c.href}">${esc(st.c.title)}</a>. Most of their chapters are marked 8+: ${n8('english')} of ${n('english')} in English, ${n8('geography')} of ${n('geography')} in Geography and ${n8('coding')} of ${n('coding')} in Coding. Biology has its first two worlds so far: ${n('biology')} chapters, ${n8('biology')} of them marked 8+, starting with <a href="${st.b.href}">${esc(st.b.title)}</a> Chemistry has two worlds as well: ${n('chemistry')} chapters, ${n8('chemistry')} of them marked 8+, starting with <a href="${st.h.href}">${esc(st.h.title)}</a> Money has its first world: ${n('money')} chapters, ${n8('money')} of them marked 8+, starting with <a href="${st.y.href}">${esc(st.y.title)}</a>.</p>
+<p>There is also an early draft of <a href="${BASE}islamiyat/">Islamiyat</a>. No scholar has read it yet, so please read its page before your child plays.</p>
 <p>In Physics every chapter is open from the first day. In the other subjects the first chapter of every world is open, and the rest of a world opens one by one.</p></section>
 
 <section aria-labelledby="adult-h"><h2 id="adult-h">What the grown-up does</h2>
@@ -205,12 +243,12 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li><b>On an iPhone or iPad, or in Safari:</b> Safari can delete what a site has saved if nobody taps on the site for 7 days of browsing. Before a holiday or a long break, save a backup file.</li>
 <li>Look in “For grown-ups” for <b>“Save a backup file”</b>. Save a file once a week. You can load that file on another device.</li>
 <li>The <a href="${BASE}progress/">progress report</a> shows every subject each child has started on this device, how strong each idea is, and what they did this week. It prints on one page per child, for your own records.</li>
-<li>There are <a href="${BASE}tests/">practice tests</a> for every world of every subject: two short paper tests, A and B, each with an answer sheet. Print them or save them as a PDF. Try A before a world and B after it.</li>
+<li>There are <a href="${BASE}tests/">practice tests</a> for every world of every subject except Islamiyat: two short paper tests, A and B, each with an answer sheet. Print them or save them as a PDF. Try A before a world and B after it.</li>
 </ul></section>
 
 <section aria-labelledby="limits-h"><h2 id="limits-h">What this is not</h2>
 <ul>
-<li>It is not a full curriculum. There are eight subjects so far, and no handwriting practice. In English, writing is done on paper and a grown-up checks it.</li>
+<li>It is not a full curriculum. There are nine subjects so far and an early draft of a tenth, and no handwriting practice. In English, writing is done on paper and a grown-up checks it.</li>
 <li>It is not exam preparation. It builds the big ideas children meet later at IGCSE and O Level.</li>
 <li>No outside teacher has reviewed the lessons, and we have run no studies. See <a href="${BASE}about/">how a lesson is made</a>.</li>
 <li>Rules for home education differ from place to place. Check what records your area asks for.</li>

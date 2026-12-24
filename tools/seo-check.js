@@ -65,7 +65,7 @@ for (const file of pages) {
   const rel = url.slice(BASE.length), lesson = SUBJECT.test(rel);
   const word = html.match(/free forever|forever free|always free|free for every|premium|subscription|subscribe|coming soon/i)
     || (!lesson && html.match(/\bforever\b/i))
-    || (!lesson && !/^(plan|tests)\//.test(rel) && html.match(/\bpric(e|es|ing)\b/i));   /* practice tests print the lessons' own questions */
+    || (!lesson && !/^(plan|tests|progress)\//.test(rel) && html.match(/\bpric(e|es|ing)\b/i));   /* practice tests print the lessons' own questions */
   if (word) bad(`says "${word[0]}"`);
   /* mistakes that were corrected in December 2026 and must not come back */
   for (const [re, why] of [[/some people were hurt/i, 'Partition'], [/\b258\b[^<]{0,40}(years|Hundreds)|had 258/i, 'years of British rule'], [/made of four provinces/i, 'the parts of Pakistan'],
@@ -82,7 +82,7 @@ for (const [d, list] of descs) if (list.length > 1) problems.push(`duplicate des
 /* sitemap */
 const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const inMap = new Set([...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
-for (const file of pages) { const u = SITE + urlOf(file); if (!inMap.has(u)) problems.push(`sitemap.xml is missing ${u}`); }
+for (const file of pages) { const u = SITE + urlOf(file); if (/name="robots" content="noindex/.test(fs.readFileSync(file, 'utf8'))) { if (inMap.has(u)) problems.push(`sitemap.xml lists the draft page ${u}`); } else if (!inMap.has(u)) problems.push(`sitemap.xml is missing ${u}`); }
 const labs = new Set(Object.values(require('./topics.js')).map(x => SITE + x.labUrl));
 for (const u of inMap) if (u.startsWith(SITE + BASE) && !labs.has(u) && !pages.some(f => SITE + urlOf(f) === u)) problems.push(`sitemap.xml lists ${u} but no such page exists`);
 

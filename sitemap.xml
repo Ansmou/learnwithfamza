@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ansmou.github.io/learnwithfamza/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/money/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/coding/</loc></url>
@@ -212,12 +213,30 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/photosynthesis-how-plants-make-food/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/water-transport-in-plants-roots-xylem/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/diffusion-and-osmosis-for-kids/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/vertebrates-and-invertebrates/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/animal-life-cycles-bees-frogs/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/pollination-bees-flowers-and-fruit/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/germination-seeds-and-cuttings/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/variation-and-inheritance-first-look/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/objects-and-materials/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/properties-of-materials/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/solids-liquids-and-gases/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/air-takes-up-space-gases/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/melting-freezing-and-melting-points/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/evaporation-and-condensation/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/dissolving-sugar-and-salt-in-water/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/mixtures-and-pure-substances/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/what-makes-sugar-dissolve-faster/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/saturated-solutions-how-much-dissolves/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/sieving-and-filtering-mixtures/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/getting-salt-back-crystals-distillation/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/paper-chromatography-black-ink/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/money/swapping-and-money/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/money/needs-and-wants/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/money/prices-costs-and-profit/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/money/comparing-prices-fairly/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/money/making-a-money-plan/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/money/saving-for-a-goal/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/story/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/homeschool/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/about/</loc></url>
@@ -296,10 +315,17 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/coding/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-green-glasshouse-a/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-green-glasshouse-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/wings-and-seeds-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/wings-and-seeds-b/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/chemistry/what-things-are-a/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/chemistry/what-things-are-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/chemistry/mix-and-unmix-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/chemistry/mix-and-unmix-b/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/chemistry/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/money/the-sunday-stalls-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/money/the-sunday-stalls-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/money/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/</loc></url>
   <url><loc>https://ansmou.github.io/physics-lab/</loc></url>
   <url><loc>https://ansmou.github.io/maths-lab/</loc></url>
@@ -309,4 +335,5 @@
   <url><loc>https://ansmou.github.io/coding-lab/</loc></url>
   <url><loc>https://ansmou.github.io/biology-lab/</loc></url>
   <url><loc>https://ansmou.github.io/chemistry-lab/</loc></url>
+  <url><loc>https://ansmou.github.io/money-lab/</loc></url>
 </urlset>
