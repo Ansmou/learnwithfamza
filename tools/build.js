@@ -481,6 +481,7 @@ ${sub.intro ? `<p class="hint">${esc(sub.intro)}</p>\n` : ''}<a class="play" hre
 
 /* the front page, the story and the information pages */
 const sitePages = require('./site-pages.js')({ SITE, BASE, NAME, CONTACT_EMAIL, PROG, head, foot, crumbs, esc });
+sitePages.push(...require('./twelve-weeks.js')({ SITE, BASE, DATA, PROG, head, foot, crumbs, esc }));   /* plan/twelve-weeks/ */
 for (const pg of sitePages) {
   fs.mkdirSync(path.join(ROOT, pg.dir), { recursive: true });
   fs.writeFileSync(path.join(ROOT, pg.dir, 'index.html'), pg.html);
