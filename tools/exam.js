@@ -3,7 +3,8 @@
          and "(Extended)" marks the harder Extended-tier points).
    f: formulas as [what it works out, in words, in symbols, units].
    ex: a worked example {q, steps, a}.
-   Physics follows Cambridge IGCSE Physics 0625 (Core, plus Extended where marked); Maths follows IGCSE Mathematics 0580 Core. */
+   Physics follows Cambridge IGCSE Physics 0625 (Core, plus Extended where marked); Maths follows IGCSE Mathematics 0580 Core.
+   Checked on 25 December 2026 against 0625 for 2026 to 2028 (version 2), 0580 for 2025 to 2027 (version 3) and 0580 for 2028 to 2030 (version 2). */
 module.exports = {
   /* ---------------- Physics: Motion, forces and energy ---------------- */
   'speed-race': {
@@ -44,7 +45,7 @@ module.exports = {
   'mass-weight': {
     need: ['Mass is the amount of matter in an object, measured in kilograms (kg). It is the same everywhere.',
       'Weight is the gravitational force on an object, measured in newtons (N). It changes from planet to planet.',
-      'Gravitational field strength g is the force per kilogram: about 9.8 N/kg on Earth (often rounded to 10 N/kg).',
+      'Gravitational field strength g is the force per kilogram: about 9.8 N/kg on Earth (use 9.8 unless the question gives another value).',
       'Weights (and so masses) can be compared using a balance; weight is measured with a newton meter.'],
     f: [['Weight', 'weight = mass × gravitational field strength', 'W = m × g', 'N']],
     ex: { q: 'A bag has a mass of 5 kg. What is its weight on Earth (g = 9.8 N/kg) and on the Moon (g = 1.6 N/kg)?', steps: ['Earth: W = 5 × 9.8 = 49 N.', 'Moon: W = 5 × 1.6 = 8 N.', 'The mass stays 5 kg in both places.'], a: '49 N on Earth, 8 N on the Moon' }
@@ -100,17 +101,18 @@ module.exports = {
       'NEW: A gas exerts pressure because its particles hit the walls; heating a gas in a closed container raises its pressure.',
       'NEW: Specific heat capacity is the energy needed to raise the temperature of 1 kg of a substance by 1 °C, c = ΔE ÷ (mΔθ) (Extended).'],
     f: [['Specific heat capacity (Extended)', 'energy = mass × specific heat capacity × temperature change', 'ΔE = m c Δθ', 'J']],
-    ex: { q: 'How much energy heats 2 kg of water by 10 °C? (c for water = 4200 J/kg °C) (Extended)', steps: ['ΔE = m × c × Δθ = 2 × 4200 × 10'], a: '84 000 J' }
+    ex: { q: 'How much energy heats 2 kg of water by 10 °C? (c for water = 4200 J/(kg °C)) (Extended)', steps: ['ΔE = m × c × Δθ = 2 × 4200 × 10'], a: '84 000 J' }
   },
   'hot-expand': {
-    need: ['Solids, liquids and gases expand when heated and contract when cooled. Gases expand the most, solids the least.',
-      'The particles move more and take up more space; the particles themselves do not get bigger.',
+    need: ['Solids, liquids and gases expand when heated and contract when cooled.',
+      'For the same rise in temperature, gases expand the most and solids the least (Extended).',
+      'When heated, the particles move more and take up more space; the particles themselves do not get bigger (Extended).',
       'Expansion matters in everyday life: gaps in railway tracks and bridges, power lines sagging in summer, liquid-in-glass thermometers.'],
     f: [],
     ex: null
   },
   'hot-conduct': {
-    need: ['Conduction is the transfer of thermal energy through a solid, from hotter to colder.',
+    need: ['Conduction is the transfer of thermal energy through a material, from hotter to colder, while the material itself stays in place. It matters most in solids.',
       'Vibrating particles pass the energy on from one to the next (Extended).',
       'Metals are good thermal conductors (free electrons also carry energy, Extended). Plastic, wood, glass and air are poor conductors: insulators.',
       'Describe an experiment comparing conductors, for example rods of different materials with wax or pins along them.'],
@@ -152,7 +154,7 @@ module.exports = {
   'light-bend': {
     need: ['Refraction is the change of direction when light passes from one medium into another, because its speed changes.',
       'Entering a slower (denser) medium such as glass or water, light bends towards the normal; leaving it, light bends away. Light along the normal does not bend.',
-      'NEW: Total internal reflection happens inside glass or water when the angle of incidence is bigger than the critical angle. It is used in optical fibres.',
+      'NEW: Total internal reflection happens inside glass or water, at the boundary with air, when the angle of incidence is bigger than the critical angle (optical fibres use it to carry signals, Extended).',
       'NEW: A thin converging lens brings parallel rays to a principal focus; know focal length and how to draw ray diagrams.',
       'Refractive index n = sin i ÷ sin r, and n = 1 ÷ sin c (Extended).'],
     f: [['Refractive index (Extended)', 'refractive index = sin(angle of incidence) ÷ sin(angle of refraction)', 'n = sin i ÷ sin r', 'no unit'], ['Critical angle (Extended)', 'refractive index = 1 ÷ sin(critical angle)', 'n = 1 ÷ sin c', 'no unit']],
@@ -208,7 +210,7 @@ module.exports = {
     need: ['A magnet has a north pole and a south pole. Like poles repel; unlike poles attract.',
       'Magnetic materials include iron, steel, nickel and cobalt. A magnet can induce magnetism in them.',
       'Soft iron makes a temporary magnet; steel makes a permanent magnet.',
-      'Magnetic field lines go from north to south. Plot them with a compass (the lines are closest where the field is strongest, Extended).'],
+      'Outside a magnet, the field lines go from north to south. Plot them with a compass (the lines are closest where the field is strongest, Extended).'],
     f: [],
     ex: null
   },
@@ -255,7 +257,7 @@ module.exports = {
   },
   'elec-ac': {
     need: ['Direct current (d.c.) flows one way only, like the current from a cell. Alternating current (a.c.) keeps reversing direction.',
-      'A voltage-time graph of a.c. is a wave; of d.c. it is a flat line.',
+      'A voltage-time graph of a.c. is a wave; for a steady d.c. supply it is a flat line (Extended).',
       'Mains electricity is a.c. (Good to know, not in the syllabus: in Pakistan and the UK it is about 230 V at 50 Hz.)',
       'A faster-turning generator gives a bigger voltage (and a higher frequency, Extended).'],
     f: [],
@@ -313,7 +315,7 @@ module.exports = {
       'A Geiger-Müller tube and counter detects radiation. The count rate is in counts per second or per minute.',
       'Radioactive decay is random: you cannot say when one nucleus will decay. Average the count over a long time.',
       'Subtract the background count rate to find the corrected count rate from a source (Extended).'],
-    f: [['Corrected count rate (Extended)', 'corrected count rate = measured count rate − background count rate', '', 'counts/s']],
+    f: [['Corrected count rate (Extended)', 'corrected count rate = measured count rate − background count rate', '', 'counts/s or counts/min']],
     ex: { q: 'A counter reads 75 counts per minute near a source. The background is 15 counts per minute. What is the corrected count rate? (Extended)', steps: ['75 − 15'], a: '60 counts per minute' }
   },
   'atom-rays': {
@@ -333,7 +335,8 @@ module.exports = {
   },
   'atom-safety': {
     need: ['Ionising radiation can damage cells and DNA and can cause cancer.',
-      'Keep exposure low: spend less time near a source, stay further away, and use shielding; handle sources with tongs and store them in lead boxes.',
+      'Move radioactive sources with tongs, keep them away from people, and store them in lead-lined boxes.',
+      'Keep exposure low: spend less time near a source, stay further away, and use shielding (Extended).',
       'Uses: sterilising equipment and food, and medical treatment (gamma). Smoke alarms (alpha) and thickness monitoring (beta), and why each source is chosen, are Extended.'],
     f: [],
     ex: null
