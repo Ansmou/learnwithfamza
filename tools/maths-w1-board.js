@@ -2,7 +2,7 @@
 module.exports = {
   'num-place': { cam: ['Builds toward C1.1: reading and writing whole numbers in figures and in words', 'Builds toward C1.5: ordering numbers by size'],
     ol: 'Number: place value and ordering', edx: 'Place value and ordering numbers',
-    ks: 'England KS2 Years 2 to 4: the place value of each digit in two-, three- and four-digit numbers, reading, writing and ordering them, and rounding to the nearest 10, 100 or 1000.' },
+    ks: 'England KS1 and KS2 Years 2 to 4: the place value of each digit in two-, three- and four-digit numbers, reading, writing and ordering them, and rounding to the nearest 10, 100 or 1000.' },
   'num-primes': { cam: ['Covers C1.1: factors, prime numbers and common factors', 'Covers C1.1: writing a number as a product of its prime factors'],
     ol: 'Number: factors, multiples and primes', edx: 'Factors, multiples and primes',
     ks: 'England KS2 Years 5 to 6: factor pairs, common factors and prime numbers up to 100, while writing a number as a product of prime factors comes in KS3.' },

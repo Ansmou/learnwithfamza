@@ -50,34 +50,54 @@
   "bytes": 132566
  },
  "business/the-boathouse-workshop-a": {
-  "v": "2c4b7c5cd02a",
+  "v": "0cf84bbe4a20",
   "pages": 4,
-  "bytes": 141722
+  "bytes": 142372
  },
  "business/the-boathouse-workshop-b": {
-  "v": "7ea05483dd59",
+  "v": "fa57522fe447",
   "pages": 3,
-  "bytes": 132830
+  "bytes": 133479
+ },
+ "business/working-together-a": {
+  "v": "8ca9c4ea492d",
+  "pages": 4,
+  "bytes": 143767
+ },
+ "business/working-together-b": {
+  "v": "a1d26769cc55",
+  "pages": 4,
+  "bytes": 141327
+ },
+ "chemistry/changes-a": {
+  "v": "665e620a9b43",
+  "pages": 4,
+  "bytes": 139883
+ },
+ "chemistry/changes-b": {
+  "v": "7772c92da56d",
+  "pages": 4,
+  "bytes": 143547
  },
  "chemistry/mix-and-unmix-a": {
-  "v": "bd9f6652c303",
+  "v": "cc2ec34cb668",
   "pages": 5,
-  "bytes": 148358
+  "bytes": 149254
  },
  "chemistry/mix-and-unmix-b": {
-  "v": "f486d7b9493f",
+  "v": "6179a1d2f623",
   "pages": 5,
-  "bytes": 153734
+  "bytes": 154630
  },
  "chemistry/what-things-are-a": {
-  "v": "267c748458b0",
+  "v": "1fc809bc4ca8",
   "pages": 4,
-  "bytes": 142481
+  "bytes": 142727
  },
  "chemistry/what-things-are-b": {
-  "v": "4b434808b430",
+  "v": "90caa1312d05",
   "pages": 3,
-  "bytes": 142429
+  "bytes": 142674
  },
  "coding/bolt-wakes-up-a": {
   "v": "ba7e5c78d68e",

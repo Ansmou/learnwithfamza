@@ -336,7 +336,7 @@ for (const key of Object.keys(MAP)) {
     h += `<main id="main" tabindex="-1">\n${cr.html}\n<header class="intro">
 <p class="kicker">${esc(sub.label)}${secLab ? ' · ' + esc(secLab) : ''}</p>
 <h1>${esc(m.h)}</h1>
-${playCard}
+${m.safe ? `<p class="hint"><b>Stay safe:</b> ${esc(m.safe)}</p>\n` : ''}${playCard}
 <p class="lede">Or read it here, one level at a time.</p>
 <nav class="levels${sub.noExam ? ' two' : ''}" aria-label="Levels">
 <a class="lv1" href="#explore"><b>🌱 Explore</b><small>new to this? ages 8+</small></a>

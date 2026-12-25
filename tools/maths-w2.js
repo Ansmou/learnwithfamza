@@ -2,7 +2,7 @@
 module.exports = {
   chapters: {
     'mkt-shares': { slug: 'introducing-fractions-equal-parts', h: 'Introducing Fractions: Equal Parts and Fair Shares',
-      board: { cam: ['Builds toward C1.4.1: the language and notation of proper fractions', 'Builds toward C1.6: finding a fraction of an amount'], ol: 'Number: fractions', edx: 'Fractions', ks: 'England KS2 Years 2 to 3: recognise, find, name and write 1/2, 1/4, 2/4 and 3/4 of a shape or a set of objects, and meet unit fractions.' } },
+      board: { cam: ['Builds toward C1.4.1: the language and notation of proper fractions', 'Builds toward C1.6: finding a fraction of an amount'], ol: 'Number: fractions', edx: 'Fractions', ks: 'England KS1 and KS2, Years 1 to 3: a half and a quarter in Year 1, then 1/3, 1/4, 2/4 and 3/4 of a shape or a set of objects in Year 2, and unit fractions in Year 3.' } },
     'mkt-equivalent': { slug: 'equivalent-fractions-simplifying', h: 'Equivalent Fractions and Simplifying Fractions',
       board: { cam: ['Covers C1.4.2: recognising equivalent fractions', 'Builds toward C1.4.1: improper fractions and mixed numbers'], ol: 'Number: fractions', edx: 'Fractions', ks: 'England KS2 Years 3 to 5: show equivalent fractions with small denominators, build families of equivalent fractions, then meet improper fractions and mixed numbers.' } },
     'mkt-decimals': { slug: 'decimals-tenths-hundredths-money', h: 'Decimals: Tenths, Hundredths and Money',
@@ -90,7 +90,7 @@ module.exports = {
     'mkt-shares': [
       { t: 'A pizza is cut into 12 equal slices. Five slices are eaten. Write down the fraction of the pizza that is left.', m: 1, ms: ['7/12'] },
       { t: 'Work out 2/5 of 35 metres.', m: 2, ms: ['35 ÷ 5 = 7', '7 × 2 = 14 m'] },
-      { t: 'A bag holds 24 sweets. One child eats 1/3 of the sweets and a second child eats 1/4 of the sweets. Work out how many sweets are left in the bag.', m: 3,
+      { t: 'A bag holds 24 sweets. One child eats 1/3 of the 24 sweets and a second child eats 1/4 of the 24 sweets. Work out how many sweets are left in the bag.', m: 3,
         ms: ['1/3 of 24 = 8 and 1/4 of 24 = 6', '8 + 6 = 14 sweets eaten', '24 − 14 = 10 sweets left'] }
     ],
     'mkt-equivalent': [

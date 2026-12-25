@@ -16,7 +16,15 @@ const FIX = {
     ["Look at the balance. The number went up with the spoon, and stirring did not bring it down.","Weigh it and see. 100 g of water and 5 g of sugar weigh 105 g, before and after stirring."],
     ["Race a lump against crushed sugar. In the pretend race, big grains took 60 s and crushed took 40 s.","Race a lump against crushed sugar. The crushed sugar dissolves first, because more of it touches the water at once."],
     ["Both sugar cups ended with 5 g dissolved. The quick one just finished first.","Put 5 g of sugar in each of two cups and stir one. Both end with 5 g dissolved. The stirred one just finishes first."],
-    ["How many dyes did the label ink show on its paper strip?","Water climbs a paper strip through a dot of black ink. It leaves a blue, a pink and a yellow band. How many dyes does the ink show?"]]
+    ["How many dyes did the label ink show on its paper strip?","Water climbs a paper strip through a dot of black ink. It leaves a blue, a pink and a yellow band. How many dyes does the ink show?"],
+    ["Stir the same powder into plain water. Hardly a bubble.","Stir baking soda into plain cool water. Hardly a bubble."],
+    ["When a fizz is shut in a bag, the number does not drop at all. So no stuff has stopped existing.","When nothing can get in or out, the number on the balance stays the same. So no stuff has stopped existing."],
+    ["The open cup lost 2 g, and that was gas floating off.","Yet an open tumbler of fizzy water gets a little lighter, because its gas floats off."],
+    ["Pretend: 30 g of lemon juice and 5 g of soda fizz in a roomy, sealed bag. What does it all weigh afterwards?","Pretend: in a closed box, 30 g of one stuff and 5 g of another turn into something new. What does it all weigh afterwards?"],
+    ["30 and 5 make 35. The bag is shut, so everything is still inside.","30 and 5 make 35. The box is closed, so everything is still inside."],
+    ["A candle under a jar has plenty of wax left, and still it goes out.","A flame that gets no fresh air goes out, even with plenty of wax left."],
+    ["The nail in boiled water under oil stayed clean.","An iron nail stays clean in water that has no air in it."],
+    ["Ask: what does a wet nail have that a nail under oil does not?","Ask: what does a wet nail get from the air?"]]
 };
 module.exports = function fixText(key, data) {
   const list = FIX[key] || [];

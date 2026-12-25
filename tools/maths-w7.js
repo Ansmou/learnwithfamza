@@ -12,13 +12,13 @@ module.exports = {
         ks: 'England KS2 Years 5 to 6: angles at a point (360°) and on a straight line (180°), then missing angles in triangles and quadrilaterals, with KS3 deriving the triangle angle sum.' } },
     'kite-enlarge': { slug: 'enlargement-and-scale-drawings', h: 'Enlargement, Scale Factor and Scale Drawings',
       board: { cam: ['Covers C7.1.3: enlarging a shape from a centre by a whole-number scale factor', 'Covers C4.3.1: scale drawings and maps', 'Builds toward C4.4: lengths of similar shapes'], ol: 'Transformations and vectors: enlargement and scale drawings', edx: 'Transformation geometry: enlargements, and scale drawings',
-        ks: 'England KS2 Year 6: similar shapes where the scale factor is known, and scale on maps, with KS3 covering enlargement, scale factors, scale diagrams and maps.' } },
+        ks: 'England KS2 Year 6: similar shapes where the scale factor is known or can be found, with KS3 covering enlargement, scale factors, scale diagrams and maps.' } },
     'kite-bearings': { slug: 'three-figure-bearings', h: 'Three-Figure Bearings and Compass Points',
       board: { cam: ['Covers C4.3.2: using and interpreting three-figure bearings, and the compass points'], ol: 'Geometry: scale drawings and bearings', edx: 'Bearings',
         ks: 'England KS2 Geography rather than Maths: the eight points of a compass, with bearings themselves coming later, in secondary school.' } },
     'kite-pythagoras': { slug: 'pythagoras-theorem', t: 'Pythagoras’ Theorem: Right-Angled Triangles', h: 'Pythagoras’ Theorem: Finding a Side of a Right-Angled Triangle',
       board: { cam: ['Covers C6.1: Pythagoras’ theorem, first by counting the squares on the sides'], ol: 'Trigonometry: Pythagoras’ theorem', edx: 'Pythagoras’ theorem',
-        ks: 'England KS3: Pythagoras’ theorem for right-angled triangles, building on the square numbers of KS2 Years 5 to 6.' } }
+        ks: 'England KS3: Pythagoras’ theorem for right-angled triangles, building on the square numbers of KS2 Year 5.' } }
   },
 
   exam: {
@@ -58,7 +58,7 @@ module.exports = {
         a: '93°' }
     },
     'kite-enlarge': {
-      need: ['An enlargement multiplies every length by the scale factor from a fixed centre; angles stay the same, so the shape stays the same, only bigger.',
+      need: ['An enlargement multiplies every length by the scale factor from a fixed centre; angles stay the same, so the shape stays the same and only its size changes. A scale factor smaller than 1, such as 1/2, makes it smaller.',
         'NEW: To describe an enlargement fully, give the scale factor and the centre of enlargement. Find the scale factor by dividing a length on the new shape by the matching length on the original.',
         'NEW: On a coordinate grid, when the centre of enlargement is the origin (0, 0), multiply both coordinates of every corner by the scale factor. With scale factor 3, the point (2, 1) goes to (6, 3).',
         'The real length is the length on the drawing times what one unit on the drawing stands for. Work in the drawing’s units first and change units at the end: 4 squares of 10 m each is 40 m.',
