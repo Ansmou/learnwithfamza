@@ -2,7 +2,7 @@
 module.exports = {
   chapters: {
     'mes-units': { slug: 'metric-units-length-mass-capacity', h: 'Metric Units: Length, Mass, Capacity and Converting',
-      board: { cam: ['Covers C5.1: units of mass, length and capacity, and converting between larger and smaller units'], ol: 'Mensuration', edx: 'Units and measures', ks: 'England KS2 Years 2 to 5: choose standard units (m, cm, kg, g, l, ml), convert kilometres to metres in Year 4, and convert between metric units in Year 5.' } },
+      board: { cam: ['Covers C5.1: units of mass, length and capacity, and converting between larger and smaller units'], ol: 'Mensuration', edx: 'Units and measures', ks: 'England KS1 and KS2 Years 2 to 5: choose standard units (m, cm, kg, g, l, ml), convert kilometres to metres in Year 4, and convert between metric units in Year 5.' } },
     'mes-perimeter': { slug: 'perimeter-rectangles-compound-shapes', h: 'Perimeter: Rectangles and Shapes Made from Rectangles',
       board: { cam: ['Covers C5.2: the perimeter of a rectangle'], ol: 'Mensuration', edx: 'Perimeter and area', ks: 'England KS2 Years 3 to 4: find the perimeter of simple shapes, then of rectilinear figures in centimetres and metres.' } },
     'mes-area': { slug: 'area-rectangles-triangles-compound-shapes', h: 'Area of Rectangles, Triangles and Compound Shapes',
@@ -10,9 +10,9 @@ module.exports = {
     'mes-angles': { slug: 'angles-acute-obtuse-reflex-straight-line', h: 'Angles: Right, Acute, Obtuse, Reflex and Angles on a Line',
       board: { cam: ['Covers C4.1: right, acute, obtuse and reflex angles, and parallel and perpendicular lines', 'Builds toward the 0580 Core section on angle facts: angles on a straight line'], ol: 'Geometry', edx: 'Angles', ks: 'England KS2 Years 3 to 5: angles as turns, right angles, half and full turns, parallel and perpendicular lines, acute and obtuse angles, then degrees, reflex angles, angles on a line and angles at a point.' } },
     'mes-symmetry': { slug: 'line-symmetry-rotational-symmetry', h: 'Line Symmetry and Rotational Symmetry (Order)',
-      board: { cam: ['Covers C4.5: line symmetry and the order of rotational symmetry of 2D shapes'], ol: 'Geometry', edx: 'Symmetry', ks: 'England KS2 Years 2 to 4: find vertical lines of symmetry, then lines of symmetry in shapes in different orientations; rotational symmetry follows in KS3.' } },
+      board: { cam: ['Covers C4.5: line symmetry and the order of rotational symmetry of 2D shapes'], ol: 'Geometry', edx: 'Symmetry', ks: 'England KS1 and KS2 Years 2 to 4: find vertical lines of symmetry, then lines of symmetry in shapes in different orientations; rotational symmetry follows in KS3.' } },
     'mes-nets': { slug: 'nets-faces-edges-vertices', h: 'Nets and Solids: Faces, Edges and Vertices',
-      board: { cam: ['Covers C4.1: naming simple solids and counting their faces, edges and vertices', 'Covers C4.2: nets of solids'], ol: 'Geometry', edx: 'Three-dimensional shapes', ks: 'England KS2 Years 2 to 6: name the faces, edges and vertices of 3D shapes, make 3D shapes from 2D drawings, then build 3D shapes and make nets.' } },
+      board: { cam: ['Covers C4.1: naming simple solids and counting their faces, edges and vertices', 'Covers C4.2: nets of solids'], ol: 'Geometry', edx: 'Three-dimensional shapes', ks: 'England KS1 and KS2 Years 2 to 6: name the faces, edges and vertices of 3D shapes, recognise 3D shapes from 2D drawings in Year 5, then build 3D shapes and make nets in Year 6.' } },
     'mes-volume': { slug: 'volume-of-a-cuboid', h: 'Volume of a Cuboid and Cubic Units',
       board: { cam: ['Covers C5.4: the volume of a cuboid', 'Covers C5.1: cubic units such as cm³'], ol: 'Mensuration', edx: 'Volume of cuboids', ks: 'England KS2 Years 5 to 6: estimate volume using 1 cm³ blocks, then find the volume of cubes and cuboids in cm³ and m³.' } }
   },
@@ -22,7 +22,7 @@ module.exports = {
       need: ['Know the metric links: 10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km, 1000 g = 1 kg and 1000 ml = 1 l.',
         'Change units: multiply to go from a larger unit to a smaller one, and divide to go the other way (3.5 km = 3500 m and 450 ml = 0.45 l).',
         'Choose a sensible unit and make a sensible estimate (a door is about 2 m high, a bag of sugar about 1 kg).',
-        'NEW: Know the tonne (1 t = 1000 kg) as well as the gram and the kilogram.',
+        'The tonne is 1000 kg. (Good to know, not in the syllabus.)',
         'NEW: Change both quantities to the same unit before adding or comparing them (2.5 km + 400 m = 2500 m + 400 m = 2900 m).',
         'NEW: Link capacity and volume: 1 ml = 1 cm³, so 1 l = 1000 cm³.',
         'NEW: Area units change by the square of the length factor: 1 m² = 100 cm × 100 cm = 10 000 cm².'],

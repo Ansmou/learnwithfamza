@@ -12,7 +12,7 @@ module.exports = {
         ks: 'England KS1 Year 1 to KS2 Year 6: solve missing number problems such as 7 = □ − 9, and express them algebraically in Year 6.' } },
     'alg-machines': { slug: 'function-machines-inverse-operations', h: 'Function Machines and Inverse Operations',
       board: { cam: ['Builds toward C2.1 and C2.5.2: using inverse operations to undo steps'], ol: 'Algebra: equations', edx: 'Linear equations',
-        ks: 'England KS2 Year 3 to KS3: use inverse operations to check answers, then treat a function as input and output.' } },
+        ks: 'England KS2 Year 3 to KS4: use inverse operations to check answers, with functions as inputs and outputs named in KS4.' } },
     'alg-balance': { slug: 'balancing-equations-same-on-both-sides', h: 'Balancing Equations: Do the Same to Both Sides',
       board: { cam: ['Builds toward C2.5.2: doing the same to both sides when solving an equation'], ol: 'Algebra: equations', edx: 'Linear equations',
         ks: 'England Year 2 (the inverse of addition and subtraction) and KS3 (solving linear equations).' } },

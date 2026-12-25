@@ -9,7 +9,7 @@
      ext:  true for an Extended-tier question
    The build checks that the marks add up. Core questions come first on the page.
    Every number here was worked out again by hand when it was written: if you change a number, change the answer too.
-   Physics follows Cambridge IGCSE Physics 0625; Maths follows IGCSE Mathematics 0580 Core. */
+   Physics follows Cambridge IGCSE Physics 0625; Maths follows IGCSE Mathematics 0580 Core (checked on 25 December 2026: see exam.js). */
 module.exports = {
   /* ---------------- Physics: Motion, forces and energy ---------------- */
   'speed-race': [
@@ -81,7 +81,7 @@ module.exports = {
   'hot-expand': [
     { t: 'Explain why gaps are left between the sections of a railway track.', m: 2, ms: ['the steel expands in hot weather', 'the gaps give it room, so the track does not buckle (bend)'] },
     { t: 'Describe what happens to the particles of a solid when it is heated and expands.', m: 2, ext: true, ms: ['the particles vibrate more (have more kinetic energy)', 'so they move further apart; the particles themselves do not get bigger'] },
-    { t: 'State which expands the most for the same rise in temperature: a solid, a liquid or a gas.', m: 1, ms: ['a gas'] }
+    { t: 'State which expands the most for the same rise in temperature: a solid, a liquid or a gas.', m: 1, ext: true, ms: ['a gas'] }
   ],
   'hot-conduct': [
     { t: 'Explain why a saucepan is made of metal but has a plastic handle.', m: 2, ms: ['metal is a good thermal conductor, so energy passes quickly to the food', 'plastic is a poor conductor (an insulator), so the handle stays cool to hold'] },
@@ -184,7 +184,7 @@ module.exports = {
   ],
   'elec-ac': [
     { t: 'State the difference between direct current (d.c.) and alternating current (a.c.).', m: 2, ms: ['d.c. flows in one direction only', 'a.c. keeps changing (reversing) direction'] },
-    { t: 'Describe how a voltage-time graph for a.c. is different from one for d.c. from a cell.', m: 2, ms: ['a.c.: a wave that goes above and below zero', 'd.c.: a flat (horizontal) line'] }
+    { t: 'Describe how a voltage-time graph for a.c. is different from one for d.c. from a cell.', m: 2, ext: true, ms: ['a.c.: a wave that goes above and below zero', 'd.c.: a flat (horizontal) line'] }
   ],
   'elec-transformer': [
     { t: 'A transformer has 500 turns on its primary coil and 25 turns on its secondary coil. The input is 230 V a.c. Calculate the output voltage.', m: 2,
@@ -211,7 +211,7 @@ module.exports = {
   'atom-speck': [
     { t: 'Describe the structure of an atom.', m: 2, ms: ['a tiny positively charged nucleus at the centre', 'negatively charged electrons orbiting the nucleus'] },
     { t: 'In the alpha-particle scattering experiment, alpha particles were fired at thin gold foil. Describe what was seen and what each result shows about the atom.', m: 3, ext: true,
-      ms: ['most went straight through: the atom is mostly empty space', 'a few were deflected through large angles: the nucleus is positively charged', 'very few bounced back: the nucleus is very small and holds most of the mass'] }
+      ms: ['most went straight through: the atom is mostly empty space', 'some were deflected (changed direction): the nucleus is positively charged, so it repels them', 'very few bounced back: the nucleus is very small and holds most of the mass'] }
   ],
   'atom-inside': [
     { t: 'State the charge of a proton, a neutron and an electron.', m: 3, ms: ['proton: positive (+1)', 'neutron: no charge (0)', 'electron: negative (−1)'] },
@@ -243,7 +243,7 @@ module.exports = {
       ms: ['640 → 320 → 160 → 80 is 3 half-lives', 'half-life = 24 ÷ 3 = 8 minutes'] }
   ],
   'atom-safety': [
-    { t: 'State three ways a scientist can reduce the radiation dose they receive from a source.', m: 3, ms: ['spend less time near it', 'stay further away (handle it with tongs)', 'use shielding (store it in a lead box)'] },
+    { t: 'State three ways a scientist can reduce the radiation dose they receive from a source.', m: 3, ext: true, ms: ['spend less time near it', 'stay further away (handle it with tongs)', 'use shielding (store it in a lead box)'] },
     { t: 'Explain why ionising radiation is dangerous to people.', m: 2, ms: ['it damages cells and the DNA inside them', 'this can cause cancer'] },
     { t: 'Explain why an alpha source is used in a smoke alarm.', m: 2, ext: true,
       ms: ['alpha is strongly ionising, so it ionises the air and a small current flows; smoke absorbs the alpha particles, the current falls and the alarm sounds', 'alpha has a very short range, so it cannot get out of the alarm to harm people'] }
@@ -291,7 +291,7 @@ module.exports = {
 
   /* ---------------- Experimental skills ---------------- */
   'sci-measure': [
-    { t: 'Describe how to find the thickness of one page of a book using a ruler.', m: 2, ms: ['measure the thickness of many pages together (for example 200)', 'divide by the number of pages'] },
+    { t: 'Describe how to find the thickness of one sheet of paper using a ruler.', m: 2, ms: ['measure the thickness of a stack of many sheets (for example 200)', 'divide by the number of sheets'] },
     { t: 'Explain how to read the volume of water in a measuring cylinder accurately.', m: 2, ms: ['put your eye level with the water surface (to avoid parallax)', 'read the scale at the bottom of the meniscus'] },
     { t: 'A stack of 50 identical coins is 9.0 cm tall. Calculate the thickness of one coin in millimetres.', m: 2, ms: ['9.0 ÷ 50 = 0.18 cm', '= 1.8 mm'] }
   ],

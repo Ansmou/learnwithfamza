@@ -24,7 +24,7 @@ module.exports = {
     'gr-journey': { slug: 'distance-time-graphs-and-speed', h: 'Distance-Time Graphs and Speed',
       board: { cam: ['Covers C2.9.1: travel graphs', 'Builds toward C3.3: the gradient of a straight line (steeper means faster)', 'Builds toward the 0580 Core work on average speed'],
         ol: 'Graphs in practical situations', edx: 'Graphs',
-        ks: 'England KS3: graphs in real contexts and compound units such as speed are taught in KS3, after line graphs only in KS2 Year 6.' } }
+        ks: 'England KS3: graphs in real contexts and compound units such as speed are taught in KS3, after line graphs in KS2 Years 5 and 6.' } }
   },
 
   exam: {
@@ -51,7 +51,7 @@ module.exports = {
         a: 'D = (−4, −3); perimeter 20 units' }
     },
     'gr-time': {
-      need: ['Change between 12-hour and 24-hour times: after midday add 12 to the hour, so 3:40 pm is 15:40; midnight is 00:00 and midday is 12:00.',
+      need: ['Change between 12-hour and 24-hour times: from 1 pm onwards add 12 to the hour, so 3:40 pm is 15:40, but 12:30 pm stays 12:30; midnight is 00:00 and midday is 12:00.',
         'Find how long between two times by counting on to the next whole hour and then on to the end time (an hour has 60 minutes).',
         'Read a timetable along its row and choose the first service that leaves after you arrive.',
         'NEW: Add a journey time to a start time with carrying, including across midnight: 21:50 + 2 h 35 min = 00:25.',

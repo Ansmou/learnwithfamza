@@ -28,10 +28,10 @@ module.exports = function ({ SITE, BASE, NAME, CONTACT_EMAIL, PROG, head, foot, 
     { key: 'geography', g: 'geography-lab', bg: '#d3efe9', tag: `New · ${n('geography')} chapters`, p: 'Maps, weather, rivers and the whole planet, from an old railway junction.' },
     { key: 'coding', g: 'coding-lab', bg: '#fff0c2', tag: `New · ${n('coding')} chapters`, p: 'Clear steps, loops, data and staying safe online, with a robot who does exactly what it is told.' },
     { key: 'biology', g: 'biology-lab', bg: '#ddf0e0', tag: `New · ${n('biology')} chapters`, p: 'What is alive, tiny cells, busy bees, how your body works, and four mysteries to solve, from a glasshouse in a hillside garden.' },
-    { key: 'chemistry', g: 'chemistry-lab', bg: '#fbdfe9', tag: `New · first ${n('chemistry')} chapters`, p: 'What things are made of, solids, liquids and gases, and how to un-mix a mixture, from a sherbet shop in an old lane.' },
+    { key: 'chemistry', g: 'chemistry-lab', bg: '#fbdfe9', tag: `New · first ${n('chemistry')} chapters`, p: 'What things are made of, solids, liquids and gases, how to un-mix a mixture, and changes that make new stuff, from a sherbet shop in an old lane.' },
     { key: 'money', g: 'money-lab', bg: '#ffe3c2', tag: `New · first ${n('money')} chapters`, p: 'Swapping, choosing, planning and saving, from winter stalls where a number on a painted swing keeps shrinking.' },
     { key: 'history', g: 'history-lab', bg: '#f3d9cf', tag: `New · first ${n('history')} chapters`, p: 'Clues, timelines, first cities, writing and trade, from an old inn where somebody hid a box in the wall.' },
-    { key: 'business', g: 'business-lab', bg: '#e3e1fa', tag: `New · first ${n('business')} chapters`, p: 'Being useful, asking what people need, sharing the jobs and telling the truth, from a boathouse with a customer nobody has met.' },
+    { key: 'business', g: 'business-lab', bg: '#e3e1fa', tag: `New · first ${n('business')} chapters`, p: 'Being useful, asking what people need and working as a team, at a boathouse on a mountain lake with two mysteries to solve.' },
     { key: 'urdu', g: 'urdu-lab', bg: '#cdebe8', tag: `New · first ${n('urdu')} chapters`, p: 'Reading Urdu from the right: dots, joined letters, and notes in wobbly writing that nobody will sign.' },
     { key: 'arabic', g: 'arabic-lab', bg: '#ffe6c4', tag: `New · first ${n('arabic')} chapters`, p: 'Everyday Arabic for complete beginners: greetings, letters and sounds, and a crackly telephone nobody can explain.' }
   ];
@@ -96,6 +96,7 @@ ${SUBJECTS.map(s => { const { sub } = PROG[s.key], st = start(s.key); return `<d
 </div>
 <ul class="tools">
 <li><a href="${BASE}homeschool/#record">Weekly record sheet</a><small>One page to print and keep</small></li>
+<li><a href="${BASE}plan/twelve-weeks/">Twelve week plan</a><small>The weeks worked out for you, to print</small></li>
 <li><a href="${BASE}plan/">Plan your term</a><small>A checklist for every subject</small></li>
 <li><a href="${BASE}progress/">Progress report</a><small>What each child has finished on this device</small></li>
 </ul>
@@ -218,6 +219,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li class="back"><b>Friday</b><strong>Look back</strong><span>Your child explains one idea to you. Fill in the record sheet together.</span></li>
 </ol>
 <p>Some chapters take longer than others, and the first one is slowest. It is fine to stop for the day, even in the middle of a chapter: the lab keeps your place and offers to carry on from the same step next time. For a faster week with four chapters, see <a href="${BASE}plan/">Plan your term</a>.</p>
+<p>Want the weeks worked out for you? <a href="${BASE}plan/twelve-weeks/">Print the twelve week plan</a>, for ages 8 to 9 or 10 to 12.</p>
 
 <section aria-labelledby="start-h"><h2 id="start-h">Where to start</h2>
 <p>Begin with one subject for the first two weeks. Add a second when the rhythm feels easy.</p>
@@ -226,7 +228,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <tr><th scope="row">Age 10 to 12</th><td>Physics: <a href="${st.p.href}">${esc(st.p.title)}</a><br>and Maths: <a href="${st.m.href}">${esc(st.m.title)}</a></td><td>Start Maths at the beginning even if it looks easy. Early chapters go quickly, and later ones build on them.</td></tr>
 <tr><th scope="row">Reading is hard work</th><td>Any chapter marked 8+, read aloud together</td><td>Take turns being the characters. The puzzles work just as well out loud.</td></tr>
 </tbody></table>
-<p>English, Geography, Coding, Biology, Chemistry, Money, World History, Business, Urdu and Arabic are the newest subjects. Each begins at its first chapter: English with <a href="${st.e.href}">${esc(st.e.title)}</a>, Geography with <a href="${st.g.href}">${esc(st.g.title)}</a> and Coding with <a href="${st.c.href}">${esc(st.c.title)}</a>. Most of their chapters are marked 8+: ${n8('english')} of ${n('english')} in English, ${n8('geography')} of ${n('geography')} in Geography and ${n8('coding')} of ${n('coding')} in Coding. Biology is complete with ${n('biology')} chapters and starts with <a href="${st.b.href}">${esc(st.b.title)}</a> The rest are still growing. Chemistry has ${n('chemistry')} chapters so far and starts with <a href="${st.h.href}">${esc(st.h.title)}</a> Money, World History, Business, Urdu and Arabic have ${n('money')} each. They start with <a href="${st.y.href}">${esc(st.y.title)}</a>, <a href="${st.i.href}">${esc(st.i.title)}</a>, <a href="${st.u.href}">${esc(st.u.title)}</a>, <a href="${st.r.href}">${esc(st.r.title)}</a> and <a href="${st.a.href}">${esc(st.a.title)}</a>. No Urdu or Arabic teacher has read those two yet.</p>
+<p>English, Geography, Coding, Biology, Chemistry, Money, World History, Business, Urdu and Arabic are the newest subjects. Each begins at its first chapter: English with <a href="${st.e.href}">${esc(st.e.title)}</a>, Geography with <a href="${st.g.href}">${esc(st.g.title)}</a> and Coding with <a href="${st.c.href}">${esc(st.c.title)}</a>. Most of their chapters are marked 8+: ${n8('english')} of ${n('english')} in English, ${n8('geography')} of ${n('geography')} in Geography and ${n8('coding')} of ${n('coding')} in Coding. Biology is complete with ${n('biology')} chapters and starts with <a href="${st.b.href}">${esc(st.b.title)}</a> The rest are still growing. Chemistry has ${n('chemistry')} chapters so far and starts with <a href="${st.h.href}">${esc(st.h.title)}</a> Business has ${n('business')}. The other four have ${n('money')} each. Money, World History, Business, Urdu and Arabic start with <a href="${st.y.href}">${esc(st.y.title)}</a>, <a href="${st.i.href}">${esc(st.i.title)}</a>, <a href="${st.u.href}">${esc(st.u.title)}</a>, <a href="${st.r.href}">${esc(st.r.title)}</a> and <a href="${st.a.href}">${esc(st.a.title)}</a>. No Urdu or Arabic teacher has read those two yet.</p>
 <p>There is also an early draft of <a href="${BASE}islamiyat/">Islamiyat</a>. No scholar has read it yet, so please read its page before your child plays.</p>
 <p>In Physics every chapter is open from the first day. In the other subjects the first chapter of every world is open, and the rest of a world opens one by one.</p></section>
 
