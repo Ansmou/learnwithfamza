@@ -17,7 +17,7 @@ const NAME = 'Learn with Famza', YEAR = 2026;
 const ROOT = path.join(__dirname, '..');
 /* the labs are read from the sibling folders; set LABS_DIR to read a clean copy instead
    (for example the published versions, when the lab folders have unfinished edits) */
-const LAB_DIRS = { physics: 'physics-lab', maths: 'maths-lab', pakistan: 'pakistan-studies-lab', english: 'english-lab', geography: 'geography-lab', coding: 'coding-lab', biology: 'biology-lab', chemistry: 'chemistry-lab', money: 'money-lab', history: 'history-lab', business: 'business-lab', islamiyat: 'islamiyat-lab' };
+const LAB_DIRS = { physics: 'physics-lab', maths: 'maths-lab', pakistan: 'pakistan-studies-lab', english: 'english-lab', geography: 'geography-lab', coding: 'coding-lab', biology: 'biology-lab', chemistry: 'chemistry-lab', money: 'money-lab', history: 'history-lab', business: 'business-lab', urdu: 'urdu-lab', arabic: 'arabic-lab', islamiyat: 'islamiyat-lab' };
 const LABS = Object.fromEntries(Object.entries(LAB_DIRS).map(([k, d]) => [k, path.relative(ROOT, path.join(process.env.LABS_DIR || path.join(ROOT, '..'), d))]));
 const MAP = require('./topics.js');
 const EXAM = require('./exam.js');
@@ -490,7 +490,7 @@ for (const pg of sitePages) {
 /* every subject the progress page can show. All of them have topic pages here now, so each chapter links to its page. A subject
    that is not in topics.js would still be listed: its chapters come straight from the lab folder and link nowhere.
    pre = where the lab keeps its saves (never change these). Where the lab has a pack.js, the build checks pre against it. */
-const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding'], ['biology', 'bioLab_', 'Biology'], ['chemistry', 'chemLab_', 'Chemistry'], ['money', 'moneyLab_', 'Money'], ['history', 'historyLab_', 'World History'], ['business', 'businessLab_', 'Business'], ['islamiyat', 'islamiyatLab_', 'Islamiyat']].map(([key, pre, label]) => {
+const REPORT = [['physics', 'plabNext_'], ['maths', 'mathsLab_'], ['pakistan', 'pkStudies_'], ['english', 'engLab_', 'English'], ['geography', 'geoStory_', 'Geography'], ['coding', 'codingLab_', 'Coding'], ['biology', 'bioLab_', 'Biology'], ['chemistry', 'chemLab_', 'Chemistry'], ['money', 'moneyLab_', 'Money'], ['history', 'historyLab_', 'World History'], ['business', 'businessLab_', 'Business'], ['urdu', 'urduLab_', 'Urdu'], ['arabic', 'arabicLab_', 'Arabic'], ['islamiyat', 'islamiyatLab_', 'Islamiyat']].map(([key, pre, label]) => {
   const hub = PROG[key];
   const packFile = path.join(ROOT, LABS[key], 'js', 'pack.js');
   let eps, worlds, pack = null;
@@ -524,6 +524,8 @@ for (const pg of parents.pages) {
 const tests = require('./tests.js')({ SITE, BASE, head, foot, crumbs });
 pages.push(...tests.pages);
 console.log(tests.report);
+
+require('./script-pages.js')(ROOT);   /* Urdu and Arabic script: right to left, in its own font */
 
 /* sitemap: the hub, the subject lists and every topic page, plus the labs themselves */
 const all = [BASE, ...pages];

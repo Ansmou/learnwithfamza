@@ -131,3 +131,5 @@ module.exports.chemistry = require('./chemistry.js');
 module.exports.money = require('./money.js');
 module.exports.history = require('./history.js');
 module.exports.business = require('./business.js');
+module.exports.urdu = require('./urdu.js');
+module.exports.arabic = require('./arabic.js');

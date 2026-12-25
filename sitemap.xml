@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ansmou.github.io/learnwithfamza/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/arabic/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/urdu/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/business/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/history/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/money/</loc></url>
@@ -228,6 +230,12 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/nerves-senses-and-reflexes/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/germs-hygiene-and-vaccines/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/biology/medicines-antibiotics-and-smoking/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/food-chains-and-food-webs/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/habitats-and-adaptive-features/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/evolution-natural-selection-for-kids/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/carbon-cycle-and-decomposers/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/microbes-yeast-and-biotechnology/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/biology/human-impact-pollution-conservation/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/objects-and-materials/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/properties-of-materials/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/chemistry/solids-liquids-and-gases/</loc></url>
@@ -259,6 +267,18 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/business/quality-and-fixing-mistakes/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/business/honest-adverts/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/business/when-things-change/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/urdu/reading-urdu-right-to-left/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/urdu/urdu-letters-and-dots/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/urdu/how-urdu-letters-join/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/urdu/zabar-zer-pesh/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/urdu/mera-or-meri/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/urdu/urdu-word-order/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/arabic/arabic-greetings/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/arabic/arabic-letter-shapes/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/arabic/long-and-short-vowels/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/arabic/light-and-heavy-sounds/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/arabic/sun-and-moon-letters/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/arabic/three-letter-word-families/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/story/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/homeschool/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/about/</loc></url>
@@ -341,6 +361,8 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/wings-and-seeds-b/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-amazing-body-a/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-amazing-body-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-web-of-life-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/the-web-of-life-b/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/biology/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/chemistry/what-things-are-a/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/chemistry/what-things-are-b/</loc></url>
@@ -356,6 +378,12 @@
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/business/the-boathouse-workshop-a/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/business/the-boathouse-workshop-b/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/business/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/urdu/the-silent-truck-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/urdu/the-silent-truck-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/urdu/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/arabic/moon-house-a/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/arabic/moon-house-b/</loc></url>
+  <url><loc>https://ansmou.github.io/learnwithfamza/tests/arabic/</loc></url>
   <url><loc>https://ansmou.github.io/learnwithfamza/tests/</loc></url>
   <url><loc>https://ansmou.github.io/physics-lab/</loc></url>
   <url><loc>https://ansmou.github.io/maths-lab/</loc></url>
@@ -368,4 +396,6 @@
   <url><loc>https://ansmou.github.io/money-lab/</loc></url>
   <url><loc>https://ansmou.github.io/history-lab/</loc></url>
   <url><loc>https://ansmou.github.io/business-lab/</loc></url>
+  <url><loc>https://ansmou.github.io/urdu-lab/</loc></url>
+  <url><loc>https://ansmou.github.io/arabic-lab/</loc></url>
 </urlset>

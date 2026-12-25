@@ -17,7 +17,9 @@ const CARDS = [
   { id: 'chemistry', big: 'Chemistry', small: 'Story lessons for ages 8 to 12', icons: [MAP.chemistry.icon], bg: '#fbdfe9', fg: '#5e1f3a', chip: '#fff' },
   { id: 'money', big: 'Money', small: 'Story lessons for ages 8 to 12', icons: [MAP.money.icon], bg: '#ffe3c2', fg: '#5a2a08', chip: '#fff' },
   { id: 'history', big: 'World History', small: 'Story lessons for ages 8 to 12', icons: [MAP.history.icon], bg: '#f3d9cf', fg: '#5a2024', chip: '#fff' },
-  { id: 'business', big: 'Business', small: 'Story lessons for ages 8 to 12', icons: [MAP.business.icon], bg: '#e3e1fa', fg: '#2f2e6b', chip: '#fff' }
+  { id: 'business', big: 'Business', small: 'Story lessons for ages 8 to 12', icons: [MAP.business.icon], bg: '#e3e1fa', fg: '#2f2e6b', chip: '#fff' },
+  { id: 'urdu', big: 'Urdu', small: 'Story lessons for ages 8 to 12', icons: [MAP.urdu.icon], bg: '#cdebe8', fg: '#12444a', chip: '#fff' },
+  { id: 'arabic', big: 'Arabic', small: 'Story lessons for ages 8 to 12', icons: [MAP.arabic.icon], bg: '#ffe6c4', fg: '#2b3a6b', chip: '#fff' }
 ].filter(c => process.argv.length < 3 || process.argv.slice(2).includes(c.id));
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
 for (const c of CARDS) {
