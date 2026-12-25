@@ -14,6 +14,8 @@
     'money-lab':function(){return chapterBadge(/^moneyLab_p[1-9]\d?$/);},
     'history-lab':function(){return chapterBadge(/^historyLab_p[1-9]\d?$/);},
     'business-lab':function(){return chapterBadge(/^businessLab_p[1-9]\d?$/);},
+    'urdu-lab':function(){return chapterBadge(/^urduLab_p[1-9]\d?$/);},
+    'arabic-lab':function(){return chapterBadge(/^arabicLab_p[1-9]\d?$/);},
     'islamiyat-lab':function(){return chapterBadge(/^islamiyatLab_p[1-9]\d?$/);}
   };
   document.querySelectorAll('[data-g]').forEach(function(a){

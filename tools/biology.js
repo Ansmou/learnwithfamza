@@ -1,6 +1,6 @@
 /* Biology: search-friendly names and addresses for its chapters. Same shape as tools/coding.js.
    Data: biology-notes/HUB-DATA.md. noExam = no "Look ahead" level: these chapters are a first look, foundation coverage only.
-   Worlds 1 to 3 (19 chapters) are written so far. When a new world is ready, add its chapters below: the addresses planned for them
+   All four worlds (25 chapters) are written. When a new world is ready, add its chapters below: the addresses planned for them
    are in HUB-DATA.md. All four world names are listed because a world's number on the page is its place in this list.
    Syllabus names and codes are the subject-level ones only (Cambridge IGCSE Biology 0610, O Level Biology 5090).
    The per-chapter topic numbers in HUB-DATA.md are not printed: nobody has checked them against the syllabus. */
@@ -12,7 +12,7 @@ module.exports = {
   start: 'w1-alive',       /* the chapter a new learner begins with */
   worldStarts: true,       /* chapters open one by one inside a world, so the list marks each world's first chapter */
   align: ['Cambridge IGCSE Biology (0610)', 'Cambridge O Level Biology (5090)'],
-  intro: 'A first look at living things: what counts as alive, what everything living is built from, how plants feed and drink, animal groups, life cycles, flowers, seeds and genes, and how the body works: food, the heart, the lungs, nerves, germs and medicines. These are the first three worlds of the story, with nineteen chapters.',
+  intro: 'A first look at living things: what counts as alive, what everything living is built from, how plants feed and drink, animal groups, life cycles, flowers, seeds and genes, how the body works, food chains, habitats, slow change over time, microbes and looking after nature. The story is complete: four worlds, twenty-five chapters.',
   fits: 'These ideas come up again in Cambridge IGCSE Biology 0610 and O Level Biology 5090. This chapter is a first look at the ideas, written for children aged 8 and up. It is foundation coverage only, not exam coverage.',
   worlds: { w1: 'The Green Glasshouse', w2: 'Wings and Seeds', w3: 'The Amazing Body', w4: 'The Web of Life' },
   /* each world is one theme here (not an official syllabus heading) */
@@ -37,6 +37,12 @@ module.exports = {
     'w3-energy': { slug: 'respiration-energy-from-food', h: 'Respiration: Energy From Food' },
     'w3-messages': { slug: 'nerves-senses-and-reflexes', h: 'Nerves, Senses and Reflexes' },
     'w3-germs': { slug: 'germs-hygiene-and-vaccines', h: 'Germs, Clean Hands and Vaccines' },
-    'w3-choices': { slug: 'medicines-antibiotics-and-smoking', h: 'Medicines, Antibiotics and Smoke' }
+    'w3-choices': { slug: 'medicines-antibiotics-and-smoking', h: 'Medicines, Antibiotics and Smoke' },
+    'w4-chains': { slug: 'food-chains-and-food-webs', h: 'Food Chains and Food Webs: Who Eats Whom?' },
+    'w4-habitat': { slug: 'habitats-and-adaptive-features', h: 'Habitats and Adaptive Features' },
+    'w4-change': { slug: 'evolution-natural-selection-for-kids', h: 'Slow Change: Natural Selection and Fossils' },
+    'w4-cycle': { slug: 'carbon-cycle-and-decomposers', h: 'The Carbon Cycle and Decomposers' },
+    'w4-microbes': { slug: 'microbes-yeast-and-biotechnology', h: 'Microbes, Yeast and Biotechnology' },
+    'w4-planet': { slug: 'human-impact-pollution-conservation', h: 'Pollution and Conservation: People and the Planet' }
   }
 };
