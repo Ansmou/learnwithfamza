@@ -91,6 +91,8 @@ function readLab(sub) {
     catch (e) { failed.push(`${sub.dir}/${f}: ${e.message}`); }
   }
   if (failed.length) throw new Error('could not read ' + failed.join('; '));
+  /* the Partition chapter is a quiet, sad story: it is never turned into a paper test */
+  for (let i = episodes.length - 1; i >= 0; i--) if (episodes[i].id === 'w11-carried') episodes.splice(i, 1);
   if (!episodes.length) throw new Error(`${sub.dir}: no chapters found`);
 
   /* world names, in story order */

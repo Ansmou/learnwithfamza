@@ -1,4 +1,4 @@
-/* Pakistan Studies Lab: search-friendly names and addresses for its 29 chapters (Stage 1 "First Steps", Worlds 1 to 3, and World 4 of Stage 2).
+/* Pakistan Studies Lab: search-friendly names and addresses for its 30 chapters (Stage 1 "First Steps", Worlds 1 to 3, and World 4 of Stage 2).
    Same shape as the Physics and Maths entries in topics.js. noExam = no "Exam-ready" level yet: these are a first look from the
    basics, not exam coverage. The Cambridge codes come from the official 0448 and 2059 pages; Pearson 4PA1 from the Pearson page. */
 module.exports = {
@@ -9,10 +9,10 @@ module.exports = {
   start: 'w1-bricks',   /* the chapter a new learner begins with */
   worldStarts: true,    /* chapters open one by one inside a world (as in Maths), so the list marks each world's first chapter */
   fits: 'Cambridge IGCSE Pakistan Studies 0448 and O Level 2059 cover Pakistan’s history and culture (Paper 1) and its environment (Paper 2). Pearson Edexcel International GCSE Pakistan Studies is 4PA1. This chapter is a gentle first look at the ideas, written for children aged 8 and up. It is not exam coverage.',
-  worlds: { w1: 'Bricks and Gardens', w2: 'Letters on the Long Road', w3: 'Peaks, Rivers and People', w4: 'The Long Table' },
+  worlds: { w1: 'Bricks and Gardens', w2: 'Letters on the Long Road', w3: 'Peaks, Rivers and People', w4: 'The Long Table', w11: 'The Quiet Room' },
   /* each world is one theme here (not an official syllabus heading) */
-  sections: { '1': 'Long ago: the Indus cities to the Mughals', '2': 'The road to independence', '3': 'The land and its people', '4': 'The road to independence in more depth (ages 10 to 12)' },
-  sectionOf: ep => ({ w1: '1', w2: '2', w3: '3', w4: '4' })[ep.world] || '1',
+  sections: { '1': 'Long ago: the Indus cities to the Mughals', '2': 'The road to independence', '3': 'The land and its people', '4': 'The road to independence in more depth (ages 10 to 12)', '5': 'Partition: a quiet, sad story (ages 10 to 12)' },
+  sectionOf: ep => ({ w1: '1', w2: '2', w3: '3', w4: '4', w11: '5' })[ep.world] || '1',
   chapters: {
     'w1-bricks': { slug: 'indus-valley-planned-cities', h: 'Indus Valley Civilisation: Planned Cities' },
     'w1-seals': { slug: 'indus-seals-evidence-from-the-past', h: 'Indus Seals and How We Learn About the Past' },
@@ -42,6 +42,7 @@ module.exports = {
     'w4-papers': { slug: 'nehru-report-and-fourteen-points', h: 'The Nehru Report and Jinnah’s Fourteen Points' },
     'w4-london': { slug: 'round-table-conferences-1930-1932', h: 'The Round Table Conferences (1930 to 1932)' },
     'w4-views': { slug: 'congress-rule-1937-1939-day-of-deliverance', h: 'Congress Rule 1937 to 1939 and the Day of Deliverance' },
-    'w4-talks': { slug: 'cripps-mission-to-cabinet-mission', h: 'Cripps Mission to Cabinet Mission (1942 to 1946)' }
+    'w4-talks': { slug: 'cripps-mission-to-cabinet-mission', h: 'Cripps Mission to Cabinet Mission (1942 to 1946)' },
+    'w11-carried': { slug: 'partition-1947-refugees-and-helpers', h: 'Partition in 1947: What Families Lost and Who Helped', note: 'This is a quiet story, and parts of it are sad. It is for ages 10 and up, and best read with a grown-up.' }
   }
 };

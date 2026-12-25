@@ -249,7 +249,7 @@ ${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></de
 <li><b>On an iPhone or iPad, or in Safari:</b> Safari can delete what a site has saved if nobody taps on the site for 7 days of browsing. Before a holiday or a long break, save a backup file.</li>
 <li>Look in “For grown-ups” for <b>“Save a backup file”</b>. Save a file once a week. You can load that file on another device.</li>
 <li>The <a href="${BASE}progress/">progress report</a> shows every subject each child has started on this device, how strong each idea is, and what they did this week. It prints on one page per child, for your own records.</li>
-<li>There are <a href="${BASE}tests/">practice tests</a> for every world of every subject except Islamiyat: two short paper tests, A and B, each with an answer sheet. Print them or save them as a PDF. Try A before a world and B after it.</li>
+<li>There are <a href="${BASE}tests/">practice tests</a> for every world of every subject, except Islamiyat and the Partition story: two short paper tests, A and B, each with an answer sheet. Print them or save them as a PDF. Try A before a world and B after it.</li>
 </ul></section>
 
 <section aria-labelledby="limits-h"><h2 id="limits-h">What this is not</h2>
